@@ -222,7 +222,7 @@
               <div class="capital-card-copy">
                 <span class="dashboard-eyebrow">ПОРТФЕЛЬДЕГІ АКТИВТЕР ҚҰНЫ</span>
                 <strong id="dashboard-capital">0 ₸</strong>
-                <span>Соңғы енгізілген бағалар бойынша есептік құн</span>
+                <span>Соңғы енгізілген бағалар бойынша құны</span>
               </div>
               <div class="capital-card-icon" aria-hidden="true">₸</div>
             </article>
@@ -241,7 +241,7 @@
             </div>
             <div class="dashboard-onboarding-steps">
               <article><span>01</span><div><strong>Негізін үйреніңіз</strong><p>Қарапайым сабақтан бастап, инвестиция ұғымдарын түсініңіз.</p><button type="button" data-open-page="academy">Академияны ашу →</button></div></article>
-              <article><span>02</span><div><strong>Оқу портфелін құрыңыз</strong><p>Актив пен соманы енгізіп, есептік өзгерісті бақылаңыз.</p><button type="button" data-open-page="portfolio" data-scroll-target="portfolio-form">Портфельге өту →</button></div></article>
+              <article><span>02</span><div><strong>Оқу портфелін құрыңыз</strong><p>Актив пен соманы енгізіп, өзгерісті бақылаңыз.</p><button type="button" data-open-page="portfolio" data-scroll-target="portfolio-form">Портфельге өту →</button></div></article>
               <article><span>03</span><div><strong>Мақсат қойыңыз</strong><p>Жинақ мақсатын таңдап, прогресті портфельмен салыстырыңыз.</p><button type="button" data-open-page="goals">Мақсаттарды көру →</button></div></article>
             </div>
           </section>
@@ -283,9 +283,9 @@
               <span class="demo-badge" id="news-updated-label">Соңғы дерек: 11.11.2026</span>
             </div>
             <div class="market-summary">
-              <div><span>Позициялардың құны · есептік</span><strong id="dashboard-market-value">—</strong></div>
+              <div><span>Позициялардың құны</span><strong id="dashboard-market-value">—</strong></div>
               <div><span>Сатып алу құны · енгізілген</span><strong id="dashboard-market-invested">—</strong></div>
-              <div><span>Өзгеріс · есептік</span><strong id="dashboard-market-change">—</strong></div>
+              <div><span>Өзгеріс</span><strong id="dashboard-market-change">—</strong></div>
             </div>
             <div class="real-news-list dashboard-news-list" id="home-news-list" aria-live="polite"></div>
           </section>
@@ -616,30 +616,6 @@
           </footer>
         </section>
 
-        <section class="page-view broker-page" data-view="broker" hidden>
-          <header class="portfolio-hero broker-hero">
-            <div class="hero-tag">FINPATH · BROKER</div>
-            <h1 data-i18n="page.broker">Брокер</h1>
-            <p>Инвестицияға апаратын келесі қадам</p>
-          </header>
-
-          <section class="broker-notice" aria-labelledby="broker-notice-title">
-            <div class="broker-illustration" aria-hidden="true">
-              <svg viewBox="0 0 220 180">
-                <path d="M46 144h128" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
-                <rect x="70" y="50" width="80" height="94" rx="12" fill="#fff" stroke="currentColor" stroke-width="6"/>
-                <path d="M90 50v-9a20 20 0 0 1 40 0v9" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
-                <circle cx="110" cy="88" r="11" fill="none" stroke="currentColor" stroke-width="6"/>
-                <path d="M110 99v17M42 71l12-12M178 71l-12-12M37 105h17M183 105h-17" fill="none" stroke="#22b879" stroke-width="6" stroke-linecap="round"/>
-                <path d="m91 128 13 12 26-29" fill="none" stroke="#22b879" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <span class="broker-status">ӘЗІРЛЕУ ҮСТІНДЕ</span>
-            <h2 id="broker-notice-title">Бұл бөлім әзірге қолжетімсіз</h2>
-            <p>Брокер сервистерімен байланыс әлі қосылған жоқ. Бұл бөлім дайын болғанда осы жерден брокер туралы ақпарат пен қосылу мүмкіндігін көресіз.</p>
-          </section>
-        </section>
-
         <section class="page-view academy-page" data-view="academy" hidden>
           <div class="academy-home" id="academy-overview">
             <header class="academy-overview-hero">
@@ -687,15 +663,37 @@
                     <circle class="academy-investment-point" cx="490" cy="34" r="6" />
                     <text x="32" y="232">БҮГІН</text><text x="435" y="232">УАҚЫТ</text>
                   </svg>
-                  <div class="academy-illustration-note"><span>ОҚУ ҮЛГІСІ</span><strong>Капитал динамикасы ↗</strong></div>
+                  <div class="academy-illustration-note"><strong>Капитал динамикасы ↗</strong></div>
                 </div>
                 <button class="academy-enter-button" id="academy-open-general-investment" type="button">Кіру <span aria-hidden="true">→</span></button>
               </article>
 
+              <article class="academy-course-card academy-finance-card academy-game-card">
+                <div class="academy-course-copy">
+                  <span class="academy-course-kicker">2-БАҒЫТ · ОЙЫН</span>
+                  <span class="academy-course-label">ҚАРЖЫЛЫҚ САУАТТЫЛЫҚ НЕГІЗДЕРІ</span>
+                  <h2>«Бір ай өмір» ойыны</h2>
+                  <p>Айлық табысыңды бөліп, ай бойғы күтпеген оқиғалардан өт. Ай соңында жинай алдың ба, әлде қарызға кірдің бе — өзің көресің.</p>
+                  <div class="academy-course-topics"><span>Бюджет</span><span>Жинақ</span><span>Қарыз</span><span>Қауіпсіздік жастығы</span></div>
+                </div>
+                <div class="academy-course-illustration academy-finance-illustration">
+                    <svg viewBox="0 0 520 250" role="img" aria-label="Қаржылық жоспарлау иллюстрациясы">
+                      <path class="academy-finance-grid" d="M32 42H488M32 92H488M32 142H488M32 192H488" />
+                      <rect class="academy-finance-wallet" x="170" y="58" width="180" height="126" rx="18" />
+                      <path class="academy-finance-wallet-line" d="M170 91h180M303 124h48v38h-48c-19 0-19-38 0-38Z" />
+                      <circle class="academy-finance-dot" cx="320" cy="143" r="6" />
+                      <path class="academy-finance-coin" d="M83 171v-38m0 0 15 15m-15-15-15 15M424 176v-65m0 0 15 15m-15-15-15 15" />
+                      <circle class="academy-finance-coin-ring" cx="93" cy="77" r="20" />
+                      <path class="academy-finance-coin-mark" d="M93 65v24m-8-17c8-7 16 2 16 7s-8 9-16 2m0 0c8 7 16-2 16-7" />
+                    </svg>
+                    <div class="academy-illustration-note"><strong>Ақша ағыны ↗</strong></div>
+                </div>
+                <button class="academy-enter-button" id="academy-open-budget-game" type="button">Ойнау <span aria-hidden="true">→</span></button>
+              </article>
               <article class="academy-course-card academy-trading-card">
                 <div class="academy-locked-content" aria-hidden="true">
                   <div class="academy-course-copy">
-                    <span class="academy-course-kicker">2-БАҒЫТ · КЕЙІНГІ ДЕҢГЕЙ</span>
+                    <span class="academy-course-kicker">3-БАҒЫТ · КЕЙІНГІ ДЕҢГЕЙ</span>
                     <span class="academy-course-label">TRADING ACADEMY</span>
                     <h2>Трейдинг академиясы</h2>
                     <p>Нарықты оқу, сауда стратегиялары және тәуекелді басқару бойынша келесі оқу бағыты.</p>
@@ -717,34 +715,6 @@
                 </div>
               </article>
 
-              <article class="academy-course-card academy-finance-card">
-                <div class="academy-locked-content" aria-hidden="true">
-                  <div class="academy-course-copy">
-                    <span class="academy-course-kicker">3-БАҒЫТ · БАЗАЛЫҚ ДЕҢГЕЙ</span>
-                    <span class="academy-course-label">ҚАРЖЫЛЫҚ САУАТТЫЛЫҚ НЕГІЗДЕРІ</span>
-                    <h2>Ақшаңызды басқаруды үйреніңіз</h2>
-                    <p>Кіріс пен шығысты жоспарлау, қаржылық қауіпсіздік жастығын құру және қарызды саналы басқару туралы практикалық бағыт.</p>
-                    <div class="academy-course-topics"><span>Бюджет</span><span>Жинақ</span><span>Қарыз</span><span>Қауіпсіздік жастығы</span></div>
-                  </div>
-                  <div class="academy-course-illustration academy-finance-illustration">
-                    <svg viewBox="0 0 520 250" role="img" aria-label="Қаржылық жоспарлау иллюстрациясы">
-                      <path class="academy-finance-grid" d="M32 42H488M32 92H488M32 142H488M32 192H488" />
-                      <rect class="academy-finance-wallet" x="170" y="58" width="180" height="126" rx="18" />
-                      <path class="academy-finance-wallet-line" d="M170 91h180M303 124h48v38h-48c-19 0-19-38 0-38Z" />
-                      <circle class="academy-finance-dot" cx="320" cy="143" r="6" />
-                      <path class="academy-finance-coin" d="M83 171v-38m0 0 15 15m-15-15-15 15M424 176v-65m0 0 15 15m-15-15-15 15" />
-                      <circle class="academy-finance-coin-ring" cx="93" cy="77" r="20" />
-                      <path class="academy-finance-coin-mark" d="M93 65v24m-8-17c8-7 16 2 16 7s-8 9-16 2m0 0c8 7 16-2 16-7" />
-                    </svg>
-                    <div class="academy-illustration-note"><span>ОҚУ ҮЛГІСІ</span><strong>Ақша ағыны ↗</strong></div>
-                  </div>
-                </div>
-                <div class="academy-lock-overlay" aria-label="Қаржылық сауаттылық негіздері жақында ашылады">
-                  <span class="academy-lock-icon" aria-hidden="true">⌑</span>
-                  <strong>Жақында ашылады</strong>
-                  <span>Күнделікті қаржыны басқару туралы практикалық сабақтар дайындалып жатыр.</span>
-                </div>
-              </article>
             </div>
           </div>
 
@@ -819,7 +789,6 @@
           <section class="investment-simulations-section" aria-labelledby="investment-simulations-title">
             <div class="investment-section-heading">
               <div><span class="investment-section-kicker">ҚОЛДАНБАЛЫ ПРАКТИКА</span><h2 id="investment-simulations-title">Инвестицияда есептеу не үшін қажет?</h2><p class="investment-section-description">Әр құрал нақты бір сұраққа жауап береді: уақыт пен салым капиталға қалай әсер етеді, нәтиже қаншалықты өзгеруі мүмкін, инфляция өсімді азайта ма? Мысалдар оқу мақсатындағы модельдер.</p></div>
-              <span class="investment-demo-caption">Есептік үлгілер · кепілдік емес</span>
             </div>
             <div class="investment-simulations-grid">
               <article class="investment-simulation-card simulation-compound">
@@ -947,6 +916,11 @@
             </section>
             <p class="investment-disclaimer">График пен иллюстрациялар оқу мақсатында берілген. Нақты актив бағасы немесе инвестициялық ұсыныс емес.</p>
           </section>
+          </div>
+
+          <div class="budget-game-view" id="budget-game-view" hidden>
+            <button class="academy-back-button" id="budget-game-back" type="button"><span aria-hidden="true">←</span> Академияға қайту</button>
+            <div class="budget-game" id="budget-game" data-i18n="budget-game"></div>
           </div>
         </section>
 
@@ -1400,5 +1374,6 @@
     </dialog>
 
     <script src="script.js"></script>
+    <script src="budget-game.js"></script>
   </body>
 </html>

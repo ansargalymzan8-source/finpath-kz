@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'tab.goals': 'Менің мақсаттарым',
       'tab.news': 'Қаржылық жаңалықтар',
       'tab.research': 'Активті зерттеу',
-      'tab.broker': 'Брокерлік шот',
+      'tab.broker': 'Портфель',
       'page.portfolio': 'Менің портфелім',
       'page.goals': 'Мақсаттар навигаторы',
       'page.news': 'Нарық жаңалықтары',
@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'tab.goals': 'Мои цели',
       'tab.news': 'Финансовые новости',
       'tab.research': 'Изучение активов',
-      'tab.broker': 'Брокерский счёт',
+      'tab.broker': 'Портфель',
       'page.portfolio': 'Мой портфель',
       'page.goals': 'Навигатор целей',
       'page.news': 'Новости рынка',
@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'tab.goals': 'My goals',
       'tab.news': 'Financial news',
       'tab.research': 'Asset research',
-      'tab.broker': 'Brokerage account',
+      'tab.broker': 'Portfolio',
       'page.portfolio': 'My portfolio',
       'page.goals': 'Goals navigator',
       'page.news': 'Market news',
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'Капитал → инвестиция → мақсат': ['Капитал → инвестиции → цель', 'Capital → investing → goals'],
     'ҚАРЖЫЛЫҚ ӨСУ БАҒЫТЫ': ['ПУТЬ ФИНАНСОВОГО РОСТА', 'A PATH TO FINANCIAL GROWTH'],
     'ПОРТФЕЛЬДЕГІ АКТИВТЕР ҚҰНЫ': ['СТОИМОСТЬ АКТИВОВ В ПОРТФЕЛЕ', 'PORTFOLIO ASSET VALUE'],
-    'Соңғы енгізілген бағалар бойынша есептік құн': ['Расчётная стоимость по последним введённым ценам', 'Estimated value based on the latest prices you entered'],
+    'Соңғы енгізілген бағалар бойынша құны': ['Стоимость по последним введённым ценам', 'Value based on the latest prices you entered'],
     'САТЫП АЛЫНҒАН АКТИВТЕР': ['КУПЛЕННЫЕ АКТИВЫ', 'ASSETS OWNED'],
     'Әзірге актив жоқ': ['Пока активов нет', 'No assets yet'],
     'АЛҒАШҚЫ ҚАДАМ · ТЕГІН ОҚУ ҚҰРАЛЫ': ['ПЕРВЫЙ ШАГ · БЕСПЛАТНЫЙ УЧЕБНЫЙ ИНСТРУМЕНТ', 'FIRST STEP · FREE LEARNING TOOL'],
@@ -240,7 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'Қарапайым сабақтан бастап, инвестиция ұғымдарын түсініңіз.': ['Начните с простого урока и разберитесь в понятиях инвестирования.', 'Start with a simple lesson and understand investing concepts.'],
     'Академияны ашу →': ['Открыть академию →', 'Open Academy →'],
     'Оқу портфелін құрыңыз': ['Создайте учебный портфель', 'Build a learning portfolio'],
-    'Актив пен соманы енгізіп, есептік өзгерісті бақылаңыз.': ['Укажите актив и сумму, затем следите за расчётными изменениями.', 'Enter an asset and amount, then track estimated changes.'],
+    'Актив пен соманы енгізіп, өзгерісті бақылаңыз.': ['Укажите актив и сумму, затем следите за изменениями.', 'Enter an asset and amount, then track the changes.'],
     'Портфельге өту →': ['Перейти к портфелю →', 'Go to portfolio →'],
     'Мақсат қойыңыз': ['Поставьте цель', 'Set a goal'],
     'Жинақ мақсатын таңдап, прогресті портфельмен салыстырыңыз.': ['Выберите цель накоплений и сравнивайте прогресс с портфелем.', 'Choose a savings goal and compare your progress with your portfolio.'],
@@ -258,9 +258,9 @@ document.addEventListener('DOMContentLoaded', () => {
     'РЕСМИ ДЕРЕККӨЗДЕР · ЖАРИЯЛАНҒАН КҮНІ КӨРСЕТІЛГЕН': ['ОФИЦИАЛЬНЫЕ ИСТОЧНИКИ · УКАЗАНА ДАТА ПУБЛИКАЦИИ', 'OFFICIAL SOURCES · PUBLICATION DATES SHOWN'],
     'Портфеліңдегі компания жаңалықтары': ['Новости компаний из вашего портфеля', 'Company news from your portfolio'],
     'Соңғы дерек: 11.11.2026': ['Последние данные: 11.11.2026', 'Latest update: 11.11.2026'],
-    'Позициялардың құны · есептік': ['Стоимость позиций · расчётная', 'Position value · estimated'],
+    'Позициялардың құны': ['Стоимость позиций', 'Position value'],
     'Сатып алу құны · енгізілген': ['Стоимость покупки · введённая', 'Purchase value · entered'],
-    'Өзгеріс · есептік': ['Изменение · расчётное', 'Change · estimated'],
+    'Өзгеріс': ['Изменение', 'Change'],
     'Құн соңғы енгізілген актив бағалары бойынша есептеледі; бағалар автоматты жаңартылмайды.': ['Стоимость рассчитывается по последним введённым ценам активов; цены не обновляются автоматически.', 'Value is calculated using the latest asset prices you entered; prices are not updated automatically.'],
     'Енгізілген бағалар бойынша құны': ['Стоимость по введённым ценам', 'Value at entered prices'],
     'салынған қаражатқа қатысты': ['относительно вложенных средств', 'relative to invested amount'],
@@ -369,7 +369,11 @@ document.addEventListener('DOMContentLoaded', () => {
     'Симуляциялар': ['Симуляции', 'Simulations'],
     'ОҚУ ҮЛГІСІ': ['УЧЕБНЫЙ ПРИМЕР', 'LEARNING EXAMPLE'],
     'Капитал динамикасы ↗': ['Динамика капитала ↗', 'Capital growth ↗'],
-    '2-БАҒЫТ · КЕЙІНГІ ДЕҢГЕЙ': ['НАПРАВЛЕНИЕ 2 · СЛЕДУЮЩИЙ УРОВЕНЬ', 'PATH 2 · NEXT LEVEL'],
+    '3-БАҒЫТ · КЕЙІНГІ ДЕҢГЕЙ': ['НАПРАВЛЕНИЕ 3 · СЛЕДУЮЩИЙ УРОВЕНЬ', 'PATH 3 · NEXT LEVEL'],
+    '2-БАҒЫТ · ОЙЫН': ['НАПРАВЛЕНИЕ 2 · ИГРА', 'PATH 2 · GAME'],
+    '«Бір ай өмір» ойыны': ['Игра «Один месяц жизни»', 'The "One Month of Life" game'],
+    'Айлық табысыңды бөліп, ай бойғы күтпеген оқиғалардан өт. Ай соңында жинай алдың ба, әлде қарызға кірдің бе — өзің көресің.': ['Распредели месячный доход и пройди через неожиданные события. В конце месяца увидишь: удалось накопить или пришлось влезть в долги.', 'Split your monthly income and get through a month of surprises. At the end you will see whether you saved or fell into debt.'],
+    'Ойнау': ['Играть', 'Play'],
     'TRADING ACADEMY': ['АКАДЕМИЯ ТРЕЙДИНГА', 'TRADING ACADEMY'],
     'Трейдинг академиясы': ['Академия трейдинга', 'Trading Academy'],
     'Нарықты оқу, сауда стратегиялары және тәуекелді басқару бойынша келесі оқу бағыты.': ['Следующий этап обучения: анализ рынка, торговые стратегии и управление рисками.', 'The next learning path covers market analysis, trading strategies, and risk management.'],
@@ -759,7 +763,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'Тәуекел мен уақыт': ['Риск и временной горизонт', 'Risk and time horizon'],
     'Кірістің өсу мүмкіндігімен бірге белгісіздік те болады: нарық бағасы ауытқиды, компанияның жағдайы өзгеруі мүмкін. Уақыт көкжиегі мен шығынды көтере алу қабілеті бірдей емес; әр адам оларды жеке бағалауы қажет.': ['Возможность получить доход сопровождается неопределённостью: рыночные цены колеблются, а положение компании может измениться. Горизонт инвестирования и способность переносить убытки индивидуальны — оцените их отдельно.', 'Potential returns come with uncertainty: market prices fluctuate and a company’s situation may change. Time horizon and ability to withstand losses differ for each person and should be assessed individually.'],
     'Инфляция сатып алу қабілетіне қалай әсер етеді?': ['Как инфляция влияет на покупательную способность?', 'How does inflation affect purchasing power?'],
-    'ДЕМО ЕСЕП · 100 000 ₸ ақшаның сатып алу қабілеті 6% инфляциямен 10 жылда шамамен 55 800 ₸ деңгейіне теңеседі. Бұл болжам емес.': ['ДЕМО-РАСЧЁТ · При инфляции 6% покупательная способность 100 000 ₸ через 10 лет будет эквивалентна примерно 55 800 ₸. Это не прогноз.', 'DEMO CALCULATION · At 6% inflation, ₸100,000 in purchasing power would be equivalent to about ₸55,800 in 10 years. This is not a forecast.'],
+    'Инфляция жылына 6% болса, 10 жылдан кейін 100 000 ₸ бүгінгі шамамен 55 800 ₸-ге ғана тең болады.': ['При инфляции 6% в год через 10 лет 100 000 ₸ будут равны примерно 55 800 ₸ сегодняшних денег.', 'At 6% annual inflation, ₸100,000 will be worth only about ₸55,800 in today\'s money after 10 years.'],
     'Мақсат пен мерзімді ақша салудан бұрын анықтаңыз.': ['Определите цель и срок до вложения денег.', 'Set a goal and timeline before investing.'],
     'Номиналды өсімді инфляциямен салыстырыңыз.': ['Сравнивайте номинальный рост с инфляцией.', 'Compare nominal growth with inflation.'],
     'Инвестициялық актив құны төмендеуі мүмкін екенін ескеріңіз.': ['Учитывайте, что стоимость инвестиционного актива может снизиться.', 'Remember that an investment asset can lose value.'],
@@ -852,7 +856,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'Жоспарды орындау': ['Следование плану', 'Following a plan'],
     'Салым сомасы күнделікті қажетті шығын мен қаржы резервіне кедергі келтірмеуі керек. Комиссиялар шағын тұрақты салымдарға әсер етуі мүмкін. Шешім қабылдамас бұрын шарт пен нақты шығындарды салыстырыңыз.': ['Взносы не должны мешать повседневным расходам и финансовому резерву. Комиссии могут заметно влиять на небольшие регулярные вложения. Перед решением сравните условия и фактические расходы.', 'Contributions should not interfere with essential expenses or emergency savings. Fees can have a larger impact on small recurring investments. Compare terms and actual costs before deciding.'],
     'DCA кезінде бірдей ақшаға әртүрлі үлес алынады': ['При DCA одинаковая сумма покупает разное количество долей', 'With DCA, the same amount buys different quantities'],
-    'ОЙДАН АЛЫНҒАН ДЕМО БАҒАЛАР · мысал болашақ бағаны немесе пайданы көрсетпейді.': ['УСЛОВНЫЕ ДЕМО-ЦЕНЫ · пример не предсказывает будущую цену или прибыль.', 'ILLUSTRATIVE DEMO PRICES · this example does not predict future prices or profit.'],
+    'Бағалар шартты: мысал DCA тәсілінің қалай жұмыс істейтінін ғана көрсетеді.': ['Цены условные: пример лишь показывает, как работает метод DCA.', 'Prices are hypothetical: the example only shows how DCA works.'],
     'Күрделі өсім үшін уақыт пен қайта инвестицияланған кіріс маңызды.': ['Для сложного роста важны время и реинвестирование дохода.', 'Time and reinvested returns matter for compound growth.'],
     'DCA — тұрақты кесте, бірақ пайдаға кепіл емес.': ['DCA — регулярный график, но не гарантия прибыли.', 'DCA is a regular schedule, not a profit guarantee.'],
     'Әртараптандыру тәуекелді азайтуы мүмкін, бірақ жоймайды.': ['Диверсификация может снизить риск, но не устранить его.', 'Diversification may reduce risk, but it does not eliminate it.'],
@@ -1432,7 +1436,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { heading: 'Номиналды және нақты кіріс', text: 'Номиналды кіріс шоттағы соманың қаншаға өзгергенін көрсетеді. Нақты кіріс инфляцияны ескеріп, сатып алу қабілетінің өзгерісін жуықтайды. Нақты байланыс: (1 + номиналды кіріс) / (1 + инфляция) − 1. Мысалы, 8% кіріс және 6% инфляция кезінде нақты кіріс шамамен 1,9% болады.' },
         { heading: 'Тәуекел мен уақыт', text: 'Кірістің өсу мүмкіндігімен бірге белгісіздік те болады: нарық бағасы ауытқиды, компанияның жағдайы өзгеруі мүмкін. Уақыт көкжиегі мен шығынды көтере алу қабілеті бірдей емес; әр адам оларды жеке бағалауы қажет.' }
       ],
-      visual: { type: 'purchasing-power', title: 'Инфляция сатып алу қабілетіне қалай әсер етеді?', caption: 'ДЕМО ЕСЕП · 100 000 ₸ ақшаның сатып алу қабілеті 6% инфляциямен 10 жылда шамамен 55 800 ₸ деңгейіне теңеседі. Бұл болжам емес.' },
+      visual: { type: 'purchasing-power', title: 'Инфляция сатып алу қабілетіне қалай әсер етеді?', caption: 'Инфляция жылына 6% болса, 10 жылдан кейін 100 000 ₸ бүгінгі шамамен 55 800 ₸-ге ғана тең болады.' },
       takeaways: ['Мақсат пен мерзімді ақша салудан бұрын анықтаңыз.', 'Номиналды өсімді инфляциямен салыстырыңыз.', 'Инвестициялық актив құны төмендеуі мүмкін екенін ескеріңіз.'],
       activity: { heading: 'Ойлануға арналған тапсырма', text: '100 000 ₸ бір жылда 8% өсті делік. Инфляция 6% болса, тек номиналды өсімге қарап сатып алу қабілеті де 8% артты деп айтуға бола ма?' },
       deepDive: { heading: 'Мақсатты шешімге айналдыру', text: 'Мақсат сомасын, оған дейінгі уақытты және жолда ақша қажет болуы мүмкін жағдайларды бөлек жазыңыз. Номиналды өсімнен кейін комиссия мен инфляцияны есептеңіз: мысалы, 8% кіріс пен 6% инфляция нақты сатып алу қабілетін шамамен 1,9% арттырады. Бұл есепте салық, комиссия және нақты кірістің тұрақсыздығы кірмеген; сондықтан бір ғана болжамға сүйенбей, бірнеше жағдайды салыстырыңыз.' }
@@ -1507,7 +1511,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { heading: 'Әртараптандыру', text: 'Қаражатты әртүрлі компания, сала немесе актив түріне бөлу бір ғана инвестицияға тәуелділікті азайтуы мүмкін. Бірақ барлық активтер бірге төмендесе, әртараптандыру шығыннан толық қорғамайды.' },
         { heading: 'Жоспарды орындау', text: 'Салым сомасы күнделікті қажетті шығын мен қаржы резервіне кедергі келтірмеуі керек. Комиссиялар шағын тұрақты салымдарға әсер етуі мүмкін. Шешім қабылдамас бұрын шарт пен нақты шығындарды салыстырыңыз.' }
       ],
-      visual: { type: 'dca-chart', title: 'DCA кезінде бірдей ақшаға әртүрлі үлес алынады', caption: 'ОЙДАН АЛЫНҒАН ДЕМО БАҒАЛАР · мысал болашақ бағаны немесе пайданы көрсетпейді.' },
+      visual: { type: 'dca-chart', title: 'DCA кезінде бірдей ақшаға әртүрлі үлес алынады', caption: 'Бағалар шартты: мысал DCA тәсілінің қалай жұмыс істейтінін ғана көрсетеді.' },
       takeaways: ['Күрделі өсім үшін уақыт пен қайта инвестицияланған кіріс маңызды.', 'DCA — тұрақты кесте, бірақ пайдаға кепіл емес.', 'Әртараптандыру тәуекелді азайтуы мүмкін, бірақ жоймайды.'],
       activity: { heading: 'Өзіңіз тексеріңіз', text: 'Ай сайын 20 000 ₸ салғанда, шартты баға 10 000 ₸ болса қанша үлес аласыз? Баға 8 000 ₸ болса, комиссияны есептемегенде қанша болады?' },
       deepDive: { heading: 'Стратегияны шынайы өмірге бейімдеу', text: 'Мысалы, 20 000 ₸ тұрақты салым шартты 10 000 ₸ бағамен 2 үлес, ал 8 000 ₸ бағамен 2,5 үлес алуға жетеді (бөлшек үлеске рұқсат бар деп есептейік). Бұл орташа сатып алу бағасын өзгертуі мүмкін, бірақ актив арзандаса портфель де құн жоғалтады. Салым кестесін бюджетке сай қойыңыз, комиссияны есептеңіз, ал портфель үлестері жоспардан ауытқыса қайта теңгеру ережесін алдын ала зерттеңіз.' }
@@ -4149,6 +4153,19 @@ document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     openNextInvestmentLesson();
   });
+  const budgetGameView = document.querySelector('#budget-game-view');
+  document.querySelector('#academy-open-budget-game').addEventListener('click', () => {
+    academyOverview.hidden = true;
+    generalInvestmentContent.hidden = true;
+    budgetGameView.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.querySelector('#budget-game-back').addEventListener('click', () => {
+    budgetGameView.hidden = true;
+    academyOverview.hidden = false;
+    document.querySelector('#academy-open-budget-game').focus();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
   document.querySelector('#academy-back-to-overview').addEventListener('click', () => {
     generalInvestmentContent.hidden = true;
     academyOverview.hidden = false;
@@ -4164,7 +4181,7 @@ document.addEventListener('DOMContentLoaded', () => {
     goals: ['goals'],
     news: ['news'],
     research: ['research'],
-    broker: ['portfolio', 'broker']
+    broker: ['portfolio']
   };
   const assistantTabByPage = {
     home: 'home',
