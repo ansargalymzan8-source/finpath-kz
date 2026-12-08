@@ -6,14 +6,17 @@ const { URL } = require('node:url');
 const port = Number(process.env.PORT || 8766);
 const root = __dirname;
 const allowedSymbols = new Set(['TSLA', 'AAPL', 'NVDA', 'GC=F', '^GSPC', '^NDX', 'BTC-USD', 'EURUSD=X', 'USDKZT=X']);
-const contentTypes = {
-  '.css': 'text/css; charset=utf-8',
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8'
-};
+const publicFiles = new Map([
+  ['/index.html', 'text/html; charset=utf-8'],
+  ['/styles.css', 'text/css; charset=utf-8'],
+  ['/script.js', 'text/javascript; charset=utf-8']
+]);
+const upstreamTimeoutMs = 10000;
+const marketCacheTtlMs = 60 * 60 * 1000;
+const marketCache = new Map();
 
-function send(response, status, body, contentType = 'text/plain; charset=utf-8') {
-  response.writeHead(status, { 'Content-Type': contentType, 'Cache-Control': 'no-store' });
+function send(response, status, body, contentType = 'text/plain; charset=utf-8', cacheControl = 'no-store') {
+  response.writeHead(status, { 'Content-Type': contentType, 'Cache-Control': cacheControl });
   response.end(body);
 }
 
@@ -26,13 +29,25 @@ async function handleMarket(request, response, requestUrl) {
     return;
   }
 
+  const cacheKey = `${symbol}|${range}|${interval}`;
+  const cached = marketCache.get(cacheKey);
+  if (cached && Date.now() - cached.time < marketCacheTtlMs) {
+    send(response, 200, cached.body, 'application/json; charset=utf-8');
+    return;
+  }
+
   const upstreamUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=${interval}&events=history`;
   try {
-    const upstream = await fetch(upstreamUrl, { headers: { 'User-Agent': 'FinPath-KZ/1.0' } });
+    const upstream = await fetch(upstreamUrl, {
+      headers: { 'User-Agent': 'FinPath-KZ/1.0' },
+      signal: AbortSignal.timeout(upstreamTimeoutMs)
+    });
     const body = await upstream.text();
+    if (upstream.ok) marketCache.set(cacheKey, { time: Date.now(), body });
     send(response, upstream.status, body, 'application/json; charset=utf-8');
   } catch (error) {
-    send(response, 502, JSON.stringify({ error: `Нарық деректерін алу мүмкін болмады: ${error.message}` }), 'application/json; charset=utf-8');
+    console.error(`Market data request failed for ${symbol}:`, error);
+    send(response, 502, JSON.stringify({ error: 'Нарық деректерін алу мүмкін болмады.' }), 'application/json; charset=utf-8');
   }
 }
 
@@ -43,21 +58,22 @@ const server = http.createServer((request, response) => {
     return;
   }
   const requestedPath = requestUrl.pathname === '/' ? '/index.html' : requestUrl.pathname;
-  const filePath = path.resolve(root, `.${requestedPath}`);
-  if (!filePath.startsWith(root + path.sep)) {
-    send(response, 403, 'Forbidden');
+  const contentType = publicFiles.get(requestedPath);
+  if (!contentType) {
+    send(response, 404, 'Not found');
     return;
   }
-  fs.readFile(filePath, (error, content) => {
+  fs.readFile(path.join(root, requestedPath), (error, content) => {
     if (error) {
-      send(response, error.code === 'ENOENT' ? 404 : 500, error.code === 'ENOENT' ? 'Not found' : error.message);
+      console.error(`Failed to read ${requestedPath}:`, error);
+      send(response, 500, 'Internal server error');
       return;
     }
-    send(response, 200, content, contentTypes[path.extname(filePath)] || 'application/octet-stream');
+    send(response, 200, content, contentType, 'no-cache');
   });
 });
 
-const host = process.env.HOST || '0.0.0.0';
+const host = process.env.HOST || '127.0.0.1';
 server.listen(port, host, () => {
   console.log(`FinPath KZ server listening on ${host}:${port}`);
 });

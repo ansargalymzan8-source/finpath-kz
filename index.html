@@ -12,7 +12,15 @@
       <div class="welcome-orb welcome-orb-two" aria-hidden="true"></div>
       <div class="welcome-topbar">
         <div class="welcome-brand"><span class="brand-mark">↗</span><strong>FinPath <span>KZ</span></strong></div>
-        <button class="welcome-login-link" id="welcome-login" type="button">Аккаунтқа кіру <span aria-hidden="true">→</span></button>
+        <div class="welcome-tools">
+          <label class="sr-only" for="welcome-language" data-i18n="language.label">Тіл</label>
+          <select class="welcome-language-select" id="welcome-language" aria-label="Тіл">
+            <option value="kk">ҚАЗ</option>
+            <option value="ru">РУС</option>
+            <option value="en">ENG</option>
+          </select>
+          <button class="welcome-login-link" id="welcome-login" type="button">Аккаунтқа кіру <span aria-hidden="true">→</span></button>
+        </div>
       </div>
 
       <div class="welcome-content">
@@ -99,76 +107,71 @@
     </section>
 
     <div class="app-shell" id="app-shell" hidden>
-      <button class="menu-toggle" aria-label="Open menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <aside class="sidebar" id="sidebar">
+      <header class="app-topbar">
         <div class="brand">
-          <span class="brand-mark">↗</span>
-          <span class="brand-name">FinPath KZ</span>
+          <span class="brand-mark" aria-hidden="true">↗</span>
+          <span class="brand-name">FinPath</span>
         </div>
 
-        <nav class="nav">
-          <div class="nav-item active" data-page="home">
-            <span class="nav-icon home-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-            </span>
-            <span>Басты бет</span>
-          </div>
-
-          <div class="nav-item" data-page="research">
-            <span class="nav-icon search-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="5.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16L21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </span>
-            <span>Активті зерттеу</span>
-          </div>
-
-          <div class="nav-item" data-page="portfolio">
-            <span class="nav-icon briefcase-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.2" width="17" height="12.8" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.3 7.2V5.8A1.8 1.8 0 0 1 11.1 4h1.8a1.8 1.8 0 0 1 1.8 1.8v1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 11.5h17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </span>
-            <span>Портфель</span>
-          </div>
-
-          <div class="nav-item" data-page="goals">
-            <span class="nav-icon target-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 1.8v2.7M12 19.5v2.7M1.8 12h2.7M19.5 12h2.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </span>
-            <span>Мақсаттар</span>
-          </div>
-
-          <div class="nav-item" data-page="news">
-            <span class="nav-icon nav-news-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 12h8M8 15h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </span>
-            <span>Жаңалықтар</span>
-          </div>
-
-          <div class="nav-item" data-page="broker">
-            <span class="nav-icon broker-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10h8M8 14h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18 18 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </span>
-            <span>Брокер</span>
-          </div>
-
+        <nav class="nav" aria-label="Негізгі бөлімдер">
           <div class="nav-item" data-page="academy">
             <span class="nav-icon academy-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5-8 4.5-8-4.5Zm0 3.2L12 16l8-4.3M7 10.4v4.3c0 1.4 2.2 2.8 5 2.8s5-1.4 5-2.8v-4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
-            <span>Академия</span>
+            <span data-i18n="nav.academy">Академия</span>
+          </div>
+
+          <div class="nav-item active" data-page="assistant">
+            <span class="nav-icon home-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <span data-i18n="nav.assistant">Ассистент</span>
+          </div>
+
+          <div class="nav-item" data-page="ai">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H9l-5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <span data-i18n="nav.ai">FinPath AI</span>
+          </div>
+
+          <div class="nav-item" data-page="profile">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <span data-i18n="nav.profile">Профиль</span>
           </div>
         </nav>
-      </aside>
 
-      <main class="main-panel">
+        <div class="topbar-tools">
+          <label class="sr-only" for="site-language" data-i18n="language.label">Тіл</label>
+          <select class="language-select" id="site-language" aria-label="Тіл">
+            <option value="kk">ҚАЗ</option>
+            <option value="ru">РУС</option>
+            <option value="en">ENG</option>
+          </select>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Қараңғы тақырыпты қосу" title="Қараңғы тақырыпты қосу">
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.6 8.6 0 1 0 20.5 15.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <span id="preference-status" class="sr-only" role="status" aria-live="polite"></span>
+        </div>
+
         <div class="account-bar">
           <span class="account-status" id="account-status" hidden></span>
-          <button class="signup-button" id="signup-open" type="button">Аккаунтқа кіру</button>
-          <button class="signup-button" id="account-logout" type="button" hidden>Шығу</button>
+          <button class="signup-button" id="signup-open" type="button" data-i18n="account.login">Аккаунтқа кіру</button>
+          <button class="signup-button" id="account-logout" type="button" data-i18n="account.logout" hidden>Шығу</button>
         </div>
+      </header>
+
+      <main class="main-panel">
+        <nav class="assistant-tabs" id="assistant-tabs" aria-label="Ассистент бөлімдері">
+          <button class="assistant-tab active" type="button" data-assistant-tab="home" data-i18n="tab.home">Жалпы шолу</button>
+          <button class="assistant-tab" type="button" data-assistant-tab="goals" data-i18n="tab.goals">Менің мақсаттарым</button>
+          <button class="assistant-tab" type="button" data-assistant-tab="news" data-i18n="tab.news">Қаржылық жаңалықтар</button>
+          <button class="assistant-tab" type="button" data-assistant-tab="research" data-i18n="tab.research">Активті зерттеу</button>
+          <button class="assistant-tab" type="button" data-assistant-tab="broker" data-i18n="tab.broker">Брокерлік шот</button>
+        </nav>
 
         <section class="page-view dashboard-page active" data-view="home">
           <header class="hero dashboard-hero">
@@ -234,7 +237,7 @@
             <div class="dashboard-onboarding-heading">
               <span class="dashboard-eyebrow">АЛҒАШҚЫ ҚАДАМ · ТЕГІН ОҚУ ҚҰРАЛЫ</span>
               <h2 id="dashboard-onboarding-title">Бірінші нәтижеге дейінгі жол</h2>
-              <p>Тіркелмей-ақ бастаңыз. Бұл — оқу симуляторы: нақты ақша салынбайды және брокерге тапсырыс жіберілмейді.</p>
+              <p>Бұл — оқу симуляторы: нақты ақша салынбайды және брокерге тапсырыс жіберілмейді.</p>
             </div>
             <div class="dashboard-onboarding-steps">
               <article><span>01</span><div><strong>Негізін үйреніңіз</strong><p>Қарапайым сабақтан бастап, инвестиция ұғымдарын түсініңіз.</p><button type="button" data-open-page="academy">Академияны ашу →</button></div></article>
@@ -292,7 +295,7 @@
           <header class="portfolio-hero">
             <div class="portfolio-hero-copy">
               <div class="hero-tag">FINPATH · PORTFOLIO</div>
-              <h1>Менің портфелім</h1>
+              <h1 data-i18n="page.portfolio">Менің портфелім</h1>
               <p>Құн соңғы енгізілген актив бағалары бойынша есептеледі; бағалар автоматты жаңартылмайды.</p>
               <div class="portfolio-hero-balance">
                 <span>Енгізілген бағалар бойынша құны</span>
@@ -355,7 +358,7 @@
               <div class="portfolio-panel-heading">
                 <div>
                   <span class="portfolio-kicker">ЖАҢА ИНВЕСТИЦИЯ</span>
-                  <h2>Жаңа позиция</h2>
+                  <h2 data-i18n="portfolio.newPosition">Жаңа позиция</h2>
                 </div>
                 <span class="portfolio-panel-icon" aria-hidden="true">＋</span>
               </div>
@@ -410,7 +413,7 @@
               <div class="positions-heading">
                 <div>
                   <span class="portfolio-kicker">ПОРТФЕЛЬ ҚҰРАМЫ</span>
-                  <h2>Менің активтерім</h2>
+                  <h2 data-i18n="portfolio.myAssets">Менің активтерім</h2>
                 </div>
                 <button class="clear-portfolio-button" id="clear-portfolio" type="button" hidden>Барлығын өшіру</button>
               </div>
@@ -553,7 +556,7 @@
         <section class="page-view goals-page" data-view="goals" hidden>
           <header class="portfolio-hero goals-hero">
             <div class="hero-tag">FINPATH · GOALS</div>
-            <h1>Мақсаттар навигаторы</h1>
+            <h1 data-i18n="page.goals">Мақсаттар навигаторы</h1>
             <p>Капиталды өмірлік мақсатқа байланыстырыңыз</p>
           </header>
 
@@ -576,14 +579,14 @@
         <section class="page-view news-page" data-view="news" hidden>
           <header class="portfolio-hero news-hero">
             <div class="hero-tag">FINPATH · NEWS</div>
-            <h1>Нарық жаңалықтары</h1>
+            <h1 data-i18n="page.news">Нарық жаңалықтары</h1>
             <p>Әлемдегі ірі компаниялар туралы жаңалықтар мен оларды түсінуге арналған қысқаша мәлімет.</p>
           </header>
 
           <div class="news-panel official-news-panel">
             <div class="news-tag">FINPATH · MARKET BRIEFING · 11.11.2026</div>
             <div class="news-header">
-              <div><h2>Нарықты қысқа әрі түсінікті оқыңыз</h2><p class="news-header-lead">Компанияға қатысты ақпаратты, дереккөзді және инвестор үшін ықтимал маңызын тексеріңіз.</p></div>
+              <div><h2 data-i18n="news.readClearly">Нарықты қысқа әрі түсінікті оқыңыз</h2><p class="news-header-lead" data-i18n="news.lead">Компанияға қатысты ақпаратты, дереккөзді және инвестор үшін ықтимал маңызын тексеріңіз.</p></div>
               <span class="news-live-badge"><i></i> 10 компания · 11.11.2026</span>
             </div>
             <div class="news-insight-strip">
@@ -616,7 +619,7 @@
         <section class="page-view broker-page" data-view="broker" hidden>
           <header class="portfolio-hero broker-hero">
             <div class="hero-tag">FINPATH · BROKER</div>
-            <h1>Брокер</h1>
+            <h1 data-i18n="page.broker">Брокер</h1>
             <p>Инвестицияға апаратын келесі қадам</p>
           </header>
 
@@ -642,7 +645,7 @@
             <header class="academy-overview-hero">
               <div class="academy-overview-copy">
                 <div class="hero-tag">FINPATH · ОҚУ ОРТАЛЫҒЫ</div>
-                <h1>Қаржы әлемін<br /><span>үйренуден баста</span></h1>
+                <h1><span data-i18n="academy.heroFirst">Қаржы әлемін</span><br /><span data-i18n="academy.heroSecond">үйренуден баста</span></h1>
                 <p>Алдымен инвестиция негіздерін меңгер. Ал трейдинг академиясы осы оқу бағытын аяқтағаннан кейін ашылады.</p>
                 <div class="academy-market-tags" aria-label="Оқу бағыттары">
                   <span>ИНВЕСТИЦИЯ</span><span>ҚАРЖЫЛЫҚ САУАТ</span><span>ТӘУЕКЕЛДІ БАСҚАРУ</span>
@@ -950,7 +953,7 @@
         <section class="page-view research-page" data-view="research" hidden>
           <header class="research-hero">
             <div class="hero-tag">FINPATH · RESEARCH</div>
-            <h1>Активті зерттеу</h1>
+            <h1 data-i18n="page.research">Активті зерттеу</h1>
             <p>Monte Carlo сценарийі · кіріс пен тәуекел · инфляция және нақты табыс</p>
           </header>
 
@@ -1314,6 +1317,70 @@
             <div class="fisher-timeline"><div class="fisher-timeline-heading"><strong>Уақыт өте сатып алу қабілеті</strong><span>Бүгінгі теңгемен көрсетілген</span></div><div class="fisher-legend"><span><i class="fisher-legend-nominal"></i> Номинал сома</span><span><i class="fisher-legend-real"></i> Нақты сатып алу қабілеті</span></div><div id="learn-fisher-chart" class="fisher-timeline-chart" role="img" aria-label="Инфляцияны ескерген ақша құнының жылдар бойынша диаграммасы"></div></div>
             <p class="analysis-footnote">Бұл есеп тұрақты жылдық мөлшерлемелерді болжайды; салық, комиссия және инфляцияның жыл сайын өзгеруі ескерілмейді. Оқу мақсатына арналған, инвестициялық кеңес емес.</p>
           </article>
+        </section>
+
+        <section class="page-view finpath-ai-page" data-view="ai" hidden>
+          <header class="research-hero finpath-ai-hero">
+            <div class="hero-tag">FINPATH · AI</div>
+            <h1 data-i18n="page.ai">FinPath AI</h1>
+            <p>Қаржы тақырыптарын түсінуге және оқу есептерін қарастыруға көмектеседі.</p>
+          </header>
+          <div class="finpath-ai-layout">
+            <section class="finpath-ai-chat" aria-label="FinPath AI чаты">
+              <div class="finpath-ai-chat-heading">
+                <div><span class="portfolio-kicker" data-i18n="ai.localAssistant">ЖЕРГІЛІКТІ ОҚУ КӨМЕКШІСІ</span><h2 data-i18n="ai.ask">Сұрағыңызды жазыңыз</h2></div>
+                <span class="finpath-ai-status">API қолданылмайды</span>
+              </div>
+              <div class="finpath-ai-messages" id="finpath-ai-messages" role="log" aria-live="polite"></div>
+              <div class="finpath-ai-prompts" aria-label="Дайын сұрақтар">
+                <button type="button" class="assistant-tab" data-ai-prompt="Күрделі пайыз деген не?" data-i18n="ai.prompt.compound">Күрделі пайыз деген не?</button>
+                <button type="button" class="assistant-tab" data-ai-prompt="Инфляция ақшаның құнына қалай әсер етеді?" data-i18n="ai.prompt.inflation">Инфляцияны түсіндір</button>
+                <button type="button" class="assistant-tab" data-ai-prompt="95% VaR нені білдіреді?" data-i18n="ai.prompt.var">95% VaR нені білдіреді?</button>
+                <button type="button" class="assistant-tab" data-ai-prompt="Ай сайын 50000 теңге жинасам, 5 жылда қанша болады?" data-i18n="ai.prompt.savings">Жинақ мысалы</button>
+              </div>
+              <form class="finpath-ai-form" id="finpath-ai-form">
+                <label class="sr-only" for="finpath-ai-input">FinPath AI-ға сұрақ жазыңыз</label>
+                <textarea id="finpath-ai-input" rows="2" maxlength="800" data-i18n-placeholder="ai.placeholder" placeholder="Мысалы: күрделі пайыз деген не?" required></textarea>
+                <button class="recalculate-button" type="submit">Жіберу</button>
+              </form>
+              <p class="finpath-ai-note" id="finpath-ai-note" role="status" data-i18n="ai.localNote">Жауаптар осы браузерде дайындалады; нақты нарық дерегі қолданылмайды.</p>
+            </section>
+            <aside class="finpath-ai-guide">
+              <span class="portfolio-kicker">ҚАЛАЙ ЖҰМЫС ІСТЕЙДІ</span>
+              <h2 data-i18n="ai.explainerTitle">Қаржы білімін қарапайым түсіндіру</h2>
+              <p data-i18n="ai.explainerBody">Көмекші негізгі ұғымдарды түсіндіреді және енгізген сандарыңыз бойынша оқу сценарийін есептейді.</p>
+              <p data-i18n="ai.privacyNote">Бұл чат сыртқы AI қызметіне қосылмайды. Нақты баға, жаңалық немесе жеке қаржылық шешім туралы мәліметті ресми дереккөзден тексеріңіз.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page-view profile-page" data-view="profile" hidden>
+          <header class="research-hero profile-hero">
+            <div class="hero-tag">FINPATH · PROFILE</div>
+            <h1 data-i18n="page.profile">Профиль</h1>
+            <p data-i18n="profile.subtitle">Осы браузердегі аккаунтыңыз бен бастапқы таңдауларыңыз.</p>
+          </header>
+          <div class="profile-layout">
+            <section class="profile-card">
+              <span class="portfolio-kicker" data-i18n="profile.personalDetails">ЖЕКЕ МӘЛІМЕТТЕР</span>
+              <h2 data-i18n="profile.accountInfo">Аккаунт ақпараты</h2>
+              <form id="profile-form" class="profile-form">
+                <label class="research-field"><span data-i18n="profile.name">Атыңыз</span><input id="profile-name" type="text" maxlength="60" required /></label>
+                <label class="research-field"><span data-i18n="profile.username">Логин</span><input id="profile-username" type="text" readonly /></label>
+                <button class="recalculate-button" type="submit" data-i18n="profile.saveName">Атын сақтау</button>
+              </form>
+              <p id="profile-status" class="profile-status" role="status"></p>
+            </section>
+            <section class="profile-card">
+              <span class="portfolio-kicker" data-i18n="profile.preferences">БАСТАПҚЫ ТАҢДАУЛАР</span>
+              <h2 data-i18n="profile.financePath">Сіздің қаржы бағытыңыз</h2>
+              <dl class="profile-details">
+                <div><dt>Қызығушылығы</dt><dd id="profile-interest">—</dd></div>
+                <div><dt>Қаржылық мақсаты</dt><dd id="profile-plan">—</dd></div>
+              </dl>
+              <p class="profile-local-note">Аккаунт осы браузерде сақталады. Басқа құрылғыдан кіргенде бұл деректер автоматты түрде берілмейді.</p>
+            </section>
+          </div>
         </section>
       </main>
     </div>

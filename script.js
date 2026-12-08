@@ -1,7 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
   const appShell = document.querySelector('.app-shell');
-  const menuToggle = document.querySelector('.menu-toggle');
   const navItems = Array.from(document.querySelectorAll('.nav-item'));
+  const assistantTabs = Array.from(document.querySelectorAll('[data-assistant-tab]'));
+  const assistantTabsContainer = document.querySelector('#assistant-tabs');
   const pageViews = Array.from(document.querySelectorAll('.page-view'));
   const signupDialog = document.querySelector('#signup-dialog');
   const signupForm = document.querySelector('#signup-form');
@@ -15,6 +16,1215 @@ document.addEventListener('DOMContentLoaded', () => {
   const registrationError = document.querySelector('#registration-error');
   const localAccountsKey = 'finpath-local-accounts-v1';
   const localSessionKey = 'finpath-local-session-v1';
+  const uiPreferencesKey = 'finpath-ui-preferences-v1';
+  const siteLanguageSelect = document.querySelector('#site-language');
+  const welcomeLanguageSelect = document.querySelector('#welcome-language');
+  const themeToggle = document.querySelector('#theme-toggle');
+  const preferenceStatus = document.querySelector('#preference-status');
+  const translations = {
+    kk: {
+      'language.label': 'Тіл',
+      'theme.dark': 'Қараңғы тақырыпты қосу',
+      'theme.light': 'Ашық тақырыпты қосу',
+      'nav.academy': 'Академия',
+      'nav.assistant': 'Ассистент',
+      'nav.ai': 'FinPath AI',
+      'nav.profile': 'Профиль',
+      'account.login': 'Аккаунтқа кіру',
+      'account.logout': 'Шығу',
+      'tab.home': 'Жалпы шолу',
+      'tab.goals': 'Менің мақсаттарым',
+      'tab.news': 'Қаржылық жаңалықтар',
+      'tab.research': 'Активті зерттеу',
+      'tab.broker': 'Брокерлік шот',
+      'page.portfolio': 'Менің портфелім',
+      'page.goals': 'Мақсаттар навигаторы',
+      'page.news': 'Нарық жаңалықтары',
+      'page.broker': 'Брокер',
+      'page.research': 'Активті зерттеу',
+      'page.ai': 'FinPath AI',
+      'page.profile': 'Профиль',
+      'portfolio.newPosition': 'Жаңа позиция',
+      'portfolio.myAssets': 'Менің активтерім',
+      'news.readClearly': 'Нарықты қысқа әрі түсінікті оқыңыз',
+      'news.lead': 'Компанияға қатысты ақпаратты, дереккөзді және инвестор үшін ықтимал маңызын тексеріңіз.',
+      'academy.heroFirst': 'Қаржы әлемін',
+      'academy.heroSecond': 'үйренуден баста',
+      'ai.localAssistant': 'ЖЕРГІЛІКТІ ОҚУ КӨМЕКШІСІ',
+      'ai.ask': 'Сұрағыңызды жазыңыз',
+      'ai.localNote': 'Жауаптар осы браузерде дайындалады; нақты нарық дерегі қолданылмайды.',
+      'ai.explainerTitle': 'Қаржы білімін қарапайым түсіндіру',
+      'profile.accountInfo': 'Аккаунт ақпараты',
+      'profile.name': 'Атыңыз',
+      'profile.username': 'Логин',
+      'profile.saveName': 'Атын сақтау',
+      'profile.financePath': 'Сіздің қаржы бағытыңыз',
+      'profile.subtitle': 'Осы браузердегі аккаунтыңыз бен бастапқы таңдауларыңыз.',
+      'profile.personalDetails': 'ЖЕКЕ МӘЛІМЕТТЕР',
+      'profile.preferences': 'БАСТАПҚЫ ТАҢДАУЛАР',
+      'ai.placeholder': 'Мысалы: күрделі пайыз деген не?',
+      'ai.prompt.compound': 'Күрделі пайыз деген не?',
+      'ai.prompt.inflation': 'Инфляцияны түсіндір',
+      'ai.prompt.var': '95% VaR нені білдіреді?',
+      'ai.prompt.savings': 'Жинақ мысалы',
+      'ai.explainerBody': 'Көмекші негізгі ұғымдарды түсіндіреді және енгізген сандарыңыз бойынша оқу сценарийін есептейді.',
+      'ai.privacyNote': 'Бұл чат сыртқы AI қызметіне қосылмайды. Нақты баға, жаңалық немесе жеке қаржылық шешім туралы мәліметті ресми дереккөзден тексеріңіз.',
+      'ai.welcome': 'Сәлем! Қаржы тақырыбындағы сұрағыңызды жазыңыз. Бұл — осы браузерде жұмыс істейтін оқу көмекшісі.',
+      'ai.you': 'Сіз',
+      'ai.assumption': 'Болжамдар: бастапқы сома 0 ₸, жарна ай соңында қосылады.',
+      'ai.method': 'Әдіс: ай сайын капиталдандыру. 8% және 12% — тек мысал сценарийлері, кепілдік емес.',
+      'ai.noMarketData': 'Нарық дерегі қолданылған жоқ.'
+    },
+    ru: {
+      'language.label': 'Язык',
+      'theme.dark': 'Включить тёмную тему',
+      'theme.light': 'Включить светлую тему',
+      'nav.academy': 'Академия',
+      'nav.assistant': 'Ассистент',
+      'nav.ai': 'FinPath AI',
+      'nav.profile': 'Профиль',
+      'account.login': 'Войти в аккаунт',
+      'account.logout': 'Выйти',
+      'tab.home': 'Обзор',
+      'tab.goals': 'Мои цели',
+      'tab.news': 'Финансовые новости',
+      'tab.research': 'Изучение активов',
+      'tab.broker': 'Брокерский счёт',
+      'page.portfolio': 'Мой портфель',
+      'page.goals': 'Навигатор целей',
+      'page.news': 'Новости рынка',
+      'page.broker': 'Брокер',
+      'page.research': 'Изучение активов',
+      'page.ai': 'FinPath AI',
+      'page.profile': 'Профиль',
+      'portfolio.newPosition': 'Новая позиция',
+      'portfolio.myAssets': 'Мои активы',
+      'news.readClearly': 'Читайте новости рынка понятно и кратко',
+      'news.lead': 'Проверяйте информацию о компании, источник и возможное значение для инвестора.',
+      'academy.heroFirst': 'Изучайте мир',
+      'academy.heroSecond': 'финансов',
+      'ai.localAssistant': 'ЛОКАЛЬНЫЙ УЧЕБНЫЙ ПОМОЩНИК',
+      'ai.ask': 'Напишите свой вопрос',
+      'ai.localNote': 'Ответы формируются в этом браузере; данные реального рынка не используются.',
+      'ai.explainerTitle': 'Простые объяснения финансовых тем',
+      'profile.accountInfo': 'Данные аккаунта',
+      'profile.name': 'Имя',
+      'profile.username': 'Логин',
+      'profile.saveName': 'Сохранить имя',
+      'profile.financePath': 'Ваш финансовый путь',
+      'profile.subtitle': 'Аккаунт и ваши начальные предпочтения в этом браузере.',
+      'profile.personalDetails': 'ЛИЧНЫЕ ДАННЫЕ',
+      'profile.preferences': 'НАЧАЛЬНЫЕ ПРЕДПОЧТЕНИЯ',
+      'ai.placeholder': 'Например: что такое сложный процент?',
+      'ai.prompt.compound': 'Что такое сложный процент?',
+      'ai.prompt.inflation': 'Объясните инфляцию',
+      'ai.prompt.var': 'Что означает VaR 95%?',
+      'ai.prompt.savings': 'Пример накоплений',
+      'ai.explainerBody': 'Помощник объясняет основные понятия и рассчитывает учебные сценарии по введённым вами числам.',
+      'ai.privacyNote': 'Этот чат не подключён к внешнему AI-сервису. Проверяйте актуальные цены и новости по официальным источникам.',
+      'ai.welcome': 'Здравствуйте! Задайте вопрос о финансах. Это учебный помощник, работающий в браузере.',
+      'ai.you': 'Вы',
+      'ai.assumption': 'Допущения: начальная сумма — 0 ₸, взнос вносится в конце месяца.',
+      'ai.method': 'Метод: ежемесячная капитализация. 8% и 12% — примеры сценариев, а не гарантия.',
+      'ai.noMarketData': 'Рыночные данные не использовались.'
+    },
+    en: {
+      'language.label': 'Language',
+      'theme.dark': 'Enable dark theme',
+      'theme.light': 'Enable light theme',
+      'nav.academy': 'Academy',
+      'nav.assistant': 'Assistant',
+      'nav.ai': 'FinPath AI',
+      'nav.profile': 'Profile',
+      'account.login': 'Sign in',
+      'account.logout': 'Sign out',
+      'tab.home': 'Overview',
+      'tab.goals': 'My goals',
+      'tab.news': 'Financial news',
+      'tab.research': 'Asset research',
+      'tab.broker': 'Brokerage account',
+      'page.portfolio': 'My portfolio',
+      'page.goals': 'Goals navigator',
+      'page.news': 'Market news',
+      'page.broker': 'Broker',
+      'page.research': 'Asset research',
+      'page.ai': 'FinPath AI',
+      'page.profile': 'Profile',
+      'portfolio.newPosition': 'New position',
+      'portfolio.myAssets': 'My assets',
+      'news.readClearly': 'Understand market news at a glance',
+      'news.lead': 'Check company information, its source, and why it may matter to investors.',
+      'academy.heroFirst': 'Explore the world',
+      'academy.heroSecond': 'of finance',
+      'ai.localAssistant': 'LOCAL LEARNING ASSISTANT',
+      'ai.ask': 'Write your question',
+      'ai.localNote': 'Answers are generated in this browser; live market data is not used.',
+      'ai.explainerTitle': 'Financial concepts, explained simply',
+      'profile.accountInfo': 'Account information',
+      'profile.name': 'Name',
+      'profile.username': 'Username',
+      'profile.saveName': 'Save name',
+      'profile.financePath': 'Your financial path',
+      'profile.subtitle': 'Your account and initial preferences in this browser.',
+      'profile.personalDetails': 'PERSONAL DETAILS',
+      'profile.preferences': 'INITIAL PREFERENCES',
+      'ai.placeholder': 'For example: what is compound interest?',
+      'ai.prompt.compound': 'What is compound interest?',
+      'ai.prompt.inflation': 'Explain inflation',
+      'ai.prompt.var': 'What does 95% VaR mean?',
+      'ai.prompt.savings': 'Savings example',
+      'ai.explainerBody': 'The assistant explains key concepts and calculates learning scenarios from numbers you enter.',
+      'ai.privacyNote': 'This chat does not connect to an external AI service. Verify current prices and news using official sources.',
+      'ai.welcome': 'Hello! Ask a question about finance. This learning assistant runs in your browser.',
+      'ai.you': 'You',
+      'ai.assumption': 'Assumptions: starting balance is 0 ₸ and each deposit is made at month-end.',
+      'ai.method': 'Method: monthly compounding. 8% and 12% are illustrative scenarios, not guarantees.',
+      'ai.noMarketData': 'No market data was used.'
+    }
+  };
+  const phraseTranslations = {
+    'ҚАРЖЫНЫ ТҮСІНУДІҢ ЖАҢА ЖОЛЫ': ['НОВЫЙ ПУТЬ К ФИНАНСОВОЙ ГРАМОТНОСТИ', 'A NEW WAY TO UNDERSTAND MONEY'],
+    'Ақшаңызды': ['Направляйте деньги', 'Put your money'],
+    'мақсатыңызға': ['к своей цели.', 'toward your goals.'],
+    'қарай бағыттаңыз.': ['', ''],
+    'FinPath KZ — қаржыны жоспарлауды, инвестиция негіздерін үйренуді және өз сценарийлеріңізді есептеуді бір жерге жинаған оқу платформасы.': ['FinPath KZ — учебная платформа для планирования финансов, изучения основ инвестирования и расчёта собственных сценариев.', 'FinPath KZ is a learning platform for financial planning, investing basics, and calculating your own scenarios.'],
+    'Қаржы мақсатын жоспарлаңыз': ['Планируйте финансовые цели', 'Plan a financial goal'],
+    'Портфель мен нарықты зерттеңіз': ['Изучайте портфель и рынок', 'Explore portfolios and markets'],
+    'Есептер арқылы үйреніңіз': ['Учитесь на расчётах', 'Learn with practical calculations'],
+    'Танысуды бастау': ['Начать знакомство', 'Get started'],
+    'Алдымен бірнеше сұрақ, содан кейін осы құрылғыда аккаунт ашасыз.': ['Сначала ответьте на несколько вопросов, затем создайте аккаунт на этом устройстве.', 'Answer a few questions, then create an account on this device.'],
+    'СЕНІҢ ҚАРЖЫ ЖОЛЫҢ': ['ВАШ ФИНАНСОВЫЙ ПУТЬ', 'YOUR FINANCIAL JOURNEY'],
+    '● ОҚУ': ['● ОБУЧЕНИЕ', '● LEARNING'],
+    'МАҚСАТ': ['ЦЕЛЬ', 'GOAL'],
+    'БІЛІМ': ['ЗНАНИЯ', 'KNOWLEDGE'],
+    'ЖОСПАР': ['ПЛАН', 'PLAN'],
+    'Келесі қадам — сенің таңдауың': ['Следующий шаг выбираете вы', 'The next step is yours to choose'],
+    'Өз мақсатыңнан баста': ['Начните со своей цели', 'Start with your goal'],
+    'Үйрен': ['Учитесь', 'Learn'],
+    'Жоспарла': ['Планируйте', 'Plan'],
+    'САҒАН САЙ БАСТАУ ҮШІН': ['ЧТОБЫ НАЧАТЬ С ТОГО, ЧТО ВАЖНО ВАМ', 'A START THAT FITS YOU'],
+    'Қаржы жолыңды неден бастағың келеді?': ['С чего вы хотите начать свой финансовый путь?', 'Where would you like to begin your financial journey?'],
+    'Жауаптарың оқу тәжірибесін бейімдеуге көмектеседі.': ['Ваши ответы помогут настроить обучение.', 'Your answers help tailor your learning experience.'],
+    'FinPath-қа не үшін қызықтың?': ['Что привело вас в FinPath?', 'What brought you to FinPath?'],
+    'Біреуін таңдаңыз': ['Выберите вариант', 'Choose one'],
+    'Ақшамды жоспарлап, шығынымды түсінгім келеді': ['Хочу планировать деньги и понимать свои расходы', 'I want to plan my money and understand my spending'],
+    'Инвестиция негіздерін үйренгім келеді': ['Хочу изучить основы инвестирования', 'I want to learn the basics of investing'],
+    'Портфелімді бақылап, активтерді зерттегім келеді': ['Хочу следить за портфелем и изучать активы', 'I want to track my portfolio and research assets'],
+    'Қаржылық мақсатыма жоспар құрғым келеді': ['Хочу составить план для своей финансовой цели', 'I want to make a plan for a financial goal'],
+    'Қаржы тақырыбына қызығамын': ['Интересуюсь финансами', 'I am interested in finance'],
+    'Алдағы уақытта қандай қаржылық мақсатың бар?': ['Какую финансовую цель вы ставите перед собой?', 'What financial goal are you working toward?'],
+    '← Артқа': ['← Назад', '← Back'],
+    'Жалғастыру': ['Продолжить', 'Continue'],
+    'СОҢҒЫ ҚАДАМ · АККАУНТ': ['ПОСЛЕДНИЙ ШАГ · АККАУНТ', 'FINAL STEP · ACCOUNT'],
+    'Өз жолыңды баста.': ['Начните свой путь.', 'Start your journey.'],
+    'Аккаунт пен деректер осы браузерде ғана сақталады. Басқа құрылғыдан кіре алмайсыз.': ['Аккаунт и данные сохраняются только в этом браузере. Войти с другого устройства не получится.', 'Your account and data are saved only in this browser. You cannot sign in from another device.'],
+    'Атыңыз': ['Ваше имя', 'Your name'],
+    'Логин ойлап табыңыз': ['Придумайте логин', 'Choose a username'],
+    '3–32 таңба: латын әрпі, сан, нүкте, сызықша немесе _': ['3–32 символа: латинские буквы, цифры, точка, дефис или _', '3–32 characters: Latin letters, numbers, period, hyphen, or _'],
+    'Құпиясөз ойлап табыңыз': ['Придумайте пароль', 'Create a password'],
+    'Құпиясөз браузерде хэш түрінде сақталады. Бұл серверлік аккаунт емес.': ['Пароль хранится в браузере в виде хэша. Это не серверный аккаунт.', 'Your password is stored as a hash in this browser. This is not a server-side account.'],
+    'Аккаунт ашу': ['Создать аккаунт', 'Create account'],
+    'Аккаунтыңыз бар ма?': ['Уже есть аккаунт?', 'Already have an account?'],
+    'Қаржылық білім мен жоспарлауға арналған оқу кеңістігі': ['Пространство для изучения финансов и планирования', 'A learning space for financial education and planning'],
+    'Қош келдіңіз!': ['Добро пожаловать!', 'Welcome!'],
+    'Капитал → инвестиция → мақсат': ['Капитал → инвестиции → цель', 'Capital → investing → goals'],
+    'ҚАРЖЫЛЫҚ ӨСУ БАҒЫТЫ': ['ПУТЬ ФИНАНСОВОГО РОСТА', 'A PATH TO FINANCIAL GROWTH'],
+    'ПОРТФЕЛЬДЕГІ АКТИВТЕР ҚҰНЫ': ['СТОИМОСТЬ АКТИВОВ В ПОРТФЕЛЕ', 'PORTFOLIO ASSET VALUE'],
+    'Соңғы енгізілген бағалар бойынша есептік құн': ['Расчётная стоимость по последним введённым ценам', 'Estimated value based on the latest prices you entered'],
+    'САТЫП АЛЫНҒАН АКТИВТЕР': ['КУПЛЕННЫЕ АКТИВЫ', 'ASSETS OWNED'],
+    'Әзірге актив жоқ': ['Пока активов нет', 'No assets yet'],
+    'АЛҒАШҚЫ ҚАДАМ · ТЕГІН ОҚУ ҚҰРАЛЫ': ['ПЕРВЫЙ ШАГ · БЕСПЛАТНЫЙ УЧЕБНЫЙ ИНСТРУМЕНТ', 'FIRST STEP · FREE LEARNING TOOL'],
+    'Бірінші нәтижеге дейінгі жол': ['Путь к первому результату', 'Your path to a first result'],
+    'Тіркелмей-ақ бастаңыз. Бұл — оқу симуляторы: нақты ақша салынбайды және брокерге тапсырыс жіберілмейді.': ['Начните без регистрации. Это учебный симулятор: реальные деньги не вкладываются, поручения брокеру не отправляются.', 'Start without signing up. This is a learning simulator: no real money is invested and no orders are sent to a broker.'],
+    'Негізін үйреніңіз': ['Изучите основы', 'Learn the basics'],
+    'Қарапайым сабақтан бастап, инвестиция ұғымдарын түсініңіз.': ['Начните с простого урока и разберитесь в понятиях инвестирования.', 'Start with a simple lesson and understand investing concepts.'],
+    'Академияны ашу →': ['Открыть академию →', 'Open Academy →'],
+    'Оқу портфелін құрыңыз': ['Создайте учебный портфель', 'Build a learning portfolio'],
+    'Актив пен соманы енгізіп, есептік өзгерісті бақылаңыз.': ['Укажите актив и сумму, затем следите за расчётными изменениями.', 'Enter an asset and amount, then track estimated changes.'],
+    'Портфельге өту →': ['Перейти к портфелю →', 'Go to portfolio →'],
+    'Мақсат қойыңыз': ['Поставьте цель', 'Set a goal'],
+    'Жинақ мақсатын таңдап, прогресті портфельмен салыстырыңыз.': ['Выберите цель накоплений и сравнивайте прогресс с портфелем.', 'Choose a savings goal and compare your progress with your portfolio.'],
+    'Мақсаттарды көру →': ['Посмотреть цели →', 'View goals →'],
+    'СЕНІҢ АКТИВТЕРІҢ': ['ВАШИ АКТИВЫ', 'YOUR ASSETS'],
+    'Портфель': ['Портфель', 'Portfolio'],
+    'Портфельді ашу': ['Открыть портфель', 'Open portfolio'],
+    'ЖОСПАРҒА ЖЕТУ': ['ДОСТИЧЬ ЦЕЛИ', 'REACH YOUR GOAL'],
+    'Мақсаттар': ['Цели', 'Goals'],
+    'Мақсаттарды ашу': ['Открыть цели', 'Open goals'],
+    'Сіздің портфеліңіз': ['Ваш портфель', 'Your portfolio'],
+    'мақсаттарға бөлінген салым': ['взносы, распределённые по целям', 'contributions allocated to goals'],
+    'Мақсат сомаларын өзіңіз енгізіңіз': ['Введите суммы целей самостоятельно', 'Enter your goal amounts'],
+    'Мақсаттар бөлімінде': ['В разделе «Цели»', 'In the Goals section'],
+    'РЕСМИ ДЕРЕККӨЗДЕР · ЖАРИЯЛАНҒАН КҮНІ КӨРСЕТІЛГЕН': ['ОФИЦИАЛЬНЫЕ ИСТОЧНИКИ · УКАЗАНА ДАТА ПУБЛИКАЦИИ', 'OFFICIAL SOURCES · PUBLICATION DATES SHOWN'],
+    'Портфеліңдегі компания жаңалықтары': ['Новости компаний из вашего портфеля', 'Company news from your portfolio'],
+    'Соңғы дерек: 11.11.2026': ['Последние данные: 11.11.2026', 'Latest update: 11.11.2026'],
+    'Позициялардың құны · есептік': ['Стоимость позиций · расчётная', 'Position value · estimated'],
+    'Сатып алу құны · енгізілген': ['Стоимость покупки · введённая', 'Purchase value · entered'],
+    'Өзгеріс · есептік': ['Изменение · расчётное', 'Change · estimated'],
+    'Құн соңғы енгізілген актив бағалары бойынша есептеледі; бағалар автоматты жаңартылмайды.': ['Стоимость рассчитывается по последним введённым ценам активов; цены не обновляются автоматически.', 'Value is calculated using the latest asset prices you entered; prices are not updated automatically.'],
+    'Енгізілген бағалар бойынша құны': ['Стоимость по введённым ценам', 'Value at entered prices'],
+    'салынған қаражатқа қатысты': ['относительно вложенных средств', 'relative to invested amount'],
+    'позиция': ['позиция', 'position'],
+    'Актив қосқанда портфель құрамы көрінеді': ['Состав портфеля появится после добавления актива', 'Your portfolio allocation will appear after you add an asset'],
+    'Салынған қаражат': ['Вложенные средства', 'Invested amount'],
+    'Жалпы кіріс / шығын': ['Общий доход / убыток', 'Total gain / loss'],
+    'Позициялар': ['Позиции', 'Positions'],
+    'Портфельдегі актив саны': ['Количество активов в портфеле', 'Number of assets in portfolio'],
+    'Қолданылған мақсат санаты': ['Использованные категории целей', 'Goal categories used'],
+    'USD → KZT бағамы': ['Курс USD → KZT', 'USD → KZT exchange rate'],
+    'Теңгедегі есептер үшін бағамды енгізіңіз.': ['Введите курс для расчётов в тенге.', 'Enter an exchange rate for calculations in tenge.'],
+    'ЖАҢА ИНВЕСТИЦИЯ': ['НОВАЯ ИНВЕСТИЦИЯ', 'NEW INVESTMENT'],
+    'Актив': ['Актив', 'Asset'],
+    'Gold': ['Золото', 'Gold'],
+    'Депозит': ['Депозит', 'Deposit'],
+    'Соңғы нарық бағасы, USD / акция': ['Последняя рыночная цена, USD / акция', 'Latest market price, USD / share'],
+    'Сатып алынған акция саны': ['Количество купленных акций', 'Number of shares purchased'],
+    'Баға мен саны автоматты жүктелмейді: брокер қосылмаған. Сатып алған акция саны мен соңғы көрген бағаны өзіңіз енгізіңіз.': ['Цена и количество не загружаются автоматически: брокер не подключён. Введите количество купленных акций и последнюю известную вам цену.', 'Price and quantity are not loaded automatically because no broker is connected. Enter the number of shares you own and the latest price you saw.'],
+    'Мақсат': ['Цель', 'Goal'],
+    'Көлік': ['Автомобиль', 'Car'],
+    'Телефон': ['Телефон', 'Phone'],
+    'Зейнет': ['Пенсия', 'Retirement'],
+    'Білім': ['Образование', 'Education'],
+    'Қаржылық қор': ['Финансовый резерв', 'Emergency fund'],
+    'Басқа': ['Другое', 'Other'],
+    'Мақсатты жазыңыз': ['Укажите цель', 'Enter a goal'],
+    'Позицияны сақтау': ['Сохранить позицию', 'Save position'],
+    'Соманы теңгемен енгізіңіз. Нақты баға мен бағам арқылы алынатын бөлшек акция автоматты есептеледі.': ['Введите сумму в тенге. Доля акции автоматически рассчитывается по введённым цене и курсу.', 'Enter the amount in tenge. Fractional shares are calculated from the price and exchange rate you provide.'],
+    'ПОРТФЕЛЬ ҚҰРАМЫ': ['СОСТАВ ПОРТФЕЛЯ', 'PORTFOLIO HOLDINGS'],
+    'Барлығын өшіру': ['Удалить всё', 'Clear all'],
+    'Портфель әлі бос': ['Портфель пока пуст', 'Your portfolio is empty'],
+    'Алғашқы активіңізді қоссаңыз, осы жерде толық тізім мен мақсат бойынша үлесі көрінеді.': ['Добавьте первый актив — здесь появится полный список и распределение по целям.', 'Add your first asset to see the full list and its allocation by goal here.'],
+    'ҚАРЖЫНЫҢ БАҒЫТЫ': ['РАСПРЕДЕЛЕНИЕ СРЕДСТВ', 'WHERE YOUR MONEY GOES'],
+    'Мақсаттар бойынша бөлініс': ['Распределение по целям', 'Allocation by goal'],
+    'Позиция қосылғанда бөлініс осы жерде есептеледі.': ['Распределение будет рассчитано после добавления позиции.', 'Allocation will be calculated here once you add a position.'],
+    'ӨСІМДІ ЗЕРТТЕУ': ['ИЗУЧИТЕ РОСТ', 'EXPLORE GROWTH'],
+    'Табысты қайта инвестициялау уақыт өте капиталдың қалай өзгеретінін есептеңіз.': ['Рассчитайте, как реинвестирование дохода меняет капитал со временем.', 'Explore how reinvesting returns can change your capital over time.'],
+    'Бастапқы капитал, ₸': ['Начальный капитал, ₸', 'Starting capital, ₸'],
+    'Ай сайынғы салым, ₸': ['Ежемесячный взнос, ₸', 'Monthly contribution, ₸'],
+    'Жылдық пайыз, %': ['Годовая ставка, %', 'Annual rate, %'],
+    'Мерзім, жыл': ['Срок, лет', 'Term, years'],
+    'Нақты активпен тексеру': ['Проверить на реальном активе', 'Compare with an actual asset'],
+    'Есептеу': ['Рассчитать', 'Calculate'],
+    'Портфель сомасын қою': ['Подставить сумму портфеля', 'Use portfolio amount'],
+    'Нақты тарихпен есептеу': ['Рассчитать по историческим данным', 'Calculate using historical data'],
+    'Мерзім соңындағы капитал': ['Капитал в конце срока', 'Capital at end of term'],
+    'Өз қаражатыңыз': ['Ваши вложения', 'Your contributions'],
+    'Пайыздан түскен өсім': ['Прирост за счёт процентов', 'Growth from interest'],
+    'Капиталдың болжамды өсуі': ['Прогнозируемый рост капитала', 'Estimated capital growth'],
+    'Болжамды капитал': ['Прогнозируемый капитал', 'Projected capital'],
+    'Өз салымдарыңыз': ['Ваши взносы', 'Your contributions'],
+    'Ақшаңыздың жыл сайынғы қозғалысы': ['Изменение ваших средств по годам', 'Your money over time'],
+    'FINPATH · GOALS': ['FINPATH · ЦЕЛИ', 'FINPATH · GOALS'],
+    'Капиталды өмірлік мақсатқа байланыстырыңыз': ['Свяжите капитал с жизненной целью', 'Connect your capital to a life goal'],
+    'НАҚТЫ ПОРТФЕЛЬ ДЕРЕГІ': ['ФАКТИЧЕСКИЕ ДАННЫЕ ПОРТФЕЛЯ', 'ACTUAL PORTFOLIO DATA'],
+    'Мақсаттар бойынша салымдар': ['Взносы по целям', 'Contributions by goal'],
+    'Диаграмма портфельге енгізілген соманы мақсаттар бойынша көрсетеді; уақыт бойынша өзгерісті тек сақталған тарих бар болса ғана көрсетуге болады.': ['Диаграмма показывает суммы, внесённые в портфель, по целям. Изменения во времени доступны только при наличии сохранённой истории.', 'The chart shows portfolio amounts by goal. Changes over time are available only when saved history exists.'],
+    'Прогресс портфельдегі нақты енгізілген қаражат пен автоматты алынған USD/KZT бағамы негізінде есептеледі. Нарық бағасының өзгеруі мақсатқа жету уақытын өзгертуі мүмкін.': ['Прогресс рассчитывается по фактически внесённым в портфель средствам и автоматически полученному курсу USD/KZT. Изменение рыночной цены может повлиять на срок достижения цели.', 'Progress uses the amount entered in your portfolio and the automatically retrieved USD/KZT rate. Market price changes may affect how long it takes to reach your goal.'],
+    'FINPATH · NEWS': ['FINPATH · НОВОСТИ', 'FINPATH · NEWS'],
+    'Әлемдегі ірі компаниялар туралы жаңалықтар мен оларды түсінуге арналған қысқаша мәлімет.': ['Новости о крупнейших мировых компаниях и краткие пояснения к ним.', 'News about major global companies, with brief explanations.'],
+    'Компания не айтты?': ['Что сообщила компания?', 'What did the company say?'],
+    'Ресми дереккөздегі негізгі факт.': ['Главный факт из официального источника.', 'The key fact from an official source.'],
+    'Неге маңызды?': ['Почему это важно?', 'Why does it matter?'],
+    'Өнім, табыс немесе сұранысқа ықпалы.': ['Влияние на продукт, доход или спрос.', 'Potential impact on products, revenue, or demand.'],
+    'Инвестор не істейді?': ['Что может сделать инвестор?', 'What can an investor do?'],
+    'Асықпай тексеретін келесі қадам.': ['Следующий шаг — спокойно всё проверить.', 'A next step to verify without rushing.'],
+    'Барлығы': ['Все', 'All'],
+    'Оқығаннан кейін тексеріңіз': ['Проверьте после прочтения', 'Check after reading'],
+    'Компания жаңалығы баға міндетті түрде өседі деген белгі емес.': ['Новости компании не означают, что цена обязательно вырастет.', 'Company news does not mean the price will necessarily rise.'],
+    'Қысқаша шолулар 2026 жылғы 11 қарашада жарияланған материалдарға негізделген. Толық мәтінді әр жаңалықтағы дереккөзден оқыңыз; сарапшы пікірі немесе бір күндік баға қозғалысы болашақ кіріске кепіл емес.': ['Краткие обзоры основаны на материалах, опубликованных 11 ноября 2026 года. Читайте полный текст в источнике каждой новости; мнение эксперта или движение цены за один день не гарантируют будущую доходность.', 'Briefings are based on material published on November 11, 2026. Read the full source for each story; expert opinion or a one-day price move does not guarantee future returns.'],
+    'FINPATH · BROKER': ['FINPATH · БРОКЕР', 'FINPATH · BROKER'],
+    'Инвестицияға апаратын келесі қадам': ['Следующий шаг к инвестированию', 'The next step toward investing'],
+    'ӘЗІРЛЕУ ҮСТІНДЕ': ['В РАЗРАБОТКЕ', 'IN DEVELOPMENT'],
+    'Бұл бөлім әзірге қолжетімсіз': ['Этот раздел пока недоступен', 'This section is not available yet'],
+    'Брокер сервистерімен байланыс әлі қосылған жоқ. Бұл бөлім дайын болғанда осы жерден брокер туралы ақпарат пен қосылу мүмкіндігін көресіз.': ['Подключение к брокерским сервисам ещё не настроено. Когда раздел будет готов, здесь появится информация о брокере и способе подключения.', 'Broker services are not connected yet. When this section is ready, broker information and connection options will appear here.'],
+    'FINPATH · AI': ['FINPATH · AI', 'FINPATH · AI'],
+    'Қаржы тақырыптарын түсінуге және оқу есептерін қарастыруға көмектеседі.': ['Помогает разбираться в финансах и учебных расчётах.', 'Helps explain financial topics and learning calculations.'],
+    'API қолданылмайды': ['API не используется', 'No API used'],
+    'FinPath AI-ға сұрақ жазыңыз': ['Задайте вопрос FinPath AI', 'Ask FinPath AI a question'],
+    'Жіберу': ['Отправить', 'Send'],
+    'ҚАЛАЙ ЖҰМЫС ІСТЕЙДІ': ['КАК ЭТО РАБОТАЕТ', 'HOW IT WORKS'],
+    'Қызығушылығы': ['Интерес', 'Interest'],
+    'Қаржылық мақсаты': ['Финансовая цель', 'Financial goal'],
+    'Аккаунт осы браузерде сақталады. Басқа құрылғыдан кіргенде бұл деректер автоматты түрде берілмейді.': ['Аккаунт хранится в этом браузере. Данные не переносятся автоматически на другие устройства.', 'Your account is stored in this browser. Its data is not automatically available on other devices.'],
+    'FINPATH KZ · ҚОШ КЕЛДІҢІЗ': ['FINPATH KZ · ДОБРО ПОЖАЛОВАТЬ', 'FINPATH KZ · WELCOME'],
+    'Бұл құрылғыда сақталған аккаунтқа кіріңіз.': ['Войдите в аккаунт, сохранённый на этом устройстве.', 'Sign in to the account saved on this device.'],
+    'Құпиясөз': ['Пароль', 'Password'],
+    'Кіру': ['Войти', 'Sign in'],
+    'Аккаунтыңыз жоқ па?': ['Нет аккаунта?', 'No account yet?'],
+    'Тіркелу': ['Зарегистрироваться', 'Create account'],
+    'FINPATH · ОҚУ ОРТАЛЫҒЫ': ['FINPATH · УЧЕБНЫЙ ЦЕНТР', 'FINPATH · LEARNING CENTER'],
+    'Алдымен инвестиция негіздерін меңгер. Ал трейдинг академиясы осы оқу бағытын аяқтағаннан кейін ашылады.': ['Сначала изучите основы инвестирования. Академия трейдинга откроется после завершения этого курса.', 'Start with investing basics. The trading academy unlocks after you complete this learning path.'],
+    'ИНВЕСТИЦИЯ': ['ИНВЕСТИРОВАНИЕ', 'INVESTING'],
+    'ҚАРЖЫЛЫҚ САУАТ': ['ФИНАНСОВАЯ ГРАМОТНОСТЬ', 'FINANCIAL LITERACY'],
+    'ТӘУЕКЕЛДІ БАСҚАРУ': ['УПРАВЛЕНИЕ РИСКАМИ', 'RISK MANAGEMENT'],
+    'ҚАРЖЫЛЫҚ ЖОСПАРЛАУ': ['ФИНАНСОВОЕ ПЛАНИРОВАНИЕ', 'FINANCIAL PLANNING'],
+    'ҚҰН': ['СТОИМОСТЬ', 'VALUE'],
+    'БҮГІН': ['СЕГОДНЯ', 'TODAY'],
+    'УАҚЫТ': ['ВРЕМЯ', 'TIME'],
+    '1-БАҒЫТ · БАСТАПҚЫ ДЕҢГЕЙ': ['НАПРАВЛЕНИЕ 1 · НАЧАЛЬНЫЙ УРОВЕНЬ', 'PATH 1 · BEGINNER'],
+    'ЖАЛПЫ ИНВЕСТИЦИЯ': ['ОСНОВЫ ИНВЕСТИРОВАНИЯ', 'INVESTING BASICS'],
+    'Инвестицияны нөлден үйрен': ['Изучите инвестирование с нуля', 'Learn investing from scratch'],
+    'Активтерді, инвестиция стратегияларын және тәуекелді түсініп, қаржылық шешімдерді сенімді қабылдауға қажетті негізді меңгер.': ['Разберитесь в активах, инвестиционных стратегиях и рисках, чтобы увереннее принимать финансовые решения.', 'Understand assets, investment strategies, and risk to build a foundation for confident financial decisions.'],
+    'Акциялар мен ETF': ['Акции и ETF', 'Stocks and ETFs'],
+    'Симуляциялар': ['Симуляции', 'Simulations'],
+    'ОҚУ ҮЛГІСІ': ['УЧЕБНЫЙ ПРИМЕР', 'LEARNING EXAMPLE'],
+    'Капитал динамикасы ↗': ['Динамика капитала ↗', 'Capital growth ↗'],
+    '2-БАҒЫТ · КЕЙІНГІ ДЕҢГЕЙ': ['НАПРАВЛЕНИЕ 2 · СЛЕДУЮЩИЙ УРОВЕНЬ', 'PATH 2 · NEXT LEVEL'],
+    'TRADING ACADEMY': ['АКАДЕМИЯ ТРЕЙДИНГА', 'TRADING ACADEMY'],
+    'Трейдинг академиясы': ['Академия трейдинга', 'Trading Academy'],
+    'Нарықты оқу, сауда стратегиялары және тәуекелді басқару бойынша келесі оқу бағыты.': ['Следующий этап обучения: анализ рынка, торговые стратегии и управление рисками.', 'The next learning path covers market analysis, trading strategies, and risk management.'],
+    'Графиктер': ['Графики', 'Charts'],
+    'Стратегиялар': ['Стратегии', 'Strategies'],
+    'Тәуекел': ['Риск', 'Risk'],
+    'Алдымен Жалпы инвестиция': ['Сначала пройдите курс «Основы инвестирования»', 'Complete Investing Basics first'],
+    'Бұл бағыт базалық оқу аяқталғаннан кейін қолжетімді болады.': ['Это направление станет доступно после завершения базового курса.', 'This path will become available after you complete the foundational course.'],
+    '3-БАҒЫТ · БАЗАЛЫҚ ДЕҢГЕЙ': ['НАПРАВЛЕНИЕ 3 · БАЗОВЫЙ УРОВЕНЬ', 'PATH 3 · FOUNDATIONS'],
+    'ҚАРЖЫЛЫҚ САУАТТЫЛЫҚ НЕГІЗДЕРІ': ['ОСНОВЫ ФИНАНСОВОЙ ГРАМОТНОСТИ', 'FINANCIAL LITERACY FOUNDATIONS'],
+    'Ақшаңызды басқаруды үйреніңіз': ['Научитесь управлять деньгами', 'Learn to manage your money'],
+    'Кіріс пен шығысты жоспарлау, қаржылық қауіпсіздік жастығын құру және қарызды саналы басқару туралы практикалық бағыт.': ['Практический курс по планированию доходов и расходов, созданию финансовой подушки и ответственному управлению долгами.', 'Practical guidance on budgeting income and expenses, building an emergency fund, and managing debt responsibly.'],
+    'Бюджет': ['Бюджет', 'Budget'],
+    'Жинақ': ['Накопления', 'Savings'],
+    'Қарыз': ['Долг', 'Debt'],
+    'Қауіпсіздік жастығы': ['Финансовая подушка', 'Emergency fund'],
+    'Ақша ағыны ↗': ['Денежный поток ↗', 'Cash flow ↗'],
+    'Жақында ашылады': ['Скоро откроется', 'Coming soon'],
+    'Күнделікті қаржыны басқару туралы практикалық сабақтар дайындалып жатыр.': ['Готовятся практические уроки по управлению личными финансами.', 'Practical lessons on managing personal finances are being prepared.'],
+    'Академияға қайту': ['Вернуться в академию', 'Back to Academy'],
+    'ЖАЛПЫ ИНВЕСТИЦИЯ · БАСТАПҚЫ ДЕҢГЕЙ': ['ОСНОВЫ ИНВЕСТИРОВАНИЯ · НАЧАЛЬНЫЙ УРОВЕНЬ', 'INVESTING BASICS · BEGINNER'],
+    'жүйелі үйреніңіз': ['системно', 'step by step'],
+    'Қаржылық мақсаттан бастап активтерді таңдауға, тәуекелді бағалауға және саналы шешім қабылдауға дейінгі негізгі ұғымдарды ретімен үйреніңіз.': ['Последовательно изучите ключевые понятия: от постановки финансовой цели и выбора активов до оценки риска и взвешенных решений.', 'Learn the key concepts in order, from setting financial goals and choosing assets to evaluating risk and making informed decisions.'],
+    'Бірінші сабақты бастау': ['Начать первый урок', 'Start the first lesson'],
+    '7 қысқа сабақ': ['7 коротких уроков', '7 short lessons'],
+    'Өзіңізге ыңғайлы қарқынмен': ['В удобном для вас темпе', 'At your own pace'],
+    'ӘР САБАҚТА': ['В КАЖДОМ УРОКЕ', 'IN EVERY LESSON'],
+    'Түсініңіз': ['Разберитесь', 'Understand'],
+    'Қарапайым теория және терминдер': ['Простая теория и термины', 'Simple theory and terminology'],
+    'Мысал көріңіз': ['Посмотрите пример', 'See an example'],
+    'Күнделікті өмірмен байланыстыру': ['Связь с повседневной жизнью', 'Connect it to everyday life'],
+    'Біліміңізді тексеріңіз': ['Проверьте знания', 'Check your knowledge'],
+    'Қысқа тест және түсіндірме': ['Короткий тест и объяснение', 'A short quiz and explanation'],
+    'СІЗДІҢ КУРСЫҢЫЗ': ['ВАШ КУРС', 'YOUR COURSE'],
+    'Оқу барысы': ['Прогресс обучения', 'Learning progress'],
+    'Сабақ тестінен өткен сайын курс прогресі осы құрылғыда сақталады.': ['Прогресс курса сохраняется на этом устройстве после прохождения тестов.', 'Course progress is saved on this device as you pass lesson quizzes.'],
+    'Келесі сабақты ашу': ['Открыть следующий урок', 'Open next lesson'],
+    'ЖЕКЕ ОҚУ ДӘПТЕРІ': ['ЛИЧНЫЙ УЧЕБНЫЙ ДНЕВНИК', 'PERSONAL LEARNING JOURNAL'],
+    'Мақсаттарыңыз бен ойларыңызды жазыңыз': ['Запишите свои цели и мысли', 'Write down your goals and thoughts'],
+    'Жоспарыңызды және сабақтан түйгеніңізді өз сөзіңізбен белгілеңіз. Жазбалар осы құрылғыда сақталады.': ['Запишите своими словами план и выводы из уроков. Заметки сохраняются на этом устройстве.', 'Write your plan and lesson takeaways in your own words. Notes are saved on this device.'],
+    'Менің қаржылық мақсатым': ['Моя финансовая цель', 'My financial goal'],
+    'Сабақтан түйгенім және сұрақтарым': ['Мои выводы и вопросы по уроку', 'My lesson takeaways and questions'],
+    'Жазбаларыңыз әлі сақталған жоқ.': ['Заметки ещё не сохранены.', 'Your notes have not been saved yet.'],
+    'Жазбаларды сақтау': ['Сохранить заметки', 'Save notes'],
+    'ОҚУ ЖОСПАРЫ': ['ПЛАН ОБУЧЕНИЯ', 'LEARNING PLAN'],
+    'Сабақтар ретімен': ['Уроки по порядку', 'Lessons in order'],
+    'Алғашқы сабақтан бастаңыз. Келесі модуль тек алдыңғы сабақтың тестіне дұрыс жауап берген соң ашылады.': ['Начните с первого урока. Следующий модуль откроется после правильного ответа на тест предыдущего.', 'Start with the first lesson. The next module unlocks after you pass the previous lesson quiz.'],
+    '7 модуль': ['7 модулей', '7 modules'],
+    'ҚОЛДАНБАЛЫ ПРАКТИКА': ['ПРАКТИЧЕСКИЕ ЗАДАНИЯ', 'PRACTICAL EXERCISES'],
+    'Инвестицияда есептеу не үшін қажет?': ['Зачем нужны расчёты в инвестициях?', 'Why do investment calculations matter?'],
+    'Әр құрал нақты бір сұраққа жауап береді: уақыт пен салым капиталға қалай әсер етеді, нәтиже қаншалықты өзгеруі мүмкін, инфляция өсімді азайта ма? Мысалдар оқу мақсатындағы модельдер.': ['Каждый инструмент отвечает на конкретный вопрос: как время и взносы влияют на капитал, насколько изменчив результат и может ли инфляция уменьшить рост. Примеры являются учебными моделями.', 'Each tool answers a specific question: how time and contributions affect capital, how much outcomes may vary, and whether inflation can reduce growth. These are learning models.'],
+    'Есептік үлгілер · кепілдік емес': ['Расчётные модели · не гарантия', 'Illustrative models · not guarantees'],
+    'ҰЗАҚ МЕРЗІМДІ ӨСІМ': ['ДОЛГОСРОЧНЫЙ РОСТ', 'LONG-TERM GROWTH'],
+    'Инвестициядағы күрделі пайыз': ['Сложный процент в инвестициях', 'Compound growth in investing'],
+    'Табысты қайта инвестициялаған кезде бастапқы капитал мен тұрақты салым уақыт өте қалай өзгеруі мүмкін екенін есептейді.': ['Показывает, как начальный капитал и регулярные взносы могут меняться со временем при реинвестировании дохода.', 'Shows how initial capital and regular contributions may change over time when returns are reinvested.'],
+    'Бастапқы сома': ['Начальная сумма', 'Starting amount'],
+    'Айлық салым': ['Ежемесячный взнос', 'Monthly contribution'],
+    'Инвестициямен байланысы': ['Связь с инвестициями', 'How it relates to investing'],
+    'Ай сайын 25 000 ₸ салып, жылдық болжамды кірісті өзгертсеңіз, өз салымыңыз бен есептік өсімді бөлек салыстырасыз.': ['Внося 25 000 ₸ ежемесячно и меняя предполагаемую годовую доходность, вы можете отдельно сравнить собственные взносы и расчётный рост.', 'Contribute ₸25,000 each month and vary the estimated annual return to compare your contributions with projected growth.'],
+    'Калькуляторды ашу': ['Открыть калькулятор', 'Open calculator'],
+    'ЫҚТИМАЛ СЦЕНАРИЙЛЕР': ['ВОЗМОЖНЫЕ СЦЕНАРИИ', 'POSSIBLE SCENARIOS'],
+    'Портфельдің ықтимал жолдары': ['Возможные траектории портфеля', 'Possible portfolio paths'],
+    'Monte Carlo моделі бір нәтиже айтпайды. Болжамды кіріс пен құбылмалылық негізінде әртүрлі ықтимал жолдарды салыстырады.': ['Модель Монте-Карло не даёт единственного прогноза. Она сравнивает возможные траектории на основе предполагаемой доходности и волатильности.', 'Monte Carlo does not give a single forecast. It compares possible paths based on estimated returns and volatility.'],
+    'Мүмкін нәтижелер': ['Возможные результаты', 'Possible outcomes'],
+    'Жоспарланған мерзім соңындағы капиталдың төменгі, орта және жоғарғы сценарийлерін көріп, белгісіздікті бағалауға көмектеседі.': ['Помогает оценить неопределённость, показывая нижний, средний и верхний сценарии капитала к концу срока.', 'Helps illustrate uncertainty by showing lower, middle, and upper capital scenarios at the end of the planned term.'],
+    'ТӘУЕКЕЛ ЖӘНЕ КІРІС': ['РИСК И ДОХОДНОСТЬ', 'RISK AND RETURN'],
+    'Кірісті тәуекелмен салыстыру': ['Сравните доходность и риск', 'Compare return and risk'],
+    'Күтілетін кірісті құбылмалылықпен бірге қарастырады. Тек жоғары кіріс санын емес, оған байланысты ауытқуды да салыстырады.': ['Рассматривает ожидаемую доходность вместе с волатильностью. Важно оценивать не только доходность, но и связанные с ней колебания.', 'Considers expected return alongside volatility. Compare not just potential return, but also the variability that comes with it.'],
+    'Төмен': ['Низкий', 'Low'],
+    'Құбылмалылық / тәуекел': ['Волатильность / риск', 'Volatility / risk'],
+    'Кіріс ↑': ['Доходность ↑', 'Return ↑'],
+    'Модельдік кіріс, стандартты ауытқу, VaR және Sharpe көрсеткіштерін көріп, тәуекелдің бір өлшеммен шектелмейтінін түсінесіз.': ['Изучите модельную доходность, стандартное отклонение, VaR и коэффициент Шарпа, чтобы понять, что риск нельзя измерить одним показателем.', 'Explore modeled return, standard deviation, VaR, and Sharpe to see why risk cannot be described by a single measure.'],
+    'САТЫП АЛУ ҚАБІЛЕТІ': ['ПОКУПАТЕЛЬНАЯ СПОСОБНОСТЬ', 'PURCHASING POWER'],
+    'Инфляциядан кейінгі нақты кіріс': ['Реальная доходность после инфляции', 'Real return after inflation'],
+    'Номиналды өсімді инфляциямен салыстырады. Шоттағы сома өскенімен, ақшаның нақты сатып алу қабілеті азаюы мүмкін.': ['Сравнивает номинальный рост с инфляцией. Баланс может увеличиться, но реальная покупательная способность денег — снизиться.', 'Compares nominal growth with inflation. Your balance may rise while your money’s real purchasing power falls.'],
+    'Номиналды': ['Номинальный', 'Nominal'],
+    'Нақты': ['Реальный', 'Real'],
+    'Мысал: 12% номиналды кіріс пен 8% инфляцияда дәл Fisher формуласы нақты кірісті шамамен 3,70% деп көрсетеді.': ['Пример: при номинальной доходности 12% и инфляции 8% точная формула Фишера даёт реальную доходность около 3,70%.', 'Example: with a 12% nominal return and 8% inflation, the exact Fisher equation gives a real return of about 3.70%.'],
+    'Нақты кірісті есептеу': ['Рассчитать реальную доходность', 'Calculate real return'],
+    'Өз мақсатыңыз бен қаржылық жағдайыңызға сай оқу сценарийін құрып көріңіз.': ['Создайте учебный сценарий с учётом своей цели и финансового положения.', 'Build a learning scenario based on your goal and financial situation.'],
+    'Жеке симуляцияны бастау': ['Начать персональную симуляцию', 'Start personal simulation'],
+    'ЖЕКЕ СЦЕНАРИЙ ЕСЕБІ': ['РАСЧЁТ ЛИЧНОГО СЦЕНАРИЯ', 'PERSONAL SCENARIO CALCULATOR'],
+    'Қаржылық мақсатыңызды сипаттаңыз': ['Опишите свою финансовую цель', 'Describe your financial goal'],
+    'Есеп тек өзіңіз енгізген сандар мен шарттарға сүйенеді; бұл жеке қаржылық кеңес емес.': ['Расчёт основан только на введённых вами числах и условиях; это не персональная финансовая рекомендация.', 'The calculation uses only the numbers and assumptions you enter; it is not personal financial advice.'],
+    'Мақсат пен мерзім': ['Цель и срок', 'Goal and timeline'],
+    'Алдымен ақшаның не үшін және қашан қажет болатынын белгілеңіз.': ['Сначала укажите, для чего и когда вам понадобятся деньги.', 'First, define what you are saving for and when you will need the money.'],
+    'Қаржылық мақсатыңыз': ['Ваша финансовая цель', 'Your financial goal'],
+    'Үй немесе баспана': ['Дом или жильё', 'Home or housing'],
+    'Ұзақ мерзімді қор': ['Долгосрочные накопления', 'Long-term savings'],
+    'Басқа мақсат': ['Другая цель', 'Another goal'],
+    'Мақсат сомасы, ₸': ['Сумма цели, ₸', 'Goal amount, ₸'],
+    'Мақсатқа дейінгі уақыт, жыл': ['Срок до цели, лет', 'Years until goal'],
+    'Қазіргі қаржылық жағдай': ['Текущее финансовое положение', 'Current financial situation'],
+    'Тұрақты шығындарыңызды ескеріп, есептеуге қолданатын соманы енгізіңіз.': ['Учтите регулярные расходы и укажите сумму для расчёта.', 'Account for regular expenses and enter the amounts to use in the calculation.'],
+    'Бастапқы салымға бөлген қаражат, ₸': ['Средства для первоначального взноса, ₸', 'Amount available for initial investment, ₸'],
+    'Ай сайын бөлуге болатын сома, ₸': ['Сумма, доступная для ежемесячного взноса, ₸', 'Amount available to contribute monthly, ₸'],
+    'Ай сайынғы негізгі шығын, ₸': ['Основные ежемесячные расходы, ₸', 'Essential monthly expenses, ₸'],
+    'Қаржы резерві': ['Финансовый резерв', 'Emergency savings'],
+    'Иә, бар': ['Да, есть', 'Yes, I have one'],
+    'Әлі жинап жүрмін': ['Ещё коплю', 'Still saving'],
+    'Қолда бар резерв, ₸': ['Текущий резерв, ₸', 'Current reserve, ₸'],
+    'Белгісіздікке көзқарас': ['Отношение к неопределённости', 'Your approach to uncertainty'],
+    'Бұл таңдау тек оқу моделін баптайды, сізге актив ұсынбайды.': ['Этот выбор настраивает только учебную модель и не является рекомендацией актива.', 'This choice only configures the learning model and does not recommend an asset.'],
+    'Өзіңіз енгізетін жылдық кіріс болжамы, %': ['Введённая вами оценка годовой доходности, %', 'Your estimated annual return, %'],
+    'Өзіңіз енгізетін жылдық құбылмалылық, %': ['Введённая вами оценка годовой волатильности, %', 'Your estimated annual volatility, %'],
+    'Салыстыру үшін өзіңіз енгізетін инфляция мөлшері, % / жыл': ['Введённая вами инфляция для сравнения, % в год', 'Your inflation estimate for comparison, % per year'],
+    'Бұл мәндер болжам емес, сіз енгізген шарттар. Нәтиже тек осы шарттар бойынша есептеледі және кіріске кепілдік бермейді.': ['Это не прогноз, а заданные вами условия. Результат рассчитывается только по ним и не гарантирует доходность.', 'These are your assumptions, not a forecast. Results use only these assumptions and do not guarantee returns.'],
+    'Жалғастыру →': ['Продолжить →', 'Continue →'],
+    'Жеке сценарийді есептеу →': ['Рассчитать личный сценарий →', 'Calculate personal scenario →'],
+    'График пен иллюстрациялар оқу мақсатында берілген. Нақты актив бағасы немесе инвестициялық ұсыныс емес.': ['Графики и иллюстрации приведены для обучения. Это не реальные цены активов и не инвестиционная рекомендация.', 'Charts and illustrations are for learning only. They are not actual asset prices or investment recommendations.'],
+    'FINPATH · RESEARCH': ['FINPATH · АНАЛИТИКА', 'FINPATH · RESEARCH'],
+    'Monte Carlo сценарийі · кіріс пен тәуекел · инфляция және нақты табыс': ['Сценарии Монте-Карло · доходность и риск · инфляция и реальная доходность', 'Monte Carlo scenarios · return and risk · inflation and real return'],
+    'Айлық салым, ₸': ['Ежемесячный взнос, ₸', 'Monthly contribution, ₸'],
+    'Қайта есептеу': ['Пересчитать', 'Recalculate'],
+    'тарихи дерек жүктелуде': ['загружаются исторические данные', 'loading historical data'],
+    'Нақты дерек жүктелуде...': ['Загружаются актуальные данные...', 'Loading current data...'],
+    'Нақты нарық графигі': ['График реального рынка', 'Live market chart'],
+    'TradingView · нарық дерегі': ['TradingView · рыночные данные', 'TradingView · market data'],
+    'TradingView виджеті жүктелгенше сыртқы графикті ашуға болады.': ['Пока загружается виджет TradingView, можно открыть график на сайте.', 'While the TradingView widget loads, you can open the chart on its website.'],
+    'TradingView графигін ашу ↗': ['Открыть график TradingView ↗', 'Open TradingView chart ↗'],
+    'Нақты дерек': ['Актуальные данные', 'Live data'],
+    'Тарихи қатар жүктелуде': ['Загружается история котировок', 'Loading historical series'],
+    'Тарихи орташа жылдық өсім · CAGR': ['Средний исторический годовой рост · CAGR', 'Historical average annual growth · CAGR'],
+    'Құбылмалылық · жылдық': ['Волатильность · годовая', 'Volatility · annualized'],
+    'Стандартты ауытқу · капиталдан': ['Стандартное отклонение · от капитала', 'Standard deviation · of capital'],
+    'VaR 95% · 1 күндік тарихи шығын': ['VaR 95% · исторический убыток за 1 день', 'VaR 95% · historical 1-day loss'],
+    'Максималды төмендеу · тарихи жол': ['Максимальная просадка · история', 'Maximum drawdown · historical path'],
+    'Sharpe коэффициенті · шартты rf=3%': ['Коэффициент Шарпа · условная rf=3%', 'Sharpe ratio · assumed rf=3%'],
+    'Кіріс / құбылмалылық қатынасы': ['Соотношение доходности и волатильности', 'Return / volatility ratio'],
+    'Тәуекел деңгейі · модель': ['Уровень риска · модель', 'Risk level · model'],
+    'Ұзақ мерзімді талдау жүктелуде...': ['Загружается долгосрочный анализ...', 'Loading long-term analysis...'],
+    '01 · МҮМКІН СЦЕНАРИЙЛЕР': ['01 · ВОЗМОЖНЫЕ СЦЕНАРИИ', '01 · POSSIBLE SCENARIOS'],
+    'Monte Carlo симуляциясы': ['Симуляция Монте-Карло', 'Monte Carlo simulation'],
+    'Кірістілік пен құбылмалылық болжамдарына сүйенген көптеген ықтимал жолдарды салыстырыңыз.': ['Сравните возможные траектории на основе предположений о доходности и волатильности.', 'Compare possible paths based on return and volatility assumptions.'],
+    'Толығырақ': ['Подробнее', 'Learn more'],
+    'Модель: геометриялық Броун қозғалысы, айлық қадам. Бастапқы капитал, айлық салым, мақсат пен мерзім жоғарыда енгізіледі; кіріс пен құбылмалылықты төменде өзіңіз бересіз. Айлық салым ай соңында қосылады.': ['Модель: геометрическое броуновское движение с месячным шагом. Начальный капитал, взнос, цель и срок задаются выше; доходность и волатильность укажите ниже. Взнос добавляется в конце месяца.', 'Model: geometric Brownian motion with monthly steps. Enter starting capital, contribution, goal, and term above; provide return and volatility below. Contributions are added at month-end.'],
+    'ҚАДАМ-БОЙЫНША НҰСҚАУЛЫҚ': ['ПОШАГОВАЯ ИНСТРУКЦИЯ', 'STEP-BY-STEP GUIDE'],
+    'Есепті қалай бастаймын?': ['Как начать расчёт?', 'How do I start?'],
+    'Бұл есеп бір нақты болашақты айтпайды: енгізген шарттарыңызбен бірнеше ықтимал нәтижені салыстырады.': ['Расчёт не предсказывает единственное будущее: он сравнивает возможные результаты при заданных вами условиях.', 'This calculation does not predict one future. It compares possible outcomes using your assumptions.'],
+    'Жоғарыдағы формада': ['В форме выше', 'In the form above'],
+    'Кіріс пен ауытқу': ['Доходность и колебания', 'Return and variability'],
+    'Өз болжамыңызды енгізіңіз': ['Введите свои предположения', 'Enter your assumptions'],
+    'Нәтижелерді салыстыру': ['Сравните результаты', 'Compare outcomes'],
+    'Сценарийді іске қосыңыз': ['Запустите сценарий', 'Run the scenario'],
+    'Есте сақтаңыз:': ['Помните:', 'Remember:'],
+    'құбылмалылық жоғары болса, ықтимал нәтижелердің арасы да кеңейеді. Сынақ саны — модель қайталауларының саны, дәлдік кепілдігі емес.': ['Чем выше волатильность, тем шире диапазон возможных результатов. Число испытаний — количество повторов модели, а не гарантия точности.', 'Higher volatility widens the range of possible outcomes. The trial count is the number of model runs, not a guarantee of accuracy.'],
+    'Сценарийге арналған кіріс болжамы, % / жыл': ['Предполагаемая доходность сценария, % в год', 'Scenario return assumption, % / year'],
+    'Сценарий саны': ['Количество сценариев', 'Number of scenarios'],
+    'Сценарийлерді есептеу': ['Рассчитать сценарии', 'Calculate scenarios'],
+    'Бастапқы капитал, айлық салым, мерзім және мақсат мәндері жоғарыдағы өрістерден алынады.': ['Начальный капитал, ежемесячный взнос, срок и цель берутся из полей выше.', 'Starting capital, monthly contribution, term, and goal are taken from the fields above.'],
+    '5-процентиль · төмендеу шегі': ['5-й процентиль · нижняя граница', '5th percentile · lower bound'],
+    'Медиана · 50-процентиль': ['Медиана · 50-й процентиль', 'Median · 50th percentile'],
+    'Орташа нәтиже': ['Средний результат', 'Average outcome'],
+    '95-процентиль · жоғарылау шегі': ['95-й процентиль · верхняя граница', '95th percentile · upper bound'],
+    'Мақсатқа жету ықтималдығы': ['Вероятность достичь цели', 'Probability of reaching goal'],
+    'Салымнан төмен нәтиже ықтималдығы': ['Вероятность результата ниже суммы взносов', 'Probability of ending below contributions'],
+    'Соңғы капиталдың таралуы': ['Распределение итогового капитала', 'Distribution of ending capital'],
+    'Сценарий нәтижелерінің жиілігі': ['Частота результатов сценариев', 'Frequency of scenario outcomes'],
+    '02 · КІРІС ПЕН ТӘУЕКЕЛ': ['02 · ДОХОДНОСТЬ И РИСК', '02 · RETURN AND RISK'],
+    'Тәуекел және кірістілік': ['Риск и доходность', 'Risk and return'],
+    'Бұл көрсеткіштер таңдалған активтің жүктелген тарихи бағаларынан есептеледі. Болашақ кірісті көрсетпейді.': ['Показатели рассчитываются по загруженным историческим ценам выбранного актива и не показывают будущую доходность.', 'These metrics use the selected asset’s loaded historical prices. They do not indicate future returns.'],
+    'Стандартты ауытқу': ['Стандартное отклонение', 'Standard deviation'],
+    'Кіріс / құбылмалылық': ['Доходность / волатильность', 'Return / volatility'],
+    'Тарихи көрсеткіштер болашақты болжамайды. VaR — тарихи күндік өзгерістерге негізделген бағалау, шығынның кепілді шегі емес.': ['Исторические показатели не предсказывают будущее. VaR оценивается по дневным изменениям в прошлом и не ограничивает возможный убыток.', 'Historical metrics do not predict the future. VaR is based on historical daily changes and is not a guaranteed loss limit.'],
+    '03 · ИНФЛЯЦИЯ ӘСЕРІ': ['03 · ВЛИЯНИЕ ИНФЛЯЦИИ', '03 · INFLATION IMPACT'],
+    'Фишер теңдеуі': ['Уравнение Фишера', 'Fisher equation'],
+    'Инфляцияны есепке алғанда кірістің сатып алу қабілетіне қанша қосатынын көріңіз.': ['Посмотрите, как доходность меняет покупательную способность с учётом инфляции.', 'See how returns affect purchasing power after accounting for inflation.'],
+    'Номинал өсім мен нақты өсімді ажыратыңыз': ['Отличайте номинальный рост от реального', 'Distinguish nominal from real growth'],
+    'Номинал кіріс': ['Номинальная доходность', 'Nominal return'],
+    'Шоттағы пайыздық өсім': ['Процентный рост на счёте', 'Percentage growth in the account'],
+    'Инфляция': ['Инфляция', 'Inflation'],
+    'Баға өсуінің болжамы': ['Предполагаемый рост цен', 'Estimated price growth'],
+    'Нақты кіріс': ['Реальная доходность', 'Real return'],
+    'Сатып алу қабілеті': ['Покупательная способность', 'Purchasing power'],
+    'Қарапайым тілмен:': ['Проще говоря:', 'In simple terms:'],
+    'ақшаңыздың сомасы ғана емес, оған қанша тауар мен қызмет алуға болатыны маңызды. Бастапқы сома мен мерзімді енгізсеңіз, есеп соңғы соманы бүгінгі сатып алу қабілетімен салыстырады.': ['Важно не только количество денег, но и то, сколько товаров и услуг на них можно купить. Укажите начальную сумму и срок, чтобы сравнить итог с сегодняшней покупательной способностью.', 'The amount of money matters less than what it can buy. Enter a starting amount and term to compare the ending balance with today’s purchasing power.'],
+    'Номиналдық кіріс, % / жыл': ['Номинальная доходность, % в год', 'Nominal return, % / year'],
+    'Дәл теңдеу': ['Точное уравнение', 'Exact equation'],
+    'Нақты кіріс · дәл': ['Реальная доходность · точная', 'Real return · exact'],
+    'Жуық кіріс · i − π': ['Приближённая доходность · i − π', 'Approximate return · i − π'],
+    'Номинал соманың болашақ құны': ['Будущая номинальная сумма', 'Future nominal value'],
+    'Сатып алу қабілетімен өлшенген құн': ['Стоимость с учётом покупательной способности', 'Value adjusted for purchasing power'],
+    'FinPath KZ · Нарық дерегі қолжетімсіз болса, көрсеткіштер есептелмейді. Сценарий есептері тек пайдаланушы енгізген шарттарға сүйенеді.': ['FinPath KZ · Если рыночные данные недоступны, показатели не рассчитываются. Сценарии основаны только на условиях, введённых пользователем.', 'FinPath KZ · Metrics are unavailable when market data cannot be loaded. Scenarios use only the assumptions entered by the user.'],
+    '← Активті зерттеуге оралу': ['← Вернуться к анализу активов', '← Back to asset research'],
+    'FINPATH · АКАДЕМИЯ': ['FINPATH · АКАДЕМИЯ', 'FINPATH · ACADEMY'],
+    'Көптеген кездейсоқ нарық жолдарын модельдеп, ықтимал нәтижелердің ауқымын зерттеңіз.': ['Смоделируйте множество случайных рыночных траекторий и изучите диапазон возможных результатов.', 'Model many random market paths and explore the range of possible outcomes.'],
+    'Әдіс қалай жұмыс істейді?': ['Как работает метод?', 'How does the method work?'],
+    'Бір ғана болашақты болжаудың орнына, модель ай сайынғы кірісті кездейсоқ өзгертіп, салымның бірнеше ықтимал жолын есептейді. Әр сынақта капитал болжамды кіріс пен құбылмалылыққа сай өседі немесе азаяды, ал тұрақты салым мерзім соңында қосылады.': ['Вместо одного прогноза модель случайно меняет доходность каждого месяца и рассчитывает несколько возможных траекторий взносов. В каждом испытании капитал растёт или снижается согласно заданной доходности и волатильности, а регулярный взнос добавляется в конце срока.', 'Instead of predicting one future, the model varies monthly returns and calculates multiple possible contribution paths. In each trial, capital rises or falls according to the assumed return and volatility, with regular contributions added at month-end.'],
+    'Бастапқы дерек': ['Исходные данные', 'Starting inputs'],
+    'Капитал, айлық салым, мерзім, кіріс және құбылмалылық.': ['Капитал, ежемесячный взнос, срок, доходность и волатильность.', 'Capital, monthly contribution, term, return, and volatility.'],
+    'Кездейсоқ жол': ['Случайная траектория', 'Random path'],
+    'Модель әр айға ықтимал оң не теріс кіріс таңдайды.': ['Модель выбирает возможную положительную или отрицательную доходность для каждого месяца.', 'The model selects a possible positive or negative return for each month.'],
+    'Көп қайталау': ['Много повторений', 'Many trials'],
+    'Мыңдаған сценарийдің соңғы балансы салыстырылады.': ['Сравниваются итоговые балансы тысяч сценариев.', 'Ending balances from thousands of scenarios are compared.'],
+    'Айлық модельдің ықшам түрі': ['Упрощённая месячная модель', 'Simplified monthly model'],
+    'Өз сценарийіңді модельде': ['Смоделируйте свой сценарий', 'Model your scenario'],
+    'АЛДЫМЕН ТҮСІНІП АЛАЙЫҚ': ['СНАЧАЛА РАЗБЕРЁМСЯ', 'LET’S START WITH THE BASICS'],
+    'Әр өріске не жазамын?': ['Что вводить в каждое поле?', 'What should I enter in each field?'],
+    'Өз жоспарыңызды енгізіңіз. Бұл — жорамалдарды өзгертіп, нәтижелердің қалай құбылатынын үйренуге арналған модель.': ['Введите свой план. Модель помогает изучить, как изменение предположений влияет на результаты.', 'Enter your plan. This model helps you explore how changing assumptions affects outcomes.'],
+    'Бастапқы ақша': ['Начальная сумма', 'Starting amount'],
+    'Қазір бар сома': ['Сумма сейчас', 'Amount you have now'],
+    'Ай сайын қосатын ақша': ['Сумма ежемесячного взноса', 'Amount added each month'],
+    'Жоспарлаған жыл': ['Планируемый срок в годах', 'Planned number of years'],
+    'Болжамдар': ['Предположения', 'Assumptions'],
+    'Кіріс пен құбылмалылық': ['Доходность и волатильность', 'Return and volatility'],
+    'Нәтижені оқу:': ['Как читать результат:', 'How to read the results:'],
+    'медиана — орталық сценарий; 5 және 95-процентильдер — төменгі және жоғарғы ықтимал ауқым. График әр нәтижеге қанша сценарий түскенін көрсетеді.': ['медиана — центральный сценарий; 5-й и 95-й процентили показывают нижний и верхний диапазон. График показывает частоту каждого результата.', 'the median is the middle scenario; the 5th and 95th percentiles show the lower and upper ranges. The chart shows how often each outcome occurred.'],
+    'Көп ықтимал жол': ['Множество возможных траекторий', 'Many possible paths'],
+    'Симуляцияны іске қосу': ['Запустить симуляцию', 'Run simulation'],
+    'Орташа': ['Среднее', 'Average'],
+    'Соңғы капитал сценарийлер бойынша': ['Итоговый капитал по сценариям', 'Ending capital by scenario'],
+    'Есепті іске қосыңыз': ['Запустите расчёт', 'Run the calculation'],
+    'Оқу симуляциясы: нақты тарихи баға, комиссия, салық және нарық шектеулері модельденбейді. Кездейсоқ сандардан нәтижелер әр іске қосқанда өзгеруі мүмкін.': ['Учебная симуляция: реальные исторические цены, комиссии, налоги и ограничения рынка не моделируются. Результаты могут меняться при каждом запуске из-за случайных чисел.', 'Learning simulation: actual historical prices, fees, taxes, and market constraints are not modeled. Randomness may cause results to differ each time.'],
+    'Күтілетін кірісті оның белгісіздігімен бірге қарастырыңыз.': ['Рассматривайте ожидаемую доходность вместе с её неопределённостью.', 'Consider expected returns together with their uncertainty.'],
+    'Көрсеткіштер нені білдіреді?': ['Что означают показатели?', 'What do the metrics mean?'],
+    'Күтілетін кіріс — модель немесе болжам пайдаланатын орташа пайыз. Құбылмалылық кірістің осы орташа мәннен қаншалықты ауытқуы мүмкін екенін сипаттайды. Кірістілігі жоғары сценарийдің тәуекелі де жоғары болуы мүмкін.': ['Ожидаемая доходность — средний процент, используемый моделью или прогнозом. Волатильность показывает, насколько доходность может отклоняться от среднего значения. У сценария с более высокой доходностью может быть и более высокий риск.', 'Expected return is the average rate used by a model or forecast. Volatility describes how much returns may vary from that average. A higher-return scenario may also carry higher risk.'],
+    'Төмен тәуекел': ['Низкий риск', 'Lower risk'],
+    'Жоғары тәуекел →': ['Высокий риск →', 'Higher risk →'],
+    '↑ кіріс': ['↑ доходность', '↑ return'],
+    'Енгізілген мәндер': ['Введённые значения', 'Entered values'],
+    'Өз кіріс пен құбылмалылық мәндерін енгізгенде ғана нүкте көрсетіледі.': ['Точка появится только после ввода доходности и волатильности.', 'A point appears only after you enter return and volatility.'],
+    'Капитал × жылдық құбылмалылық — бір жылдық ақшалай ауытқу масштабы.': ['Капитал × годовая волатильность — масштаб денежного колебания за год.', 'Capital × annual volatility is the scale of potential one-year monetary variation.'],
+    'VaR 95% · модель': ['VaR 95% · модель', 'VaR 95% · model'],
+    'Қалыпты үлестірім жорамалымен, бір күндік ықтимал шығын шегінің жуық бағасы. Ең жаман шығынды шектемейді.': ['При предположении нормального распределения — приблизительная оценка возможного дневного убытка. Не ограничивает максимальный убыток.', 'An approximate estimate of potential one-day loss assuming a normal distribution. It does not cap the worst possible loss.'],
+    'Sharpe коэффициенті': ['Коэффициент Шарпа', 'Sharpe ratio'],
+    '(Күтілетін кіріс − тәуекелсіз мөлшерлеме) ÷ құбылмалылық. Модельдік кірісті тәуекелмен салыстырады.': ['(Ожидаемая доходность − безрисковая ставка) ÷ волатильность. Сопоставляет модельную доходность с риском.', '(Expected return − risk-free rate) ÷ volatility. Relates modeled return to risk.'],
+    'Максималды төмендеу': ['Максимальная просадка', 'Maximum drawdown'],
+    'Портфельдің шыңынан түбіне дейінгі құлдырау; дерек жолына тәуелді және болашақты кепілдемейді.': ['Падение портфеля от пика до минимума; зависит от ряда данных и не гарантирует будущих результатов.', 'The decline from a portfolio peak to a trough; it depends on the data path and says nothing certain about the future.'],
+    'Кіріс пен тәуекелді салыстыр': ['Сравните доходность и риск', 'Compare return and risk'],
+    'Инвестиция сомасы, ₸': ['Сумма инвестиций, ₸', 'Investment amount, ₸'],
+    'Салыстыру мөлшерлемесі, %': ['Ставка для сравнения, %', 'Comparison rate, %'],
+    'Күтілетін жыл соңындағы сома*': ['Ожидаемая сумма в конце года*', 'Expected amount at year-end*'],
+    'Стандартты ауытқу масштабы': ['Масштаб стандартного отклонения', 'Standard deviation scale'],
+    'VaR 95% · бір күндік жуықтау': ['VaR 95% · приблизительная оценка за день', 'VaR 95% · approximate one-day estimate'],
+    '*Күтілетін мән — нақты нәтиже емес. VaR формуласы нормал үлестірімге сүйенген жуық оқу бағасы. Көрсетілген тәуекел өлшемдері шығынға кепілдік шек қоймайды.': ['*Ожидаемое значение — не фактический результат. VaR — приблизительная учебная оценка на основе нормального распределения. Показатели риска не устанавливают гарантированный предел убытка.', '*Expected value is not an actual outcome. VaR is an approximate learning estimate based on a normal distribution. The risk metrics shown do not guarantee a maximum loss.'],
+    'Инфляцияны ескеріп, ақшаңыздың нақты сатып алу қабілеті қалай өзгеретінін түсініңіз.': ['Узнайте, как инфляция меняет реальную покупательную способность ваших денег.', 'Learn how inflation changes your money’s real purchasing power.'],
+    'Номинал табыс пен нақты табыстың айырмасы': ['Разница между номинальной и реальной доходностью', 'Nominal return versus real return'],
+    'Номинал табыс — шотыңыздағы ақшаның пайыздық өсімі. Нақты табыс — инфляцияны есептегеннен кейінгі сатып алу қабілетінің өсімі. Баға деңгейі кірістен жылдам өссе, ақша сомасы артса да сатып алу қабілеті азаюы мүмкін.': ['Номинальная доходность — процентный рост суммы на счёте. Реальная доходность показывает рост покупательной способности после учёта инфляции. Если цены растут быстрее доходности, сумма может увеличиться, а покупательная способность — снизиться.', 'Nominal return is the percentage increase in your account balance. Real return measures purchasing-power growth after inflation. If prices rise faster than returns, your balance may grow while purchasing power falls.'],
+    'Дәл байланыс': ['Точная зависимость', 'Exact relationship'],
+    'Нақты кіріс: r = (1 + i) ÷ (1 + π) − 1': ['Реальная доходность: r = (1 + i) ÷ (1 + π) − 1', 'Real return: r = (1 + i) ÷ (1 + π) − 1'],
+    'i — номиналдық кіріс · r — нақты кіріс · π — инфляция': ['i — номинальная доходность · r — реальная доходность · π — инфляция', 'i — nominal return · r — real return · π — inflation'],
+    'Жуық байланыс: r ≈ i − π. Дәл нәтиже әрқашан r = (1 + i) ÷ (1 + π) − 1 формуласымен есептеледі.': ['Приближённо: r ≈ i − π. Точный результат всегда рассчитывается по формуле r = (1 + i) ÷ (1 + π) − 1.', 'Approximation: r ≈ i − π. The exact result is calculated using r = (1 + i) ÷ (1 + π) − 1.'],
+    'Сатып алу қабілетін бақыла': ['Оцените покупательную способность', 'Explore purchasing power'],
+    'Сандарды ретімен енгізіңіз': ['Введите данные по порядку', 'Enter the values in order'],
+    'Фишер теңдеуі номинал өсімнің ішінен инфляция әсерін бөліп, ақшаның нақты сатып алу қабілетін есептейді.': ['Уравнение Фишера учитывает влияние инфляции и рассчитывает реальную покупательную способность денег.', 'The Fisher equation accounts for inflation to calculate the real purchasing power of money.'],
+    'Қазір бар ақша': ['Сумма сейчас', 'Money available now'],
+    'Екі пайыз': ['Две процентные ставки', 'Two rates'],
+    'Кіріс пен инфляция': ['Доходность и инфляция', 'Return and inflation'],
+    'Толық жыл саны': ['Количество полных лет', 'Number of full years'],
+    'Нәтижені салыстыр': ['Сравните результат', 'Compare the result'],
+    'Шоттағы сома vs. бүгінгі құн': ['Сумма на счёте и стоимость сегодня', 'Account balance vs. value in today’s money'],
+    'инфляция кірістен жоғары болса, шоттағы теңге көбейген күннің өзінде сатып алу қабілеті төмендеуі мүмкін.': ['если инфляция выше доходности, покупательная способность может снизиться, даже если сумма на счёте выросла.', 'if inflation exceeds returns, purchasing power may fall even when your account balance increases.'],
+    'Номинал шоттағы сома': ['Номинальная сумма на счёте', 'Nominal account balance'],
+    'Бүгінгі сатып алу қабілеті': ['Покупательная способность сегодня', 'Purchasing power today'],
+    'Уақыт өте сатып алу қабілеті': ['Покупательная способность со временем', 'Purchasing power over time'],
+    'Бүгінгі теңгемен көрсетілген': ['В тенге сегодняшнего дня', 'Shown in today’s tenge'],
+    'Номинал сома': ['Номинальная сумма', 'Nominal amount'],
+    'Нақты сатып алу қабілеті': ['Реальная покупательная способность', 'Real purchasing power'],
+    'Бұл есеп тұрақты жылдық мөлшерлемелерді болжайды; салық, комиссия және инфляцияның жыл сайын өзгеруі ескерілмейді. Оқу мақсатына арналған, инвестициялық кеңес емес.': ['Расчёт предполагает постоянные годовые ставки; налоги, комиссии и ежегодное изменение инфляции не учитываются. Только для обучения, не является инвестиционной рекомендацией.', 'This calculation assumes constant annual rates and excludes taxes, fees, and changes in inflation. For learning only; not investment advice.'],
+    'FINPATH · ЖЕКЕ ПАНЕЛЬ': ['FINPATH · ЛИЧНЫЙ КАБИНЕТ', 'FINPATH · PERSONAL DASHBOARD'],
+    'FINPATH · PORTFOLIO': ['FINPATH · ПОРТФЕЛЬ', 'FINPATH · PORTFOLIO'],
+    'FINPATH · PROFILE': ['FINPATH · ПРОФИЛЬ', 'FINPATH · PROFILE'],
+    'FINPATH · MARKET BRIEFING · 11.11.2026': ['FINPATH · ОБЗОР РЫНКА · 11.11.2026', 'FINPATH · MARKET BRIEFING · 11.11.2026'],
+    '10 компания · 11.11.2026': ['10 компаний · 11.11.2026', '10 companies · 11.11.2026'],
+    'Активті зерттеуге өту →': ['Перейти к анализу активов →', 'Go to asset research →'],
+    'Күрделі пайыз калькуляторы': ['Калькулятор сложного процента', 'Compound growth calculator'],
+    'Бұл калькуляторды қалай пайдалану керек?': ['Как пользоваться калькулятором?', 'How do I use this calculator?'],
+    'Бастапқы капиталға қазір салатын соманы, ай сайынғы салымға тұрақты түрде қоса алатын ақшаңызды, жылдық пайызға болжамды орташа кірісті және мерзімді жазыңыз. «Есептеу» батырмасын басқанда, ай сайынғы салым мен сол уақытқа дейін жиналған өсім қайтадан капиталға қосылып есептеледі.': ['Укажите начальную сумму, регулярный ежемесячный взнос, предполагаемую среднюю годовую доходность и срок. После нажатия «Рассчитать» ежемесячные взносы и накопленный рост снова включаются в капитал.', 'Enter your starting amount, regular monthly contribution, estimated average annual return, and term. When you select Calculate, monthly contributions and accumulated growth are added back into the capital.'],
+    'Қазір бар соманы енгізіңіз.': ['Введите сумму, которая есть сейчас.', 'Enter the amount you have now.'],
+    'Әр айдағы салымды жазыңыз.': ['Укажите ежемесячный взнос.', 'Enter your monthly contribution.'],
+    'Кірістілік пен мерзімді таңдаңыз.': ['Укажите доходность и срок.', 'Choose a return assumption and term.'],
+    'Нәтижені мақсат сомасымен салыстырыңыз.': ['Сравните результат с суммой цели.', 'Compare the result with your goal amount.'],
+    'Формула оқу үлгісі ретінде қолданылады: бастапқы капитал + ай сайынғы салым + қайта инвестицияланған өсім. Нәтиже кепілдік емес; нақты инвестицияда баға ауытқуы, комиссия, салық және инфляция болуы мүмкін.': ['Формула используется как учебная модель: начальный капитал + ежемесячные взносы + реинвестированный рост. Результат не гарантирован; реальные инвестиции могут включать колебания цен, комиссии, налоги и инфляцию.', 'The formula is a learning model: starting capital + monthly contributions + reinvested growth. Results are not guaranteed; real investments may involve price changes, fees, taxes, and inflation.'],
+    '«Нақты тарихпен есептеу» акция бағасының тарихи өзгерісін және әр ай сайын қосылған ақшаны бірге есептейді.': ['«Рассчитать по истории» учитывает исторические изменения цены акции и деньги, добавляемые каждый месяц.', '“Calculate using history” combines historical share-price changes with money added each month.'],
+    '8% жылдық модель · ай сайын капиталдандыру': ['Модель 8% годовых · ежемесячная капитализация', '8% annual model · monthly compounding'],
+    'Бастапқы сома өседі, ай сайынғы салым қосылады, өсім қайта капиталға қосылады.': ['Начальная сумма растёт, ежемесячный взнос добавляется, а прирост снова включается в капитал.', 'The starting amount grows, monthly contributions are added, and growth is reinvested.'],
+    'Есеп жылдық пайызды 12-ге бөліп, ай сайын капиталдандырумен жасалады. Айлық салым ай соңында қосылады. Бұл тұрақты мөлшерлемеге негізделген оқу симуляциясы; комиссия, салық және инвестициялық тәуекел есепке алынбаған.': ['Расчёт использует годовую ставку, разделённую на 12, с ежемесячной капитализацией. Взнос добавляется в конце месяца. Это учебная симуляция с постоянной ставкой, без учёта комиссий, налогов и инвестиционного риска.', 'The calculation divides the annual rate by 12 and compounds monthly, adding contributions at month-end. This learning simulation assumes a constant rate and excludes fees, taxes, and investment risk.'],
+    'Акция санын және соңғы көрген нарық бағасын қолмен енгізіңіз. Бұл мәндер автоматты жаңартылмайды. Теңгемен бағалау үшін USD/KZT бағамын портфельдің жоғары жағында енгізіңіз.': ['Введите количество акций и последнюю известную рыночную цену вручную. Эти значения не обновляются автоматически. Чтобы оценить стоимость в тенге, укажите курс USD/KZT в верхней части портфеля.', 'Enter the share quantity and the latest market price you have seen. These values do not update automatically. Enter the USD/KZT rate at the top of the portfolio to estimate values in tenge.'],
+    'Мақсаттар навигаторы': ['Навигатор целей', 'Goal navigator'],
+    'Брокер': ['Брокер', 'Broker'],
+    'Инвестицияны': ['Инвестирование', 'Investing'],
+    '0 / 7 сабақ': ['0 / 7 уроков', '0 / 7 lessons'],
+    'Уақыт': ['Время', 'Time'],
+    'Monte Carlo ашу': ['Открыть Монте-Карло', 'Open Monte Carlo'],
+    'Тәуекел есебін ашу': ['Открыть расчёт риска', 'Open risk calculator'],
+    'Мақсат, ₸': ['Цель, ₸', 'Goal, ₸'],
+    '510 px': ['510 px', '510 px'],
+    'Нақты тарихи дерек жүктелуде...': ['Загружаются фактические исторические данные...', 'Loading actual historical data...'],
+    'Құбылмалылық, % / жыл': ['Волатильность, % в год', 'Volatility, % / year'],
+    'Monte Carlo болашақты болжамайды. Нәтиже енгізілген болжамдарға және кездейсоқ сценарийлерге тәуелді; бұл инвестициялық кеңес емес.': ['Модель Монте-Карло не предсказывает будущее. Результат зависит от введённых предположений и случайных сценариев; это не инвестиционная рекомендация.', 'Monte Carlo does not predict the future. Results depend on your assumptions and random scenarios; this is not investment advice.'],
+    'Sharpe': ['Шарп', 'Sharpe'],
+    '(тарихи өсім − 3% шартты салыстыру мөлшерлемесі) ÷ құбылмалылық': ['(исторический рост − условная ставка сравнения 3%) ÷ волатильность', '(historical growth − assumed 3% comparison rate) ÷ volatility'],
+    'бастапқы капитал × жылдық құбылмалылық': ['начальный капитал × годовая волатильность', 'starting capital × annual volatility'],
+    'күтілетін жылдық кіріс ÷ жылдық құбылмалылық; классикалық тәуекел/пайда болжамы емес': ['ожидаемая годовая доходность ÷ годовая волатильность; это не классический прогноз риска/доходности', 'expected annual return ÷ annual volatility; not a conventional risk/reward forecast'],
+    'Инфляция, % / жыл': ['Инфляция, % в год', 'Inflation, % / year'],
+    'Нақты кіріс теріс болса, номинал сома өскенімен сатып алу қабілеті төмендеуі мүмкін. Бұл есепте салық пен комиссия есептелмейді.': ['При отрицательной реальной доходности покупательная способность может снизиться, даже если номинальная сумма выросла. Налоги и комиссии не учитываются.', 'If real return is negative, purchasing power may fall even when the nominal amount rises. Taxes and fees are not included.'],
+    '1 + i = (1 + r)(1 + π)': ['1 + i = (1 + r)(1 + π)', '1 + i = (1 + r)(1 + π)'],
+    '5-процентиль': ['5-й процентиль', '5th percentile'],
+    'Медиана': ['Медиана', 'Median'],
+    '95-процентиль': ['95-й процентиль', '95th percentile'],
+    'ИНТЕРАКТИВТІ МЫСАЛ': ['ИНТЕРАКТИВНЫЙ ПРИМЕР', 'INTERACTIVE EXAMPLE'],
+    'Мерзім': ['Срок', 'Term'],
+    'Өзіңіз енгізетін кіріс болжамы, % / жыл': ['Введённая вами оценка доходности, % в год', 'Your return assumption, % / year'],
+    'Өзіңіз енгізетін құбылмалылық, % / жыл': ['Введённая вами оценка волатильности, % в год', 'Your volatility assumption, % / year'],
+    'FinPath KZ кіріспесі': ['Введение в FinPath KZ', 'FinPath KZ introduction'],
+    'Қаржы мақсатына бағытталған оқу жолының көрінісі': ['Иллюстрация учебного пути к финансовой цели', 'Illustration of a learning path toward a financial goal'],
+    '2 қадамның 1-і': ['Шаг 1 из 2', 'Step 1 of 2'],
+    '2 қадамның 2-і': ['Шаг 2 из 2', 'Step 2 of 2'],
+    'Мысалы: бюджетімді бақылауды үйрену немесе үйге ақша жинауды жоспарлау': ['Например: научиться контролировать бюджет или копить на жильё', 'For example: learn to track my budget or save for a home'],
+    'Мысалы, Айдана': ['Например, Айдана', 'For example, Aidana'],
+    'Мысалы, aidana_01': ['Например, aidana_01', 'For example, aidana_01'],
+    'Кемінде 10 таңба': ['Не менее 10 символов', 'At least 10 characters'],
+    'Негізгі бөлімдер': ['Основные разделы', 'Main sections'],
+    'Ассистент бөлімдері': ['Разделы помощника', 'Assistant sections'],
+    'Жеке капитал': ['Личный капитал', 'Personal capital'],
+    'Портфель активтерінің үлестік диаграммасы': ['Диаграмма распределения активов портфеля', 'Portfolio asset allocation chart'],
+    'Портфель жиынтығы': ['Сводка портфеля', 'Portfolio summary'],
+    'Қолмен енгізіңіз': ['Введите вручную', 'Enter manually'],
+    'Бағаны енгізіңіз': ['Введите цену', 'Enter a price'],
+    'Санын енгізіңіз': ['Введите количество', 'Enter a quantity'],
+    'Мысалы: Саяхатқа қаражат': ['Например: накопления на путешествие', 'For example: travel savings'],
+    'Күрделі пайыз арқылы капиталдың жылдар бойынша өсу графигі': ['График роста капитала по годам со сложным процентом', 'Chart of compound growth in capital over time'],
+    'Мақсаттар бойынша енгізілген сомалардың баған диаграммасы': ['Столбчатая диаграмма сумм по целям', 'Bar chart of amounts by goal'],
+    'Жаңалықтарды сүзу': ['Фильтр новостей', 'Filter news'],
+    'Оқу бағыттары': ['Направления обучения', 'Learning paths'],
+    'Қаржы тақырыбындағы сәндік иллюстрация': ['Декоративная иллюстрация на финансовую тему', 'Decorative finance-themed illustration'],
+    'Уақыт өте өзгеретін түсіндірмелік график': ['Иллюстративный график изменений со временем', 'Illustrative chart of change over time'],
+    'Инвестицияның уақыт өте өсуін түсіндіретін иллюстрация': ['Иллюстрация роста инвестиций со временем', 'Illustration of investment growth over time'],
+    'Трейдинг академиясы жалпы инвестиция курсын аяқтағаннан кейін ашылады': ['Академия трейдинга откроется после завершения курса «Основы инвестирования»', 'Trading Academy opens after completing the Investing Basics course'],
+    'Қаржылық жоспарлау иллюстрациясы': ['Иллюстрация финансового планирования', 'Financial planning illustration'],
+    'Қаржылық сауаттылық негіздері жақында ашылады': ['Основы финансовой грамотности скоро откроются', 'Financial Literacy Foundations will open soon'],
+    'Әр сабақтың оқу құрылымы': ['Структура каждого урока', 'Structure of each lesson'],
+    'Инвестиция курсының орындалуы': ['Прогресс курса по инвестированию', 'Investing course progress'],
+    'Мысалы: қандай мақсатқа, шамамен қашанға дейін ақша жинағым келеді?': ['Например: на какую цель и к какому сроку я хочу накопить?', 'For example: what am I saving for, and by when?'],
+    'Қандай ой есте қалды? Нені әлі зерттеуім керек?': ['Какая мысль запомнилась? Что мне ещё нужно изучить?', 'What stood out? What do I still need to learn?'],
+    'Бастапқы капитал мен айлық салым уақыт өте ықтимал капиталды құрайды': ['Начальный капитал и ежемесячный взнос формируют возможный капитал со временем', 'Starting capital and monthly contributions can build capital over time'],
+    'Күрделі пайыз калькуляторын ашу': ['Открыть калькулятор сложного процента', 'Open compound growth calculator'],
+    'Бір капиталдың бірнеше ықтимал өсу және төмендеу сценарийлері': ['Несколько возможных сценариев роста и снижения капитала', 'Several possible capital growth and decline scenarios'],
+    'Көрнекі диаграммада күтілетін кіріс пен тәуекел деңгейлері салыстырылған': ['На диаграмме сопоставлены ожидаемая доходность и уровни риска', 'Chart comparing expected returns and risk levels'],
+    'Он екі пайыз номиналды кіріс пен сегіз пайыз инфляцияның салыстыруы': ['Сравнение номинальной доходности 12% и инфляции 8%', 'Comparison of a 12% nominal return with 8% inflation'],
+    'Симуляцияны жабу': ['Закрыть симуляцию', 'Close simulation'],
+    'Симуляция қадамы': ['Шаг симуляции', 'Simulation step'],
+    'График өлшемін өзгерту': ['Изменить размер графика', 'Change chart size'],
+    'Графикті кішірейту': ['Уменьшить график', 'Make chart smaller'],
+    'Кішірейту': ['Уменьшить', 'Decrease'],
+    'Графикті үлкейту': ['Увеличить график', 'Make chart larger'],
+    'Үлкейту': ['Увеличить', 'Increase'],
+    'TradingView нақты нарық графигі': ['График реального рынка TradingView', 'TradingView live market chart'],
+    'Активтің нақты тарихи бағаларының графигі': ['График фактических исторических цен актива', 'Chart of actual historical asset prices'],
+    'Monte Carlo есептеу нұсқаулығы': ['Инструкция по расчёту Монте-Карло', 'Monte Carlo calculation guide'],
+    'Мақсат пен мерзім, болжамдар, сценарий нәтижесі': ['Цель и срок, предположения, результат сценария', 'Goal and timeline, assumptions, scenario outcome'],
+    'Monte Carlo сценарийлерінің соңғы капитал бойынша таралу графигі': ['График распределения итогового капитала по сценариям Монте-Карло', 'Monte Carlo distribution of ending capital'],
+    'Фишер теңдеуі есептеу нұсқаулығы': ['Инструкция по расчёту уравнения Фишера', 'Fisher equation calculation guide'],
+    'Monte Carlo симуляциясының қадамдары': ['Шаги симуляции Монте-Карло', 'Monte Carlo simulation steps'],
+    'Monte Carlo соңғы капитал сценарийлерінің таралу гистограммасы': ['Гистограмма распределения итогового капитала в сценариях Монте-Карло', 'Histogram of ending capital across Monte Carlo scenarios'],
+    'Күтілетін кіріс пен құбылмалылықтың салыстырмалы диаграммасы': ['Диаграмма сопоставления ожидаемой доходности и волатильности', 'Chart comparing expected return and volatility'],
+    'Фишер теңдеуінің сандық мысалы': ['Числовой пример уравнения Фишера', 'Numerical example of the Fisher equation'],
+    'Фишер калькуляторын толтыру нұсқаулығы': ['Инструкция по заполнению калькулятора Фишера', 'How to use the Fisher calculator'],
+    'Инфляцияны ескерген ақша құнының жылдар бойынша диаграммасы': ['График стоимости денег по годам с учётом инфляции', 'Chart of inflation-adjusted money value over time'],
+    'FinPath AI чаты': ['Чат FinPath AI', 'FinPath AI chat'],
+    'Дайын сұрақтар': ['Готовые вопросы', 'Suggested questions'],
+    'Терезені жабу': ['Закрыть окно', 'Close window'],
+    'Мысалы: күрделі пайыз деген не?': ['Например: что такое сложный процент?', 'For example: what is compound interest?']
+  };
+  const lessonPhraseTranslations = {
+    'Инвестиция негіздері': ['Основы инвестирования', 'Investing basics'],
+    'Жинақ, инфляция, тәуекел және кірістіліктің байланысын түсін.': ['Разберитесь, как связаны накопления, инфляция, риск и доходность.', 'Understand how savings, inflation, risk, and returns are connected.'],
+    'Инвестиция деген не?': ['Что такое инвестирование?', 'What is investing?'],
+    'Ақша жинау және инфляция': ['Накопления и инфляция', 'Saving and inflation'],
+    'Тәуекел мен кіріс': ['Риск и доходность', 'Risk and return'],
+    'Ақша неге уақыт өте құнын жоғалтады?': ['Почему деньги со временем теряют ценность?', 'Why does money lose value over time?'],
+    'Инвестиция — болашақта құн немесе кіріс алу мақсатымен қаражатты активке орналастыру. Ақшаны жай сақтау инфляция кезінде оның сатып алу қабілетін төмендетуі мүмкін.': ['Инвестирование — размещение средств в активе с целью получить стоимость или доход в будущем. При инфляции простое хранение денег может снизить их покупательную способность.', 'Investing means placing money in an asset to seek future value or income. During inflation, simply holding cash may reduce its purchasing power.'],
+    'тауарлар мен қызметтердің орташа бағасының өсуі': ['рост среднего уровня цен на товары и услуги', 'an increase in the average prices of goods and services'],
+    'инфляциядан кейінгі сатып алу қабілетінің өзгерісі': ['изменение покупательной способности после учёта инфляции', 'the change in purchasing power after inflation'],
+    'Мысалы, 100 000 ₸ жылына 8% өссе, ал инфляция 6% болса, нақты өсім шамамен 1,9% болады. Бұл — тек есептік мысал.': ['Например, если 100 000 ₸ вырастут на 8% за год при инфляции 6%, реальный рост составит около 1,9%. Это только расчётный пример.', 'For example, if ₸100,000 grows by 8% in a year while inflation is 6%, real growth is about 1.9%. This is only an illustration.'],
+    'Инвестицияның нақты кірісін бағалағанда нені ескеру керек?': ['Что учитывать при оценке реальной доходности инвестиций?', 'What should you consider when assessing real investment returns?'],
+    'Тек бастапқы салымды': ['Только первоначальный взнос', 'Only the initial contribution'],
+    'Инфляцияны да': ['Также инфляцию', 'Inflation as well'],
+    'Актив атауын ғана': ['Только название актива', 'Only the asset name'],
+    'Дұрыс. Номиналды кірістілікті инфляциямен салыстыру ақшаның сатып алу қабілеті қалай өзгергенін көрсетеді.': ['Верно. Сравнение номинальной доходности с инфляцией показывает, как изменилась покупательная способность денег.', 'Correct. Comparing nominal returns with inflation shows how purchasing power changed.'],
+    'Инвестицияның мақсаты неде?': ['Какова цель инвестирования?', 'What is the purpose of investing?'],
+    'Инвестиция — ақшаңызды белгілі бір мерзімге активке орналастыру. Адамдар оны ұзақ мерзімді мақсатына жету, капиталын өсіру немесе ықтимал кіріс алу үшін қарастырады. Алдымен мақсат, мерзім және осы ақша қажет болатын уақытты анықтаған дұрыс.': ['Инвестирование — размещение денег в активе на определённый срок. Его рассматривают для достижения долгосрочных целей, роста капитала или получения потенциального дохода. Сначала определите цель, срок и когда понадобятся деньги.', 'Investing means placing money in an asset for a period of time. People may do so to pursue long-term goals, grow capital, or seek potential income. First define the goal, timeline, and when you may need the money.'],
+    'Жинақ пен инвестицияны шатастырмаңыз': ['Не путайте накопления и инвестиции', 'Do not confuse savings with investing'],
+    'Қаржы резерві күтпеген шығындарға арналған және қолжетімді болуы керек. Инвестиция құны өсуі де, төмендеуі де мүмкін, сондықтан күнделікті қажет ақшаға қысқа мерзімді тәуекел қабылдау орынды болмауы мүмкін.': ['Финансовый резерв предназначен для непредвиденных расходов и должен быть доступен. Стоимость инвестиций может расти и падать, поэтому краткосрочный риск для денег на повседневные нужды может быть неуместен.', 'An emergency reserve is for unexpected expenses and should remain accessible. Investments can rise or fall, so taking short-term risk with money needed for daily expenses may not be appropriate.'],
+    'Номиналды және нақты кіріс': ['Номинальная и реальная доходность', 'Nominal and real returns'],
+    'Номиналды кіріс шоттағы соманың қаншаға өзгергенін көрсетеді. Нақты кіріс инфляцияны ескеріп, сатып алу қабілетінің өзгерісін жуықтайды. Нақты байланыс: (1 + номиналды кіріс) / (1 + инфляция) − 1. Мысалы, 8% кіріс және 6% инфляция кезінде нақты кіріс шамамен 1,9% болады.': ['Номинальная доходность показывает изменение суммы на счёте. Реальная доходность приблизительно отражает изменение покупательной способности с учётом инфляции. Точная связь: (1 + номинальная доходность) / (1 + инфляция) − 1. При доходности 8% и инфляции 6% реальная доходность составит около 1,9%.', 'Nominal return shows how the account balance changed. Real return approximates the change in purchasing power after inflation. The exact relationship is (1 + nominal return) / (1 + inflation) − 1. With an 8% return and 6% inflation, real return is about 1.9%.'],
+    'Тәуекел мен уақыт': ['Риск и временной горизонт', 'Risk and time horizon'],
+    'Кірістің өсу мүмкіндігімен бірге белгісіздік те болады: нарық бағасы ауытқиды, компанияның жағдайы өзгеруі мүмкін. Уақыт көкжиегі мен шығынды көтере алу қабілеті бірдей емес; әр адам оларды жеке бағалауы қажет.': ['Возможность получить доход сопровождается неопределённостью: рыночные цены колеблются, а положение компании может измениться. Горизонт инвестирования и способность переносить убытки индивидуальны — оцените их отдельно.', 'Potential returns come with uncertainty: market prices fluctuate and a company’s situation may change. Time horizon and ability to withstand losses differ for each person and should be assessed individually.'],
+    'Инфляция сатып алу қабілетіне қалай әсер етеді?': ['Как инфляция влияет на покупательную способность?', 'How does inflation affect purchasing power?'],
+    'ДЕМО ЕСЕП · 100 000 ₸ ақшаның сатып алу қабілеті 6% инфляциямен 10 жылда шамамен 55 800 ₸ деңгейіне теңеседі. Бұл болжам емес.': ['ДЕМО-РАСЧЁТ · При инфляции 6% покупательная способность 100 000 ₸ через 10 лет будет эквивалентна примерно 55 800 ₸. Это не прогноз.', 'DEMO CALCULATION · At 6% inflation, ₸100,000 in purchasing power would be equivalent to about ₸55,800 in 10 years. This is not a forecast.'],
+    'Мақсат пен мерзімді ақша салудан бұрын анықтаңыз.': ['Определите цель и срок до вложения денег.', 'Set a goal and timeline before investing.'],
+    'Номиналды өсімді инфляциямен салыстырыңыз.': ['Сравнивайте номинальный рост с инфляцией.', 'Compare nominal growth with inflation.'],
+    'Инвестициялық актив құны төмендеуі мүмкін екенін ескеріңіз.': ['Учитывайте, что стоимость инвестиционного актива может снизиться.', 'Remember that an investment asset can lose value.'],
+    'Ойлануға арналған тапсырма': ['Задание для размышления', 'Reflection exercise'],
+    '100 000 ₸ бір жылда 8% өсті делік. Инфляция 6% болса, тек номиналды өсімге қарап сатып алу қабілеті де 8% артты деп айтуға бола ма?': ['Предположим, 100 000 ₸ выросли за год на 8%. При инфляции 6% можно ли заключить только по номинальному росту, что покупательная способность тоже выросла на 8%?', 'Suppose ₸100,000 grows by 8% in a year. With 6% inflation, can you conclude from nominal growth alone that purchasing power also rose by 8%?'],
+    'Мақсатты шешімге айналдыру': ['Превратите цель в план действий', 'Turn a goal into a plan'],
+    'Мақсат сомасын, оған дейінгі уақытты және жолда ақша қажет болуы мүмкін жағдайларды бөлек жазыңыз. Номиналды өсімнен кейін комиссия мен инфляцияны есептеңіз: мысалы, 8% кіріс пен 6% инфляция нақты сатып алу қабілетін шамамен 1,9% арттырады. Бұл есепте салық, комиссия және нақты кірістің тұрақсыздығы кірмеген; сондықтан бір ғана болжамға сүйенбей, бірнеше жағдайды салыстырыңыз.': ['Отдельно запишите сумму цели, срок и ситуации, когда деньги могут понадобиться раньше. После номинального роста учтите комиссии и инфляцию: при доходности 8% и инфляции 6% покупательная способность вырастет примерно на 1,9%. Налоги, комиссии и изменчивость доходности здесь не учтены — сравните несколько сценариев.', 'Write down the target amount, timeline, and situations where you may need the money sooner. Account for fees and inflation: an 8% return with 6% inflation raises purchasing power by about 1.9%. Taxes, fees, and variable returns are not included here, so compare several scenarios.'],
+    'Инвестиция түрлері': ['Виды инвестиций', 'Types of investments'],
+    'Акция, облигация, ETF, алтын, жылжымайтын мүлік және криптоактив ерекшеліктері.': ['Особенности акций, облигаций, ETF, золота, недвижимости и криптоактивов.', 'Characteristics of stocks, bonds, ETFs, gold, real estate, and crypto assets.'],
+    'Акциялар мен облигациялар': ['Акции и облигации', 'Stocks and bonds'],
+    'ETF және әртараптандыру': ['ETF и диверсификация', 'ETFs and diversification'],
+    'Алтын, мүлік, крипто': ['Золото, недвижимость, крипто', 'Gold, real estate, crypto'],
+    'Акция мен облигацияның айырмасы': ['Разница между акцией и облигацией', 'How stocks and bonds differ'],
+    'Акция компаниядағы үлесті білдіреді, ал облигация — ұйымға немесе мемлекетке берілген қарызды растайтын құрал. Олардың табыс көзі мен тәуекелі әртүрлі.': ['Акция означает долю в компании, а облигация подтверждает долг организации или государства. Их источники дохода и риски различаются.', 'A stock represents ownership in a company, while a bond represents a loan to an organization or government. Their return sources and risks differ.'],
+    'компания капиталының үлесі': ['доля в капитале компании', 'an ownership share in a company'],
+    'қарызға берілген қаражатты растайтын бағалы қағаз': ['ценная бумага, подтверждающая предоставление займа', 'a security representing money lent to an issuer'],
+    'Акционер компания құны өскенде пайда көруі мүмкін, бірақ акция бағасы төмендеуі де ықтимал. Облигацияда төлем шарттары алдын ала белгіленуі мүмкін, алайда эмитент тәуекелі сақталады.': ['Акционер может получить выгоду от роста стоимости компании, но цена акции также может снизиться. Условия выплат по облигации могут быть заранее определены, однако сохраняется риск эмитента.', 'A shareholder may benefit if a company grows, but its stock price can also fall. Bond payment terms may be set in advance, though issuer risk remains.'],
+    'Компаниядағы меншік үлесін қай құрал білдіреді?': ['Какой инструмент означает долю собственности в компании?', 'Which instrument represents ownership in a company?'],
+    'Облигация': ['Облигация', 'Bond'],
+    'Депозит': ['Депозит', 'Deposit'],
+    'Дұрыс. Акция иесіне компаниядағы үлесті береді; ол тұрақты кіріске кепілдік бермейді.': ['Верно. Акция даёт владельцу долю в компании, но не гарантирует стабильный доход.', 'Correct. A stock gives its owner a share in a company but does not guarantee steady returns.'],
+    'Акция және облигация': ['Акции и облигации', 'Stocks and bonds'],
+    'Акция компаниядағы үлесті білдіреді. Бағасы компанияның нәтижесі мен нарық күтулеріне байланысты өзгеруі мүмкін; дивиденд төленетініне кепіл жоқ. Облигация — эмитенттің қарыз міндеттемесі: төлем кестесі болуы мүмкін, бірақ эмитент төлемей қалу тәуекелі бар.': ['Акция означает долю в компании. Её цена зависит от результатов компании и ожиданий рынка; дивиденды не гарантированы. Облигация — долговое обязательство эмитента с возможным графиком выплат, но эмитент может не выполнить обязательства.', 'A stock represents ownership in a company. Its price can change with company performance and market expectations; dividends are not guaranteed. A bond is an issuer’s debt, possibly with scheduled payments, but the issuer may default.'],
+    'ETF дегеніміз не?': ['Что такое ETF?', 'What is an ETF?'],
+    'ETF — биржада саудаланатын қор. Бір ETF бірнеше бағалы қағазға немесе белгілі бір нарық индексіне экспозиция бере алады. Қордың құрамын, комиссиясын, әдістемесін және валюталық тәуекелін оқып түсіну маңызды.': ['ETF — фонд, торгуемый на бирже. Один ETF может включать несколько ценных бумаг или следовать рыночному индексу. Важно изучить состав фонда, комиссии, методику и валютные риски.', 'An ETF is an exchange-traded fund. One ETF may hold several securities or track a market index. Review its holdings, fees, methodology, and currency risks.'],
+    'Басқа активтер': ['Другие активы', 'Other assets'],
+    'Алтынға баға, валюта және сұраныс әсер етеді; ол пайыздық кіріс төлемейді. Жылжымайтын мүлік жалға беру кірісін беруі мүмкін, бірақ сатып алу, жөндеу және сату шығындары бар. Криптоактивтер қатты құбылуы мүмкін және сақтау/платформа тәуекелін де қамтиды.': ['На золото влияют цена, валюта и спрос; оно не приносит процентного дохода. Недвижимость может приносить аренду, но требует затрат на покупку, ремонт и продажу. Криптоактивы могут сильно колебаться и несут риски хранения и платформы.', 'Gold is affected by price, currency, and demand and pays no interest. Real estate may generate rent but involves purchase, repair, and sale costs. Crypto assets can be highly volatile and carry custody and platform risks.'],
+    'Бір құрал бәріне бірдей емес': ['Один инструмент подходит не всем', 'No single instrument suits everyone'],
+    'Активтерді мақсат, мерзім, өтімділік, комиссия, салық және түсіну деңгейі бойынша салыстырыңыз. Тек өткен нәтижеге қарап болашақ табысты болжауға болмайды.': ['Сравнивайте активы по цели, сроку, ликвидности, комиссиям, налогам и уровню понимания. Прошлые результаты не позволяют предсказать будущий доход.', 'Compare assets by goal, timeline, liquidity, fees, taxes, and your understanding. Past performance cannot predict future returns.'],
+    'Актив түрлері: неге иелік етесіз және қандай тәуекел бар?': ['Виды активов: чем вы владеете и какие есть риски?', 'Asset types: what do you own, and what are the risks?'],
+    'Түсіндірмелік салыстыру. Тәуекел деңгейлері жалпы сипатта берілген, нақты активке кепілдік емес.': ['Иллюстративное сравнение. Уровни риска приведены в общем виде и не являются гарантией для конкретного актива.', 'Illustrative comparison. Risk levels are general and are not guarantees for any specific asset.'],
+    'Акция — меншік үлесі, облигация — қарыз міндеттемесі.': ['Акция — доля собственности, облигация — долговое обязательство.', 'A stock is ownership; a bond is debt.'],
+    'ETF құрамын және шығындарын тексеріңіз.': ['Проверяйте состав ETF и связанные расходы.', 'Check an ETF’s holdings and costs.'],
+    'Активтер табыс пен тәуекелдің әртүрлі түрлерін береді.': ['Разные активы имеют разные источники дохода и риски.', 'Assets have different return sources and risks.'],
+    'Салыстырып көріңіз': ['Сравните варианты', 'Compare options'],
+    'Ұзақ мерзімді мақсат үшін екі құралды салыстырғанда, олардың бағасы қалай өзгеруі мүмкін, ақшаңызды қашан қайтара аласыз және қандай шығындар бар екенін қарастырыңыз.': ['Сравнивая два инструмента для долгосрочной цели, оцените возможные изменения цены, доступность денег и связанные расходы.', 'When comparing two assets for a long-term goal, consider how prices may change, when you can access your money, and what costs apply.'],
+    'Активті зерттеудің төрт сұрағы': ['Четыре вопроса для анализа актива', 'Four questions to research an asset'],
+    '1) Құрал нені білдіреді: компаниядағы үлес пе, қарыз ба, әлде активтер қоржыны ма? 2) Кіріс қайдан пайда болуы мүмкін және оған кепіл бар ма? 3) Баға төмендесе немесе ақша ертерек керек болса не болады? 4) Комиссия, валюта, сақтау және салық шығыны қандай? Мысалы, ETF бірнеше қағазға таралғанымен, бір секторға шоғырлануы мүмкін; атауының өзінен әртараптандырылған деп қорытынды жасамаңыз.': ['1) Что представляет инструмент: долю в компании, долг или корзину активов? 2) Откуда может появиться доход и гарантирован ли он? 3) Что произойдёт при падении цены или если деньги понадобятся раньше? 4) Каковы комиссии, валютные, кастодиальные и налоговые расходы? ETF может включать несколько бумаг, но концентрироваться в одном секторе — не судите о диверсификации только по названию.', '1) What does the instrument represent: company ownership, debt, or a basket of assets? 2) Where might returns come from, and are they guaranteed? 3) What if prices fall or you need the money sooner? 4) What are the fees, currency, custody, and tax costs? An ETF may hold many securities yet focus on one sector; do not assume diversification from its name alone.'],
+    'Биржалар мен брокерлер': ['Биржи и брокеры', 'Exchanges and brokers'],
+    'Биржа, брокер, өтінім және Қазақстан мен халықаралық нарықтардың негіздері.': ['Основы бирж, брокеров и заявок, а также рынков Казахстана и других стран.', 'The basics of exchanges, brokers, orders, and Kazakhstan and international markets.'],
+    'Биржаның қызметі': ['Как работает биржа', 'What an exchange does'],
+    'Брокер не істейді?': ['Чем занимается брокер?', 'What does a broker do?'],
+    'Нарық пен өтінімдер': ['Рынок и заявки', 'Markets and orders'],
+    'Инвестор мен биржаның арасындағы брокер': ['Брокер между инвестором и биржей', 'The broker between investor and exchange'],
+    'Биржа — сатып алушылар мен сатушылардың өтінімдері кездесетін реттелген нарық. Брокер клиенттің тапсырмаларын орындауға мүмкіндік беретін делдал және қызмет көрсетуші.': ['Биржа — регулируемый рынок, где встречаются заявки покупателей и продавцов. Брокер — посредник и поставщик услуг, который помогает выполнять поручения клиента.', 'An exchange is a regulated market where buyers’ and sellers’ orders meet. A broker is an intermediary and service provider that enables client orders.'],
+    'қаржы құралдарымен сауда ұйымдастырылатын нарық': ['рынок, организующий торговлю финансовыми инструментами', 'a market that organizes trading in financial instruments'],
+    'клиентке сауда инфрақұрылымын ұсынатын лицензияланған делдал': ['лицензированный посредник, предоставляющий клиенту доступ к торговой инфраструктуре', 'a licensed intermediary that provides clients with trading infrastructure'],
+    'Инвестор брокер қосымшасында сатып алу өтінімін жібереді. Брокер оны тиісті нарыққа жеткізеді; мәміленің орындалуы баға мен өтімділікке байланысты.': ['Инвестор отправляет заявку на покупку в приложении брокера. Брокер передаёт её на соответствующий рынок; исполнение зависит от цены и ликвидности.', 'An investor submits a buy order through a broker’s app. The broker routes it to the relevant market; execution depends on price and liquidity.'],
+    'Жеке инвестордың биржаға өтінім жіберуіне көбіне кім көмектеседі?': ['Кто обычно помогает частному инвестору отправить заявку на биржу?', 'Who usually helps an individual investor place an exchange order?'],
+    'ETF': ['ETF', 'ETF'],
+    'Дұрыс. Брокер сауда инфрақұрылымына қолжеткізу мен өтінім беруге көмектеседі. Қызмет шартын және рұқсаттарын тексеру қажет.': ['Верно. Брокер предоставляет доступ к торговой инфраструктуре и помогает отправить заявку. Проверьте условия и разрешения.', 'Correct. A broker provides access to trading infrastructure and order placement. Check its terms and authorizations.'],
+    'Биржа не істейді?': ['Что делает биржа?', 'What does an exchange do?'],
+    'Биржа сатып алушы мен сатушының өтінімдерін белгілі ережелер бойынша сәйкестендіреді. Баға сұраныс пен ұсынысқа қарай қалыптасады. Нарықта әрдайым мәміле болатынына немесе қажетті бағамен бірден орындалатынына кепіл жоқ.': ['Биржа сопоставляет заявки покупателей и продавцов по установленным правилам. Цена формируется спросом и предложением. Сделка не всегда происходит и не гарантируется по желаемой цене.', 'An exchange matches buy and sell orders under set rules. Prices reflect supply and demand. A trade is not guaranteed to occur or to execute immediately at your preferred price.'],
+    'Брокердің рөлі': ['Роль брокера', 'The broker’s role'],
+    'Брокер клиентке сауда шотын және өтінім беру құралын ұсынады. Брокер биржаның өзі емес. Қызмет ақысын, валютаны айырбастау шартын, активтерді сақтау мен аудару тәртібін және реттеушінің ресми тізілімін тексеріңіз.': ['Брокер предоставляет клиенту торговый счёт и инструмент для подачи заявок. Брокер — не биржа. Проверьте комиссии, условия обмена валют, хранение и перевод активов, а также официальный реестр регулятора.', 'A broker provides a trading account and order-entry tools. It is not the exchange itself. Check fees, currency conversion terms, asset custody and transfers, and the regulator’s official register.'],
+    'Өтінім қалай өтеді?': ['Как проходит заявка?', 'How does an order work?'],
+    'Инвестор құрал, бағыт және мөлшерді таңдап өтінім береді. Брокер оны нарыққа жібереді. Өтінім орындалуы қарсы өтінімнің болуына, баға шегіне, өтімділік пен сауда уақытына тәуелді.': ['Инвестор выбирает инструмент, направление и количество и подаёт заявку. Брокер отправляет её на рынок. Исполнение зависит от встречных заявок, ценового лимита, ликвидности и времени торгов.', 'The investor chooses an instrument, side, and quantity, then places an order. The broker routes it to the market. Execution depends on matching orders, price limits, liquidity, and trading hours.'],
+    'Қауіпсіздік тексеруі': ['Проверка безопасности', 'Security checks'],
+    'Шотты ашпас бұрын лицензия/рұқсатты ресми тізілімнен тексеріңіз, тарифті оқыңыз, екі факторлы қорғауды қосыңыз және құпиясөзді ешкімге бермеңіз. Жоғары табысқа кепілдік беретін хабарламаларға сақ болыңыз.': ['Перед открытием счёта проверьте лицензию в официальном реестре, изучите тарифы, включите двухфакторную защиту и никому не сообщайте пароль. Остерегайтесь обещаний гарантированной высокой доходности.', 'Before opening an account, verify its license in the official register, review fees, enable two-factor authentication, and never share your password. Beware of claims promising guaranteed high returns.'],
+    'Өтінім инвестордан биржаға қалай барады?': ['Как заявка проходит от инвестора до биржи?', 'How does an order travel from investor to exchange?'],
+    'Жалпы түсіндірме схема: нақты брокердің рәсімдері мен нарық ережелері әртүрлі болуы мүмкін.': ['Общая схема: процедуры брокеров и правила рынков могут различаться.', 'General illustration: broker processes and market rules may vary.'],
+    'Биржа өтінімдерді нарық ережесімен сәйкестендіреді.': ['Биржа сопоставляет заявки по правилам рынка.', 'The exchange matches orders according to market rules.'],
+    'Брокер саудаға қолжеткізу инфрақұрылымын ұсынады.': ['Брокер предоставляет инфраструктуру для доступа к торгам.', 'The broker provides access to trading infrastructure.'],
+    'Лицензия, тариф және шот қауіпсіздігін алдын ала тексеріңіз.': ['Заранее проверьте лицензию, тарифы и безопасность счёта.', 'Check licensing, fees, and account security in advance.'],
+    'Брокерді тексеру тізімі': ['Список проверки брокера', 'Broker review checklist'],
+    'Ресми рұқсаттары, комиссиясы, валютаны айырбастау бағамы және активтерді шығару ережелері туралы ақпаратты тауып, әрқайсысына “тексерілді/тексерілмеді” деп белгілеңіз.': ['Найдите сведения об официальных разрешениях, комиссиях, обменном курсе и правилах вывода активов; отметьте каждый пункт как «проверено/не проверено».', 'Find the broker’s official authorizations, fees, exchange rates, and asset withdrawal rules; mark each item as checked or unchecked.'],
+    'Өтінім берер алдындағы тексеріс': ['Проверка перед отправкой заявки', 'Checks before placing an order'],
+    'Нарықтық өтінім әдетте қолжетімді бағада орындалуға тырысады, бірақ бағаны бекітпейді. Лимиттік өтінім ең жоғары сатып алу не ең төмен сату бағасын шектейді, алайда мүлде орындалмауы мүмкін. Сатып алу мен сату бағасының айырмасы (спред), комиссия және айырбастау шығыны түпкі нәтижеге әсер етеді. Қосымшадағы актив атауын, валюта мен мөлшерді растаңыз; брокер шарттарын және лицензиясын ресми көзден өзіңіз тексеріңіз.': ['Рыночная заявка обычно исполняется по доступной цене, но не фиксирует её. Лимитная заявка ограничивает максимальную цену покупки или минимальную цену продажи, но может не исполниться. На итог влияют спред, комиссии и обмен валюты. Проверьте актив, валюту и количество в приложении; самостоятельно проверьте условия и лицензию брокера по официальным источникам.', 'A market order generally seeks execution at the available price but does not lock it in. A limit order sets a maximum buy or minimum sell price but may not execute. Spreads, fees, and currency conversion affect the result. Confirm the asset, currency, and quantity in the app, and verify the broker’s terms and license through official sources.'],
+    'Инвестициялық стратегиялар': ['Инвестиционные стратегии', 'Investment strategies'],
+    'Күрделі пайыз, DCA, әртараптандыру және ұзақ мерзімді жоспар.': ['Сложный процент, DCA, диверсификация и долгосрочный план.', 'Compound growth, DCA, diversification, and long-term planning.'],
+    'Күрделі пайыз': ['Сложный процент', 'Compound growth'],
+    'DCA тәсілі': ['Метод DCA', 'DCA approach'],
+    'Портфельді әртараптандыру': ['Диверсификация портфеля', 'Portfolio diversification'],
+    'DCA: тұрақты сомамен жүйелі инвестициялау': ['DCA: регулярные вложения фиксированной суммы', 'DCA: investing a fixed amount regularly'],
+    'DCA тәсілінде адам белгіленген кестемен бірдей ақша салады. Баға өзгерген сайын сол ақшаға сатып алынатын актив саны өзгереді. Бұл уақытты дәл таңдаудың қысымын азайтуы мүмкін, бірақ шығыннан қорғамайды.': ['При DCA инвестор вкладывает одинаковую сумму по заданному графику. При изменении цены на эту сумму покупается разное количество актива. Такой подход может снизить необходимость выбирать момент, но не защищает от убытков.', 'With DCA, an investor contributes the same amount on a schedule. As prices change, that amount buys different quantities. This can reduce pressure to time the market but does not prevent losses.'],
+    'тұрақты аралықпен бірдей соманы инвестициялау тәсілі': ['способ регулярно инвестировать одинаковую сумму', 'a method of investing the same amount at regular intervals'],
+    'қаражатты әртүрлі активтерге бөлу': ['распределение средств между разными активами', 'spreading money across different assets'],
+    'Ай сайын 20 000 ₸ салсаңыз, баға төмен айда көбірек, жоғары айда азырақ үлес сатып алынуы мүмкін. Комиссия мен салық нәтижеге әсер етеді.': ['Если вкладывать 20 000 ₸ ежемесячно, в месяцы с низкой ценой можно купить больше долей, а с высокой — меньше. Комиссии и налоги влияют на результат.', 'If you invest ₸20,000 each month, you may buy more units when prices are low and fewer when they are high. Fees and taxes affect the outcome.'],
+    'DCA тәсілінің негізгі ерекшелігі қандай?': ['В чём главное отличие метода DCA?', 'What is the key feature of DCA?'],
+    'Нарық бағасын әрдайым дәл болжау': ['Всегда точно предсказывать рыночную цену', 'Always predicting market prices accurately'],
+    'Белгілі кестемен тұрақты сома салу': ['Вкладывать фиксированную сумму по графику', 'Investing a fixed amount on a schedule'],
+    'Тәуекелді толық жою': ['Полностью устранять риск', 'Eliminating all risk'],
+    'Дұрыс. DCA тұрақты кесте мен соманы қолданады; тәуекелді жоймайды және пайдаға кепілдік бермейді.': ['Верно. DCA использует регулярный график и фиксированную сумму, но не устраняет риск и не гарантирует прибыль.', 'Correct. DCA uses a regular schedule and fixed amount; it does not eliminate risk or guarantee profit.'],
+    'Күрделі пайыздың әсері': ['Эффект сложного процента', 'The effect of compound growth'],
+    'Кіріс бастапқы салымға ғана емес, бұрын есептелген кіріске де есептелсе, күрделі өсім пайда болады. Нәтиже кірістілікке, уақытқа, салымдарға, шығындарға және салыққа тәуелді; тұрақты бір пайызбен өсуге кепіл жоқ.': ['Сложный рост возникает, когда доход начисляется не только на первоначальный взнос, но и на ранее полученный доход. Результат зависит от доходности, срока, взносов, расходов и налогов; постоянный рост по фиксированной ставке не гарантирован.', 'Compound growth occurs when returns are earned on both the initial contribution and prior returns. Results depend on returns, time, contributions, costs, and taxes; a constant rate of growth is not guaranteed.'],
+    'DCA: бірдей сомамен жүйелі салым': ['DCA: регулярные взносы одинаковой суммы', 'DCA: regular fixed-amount contributions'],
+    'DCA тәсілінде жоспар бойынша белгіленген мерзім сайын бірдей ақша салынады. Баға төмен кезде сол ақша көбірек үлес, жоғары кезде азырақ үлес алуы мүмкін. Бұл нарық уақытын дәл табуға тәуелділікті азайтады, бірақ нарық құлдырауы мен шығын қаупін жоймайды.': ['При DCA одинаковая сумма инвестируется через равные промежутки времени. При низкой цене можно купить больше долей, при высокой — меньше. Это снижает зависимость от точного выбора момента, но не устраняет риск падения рынка и убытков.', 'With DCA, the same amount is invested at regular intervals. It may buy more units at lower prices and fewer at higher prices. This reduces reliance on precise market timing but does not remove market or loss risk.'],
+    'Әртараптандыру': ['Диверсификация', 'Diversification'],
+    'Қаражатты әртүрлі компания, сала немесе актив түріне бөлу бір ғана инвестицияға тәуелділікті азайтуы мүмкін. Бірақ барлық активтер бірге төмендесе, әртараптандыру шығыннан толық қорғамайды.': ['Распределение средств между компаниями, секторами и классами активов может снизить зависимость от одной инвестиции. Но если все активы падают одновременно, диверсификация не защитит от убытков полностью.', 'Spreading money across companies, sectors, or asset classes may reduce reliance on one investment. But diversification cannot fully protect against losses if assets fall together.'],
+    'Жоспарды орындау': ['Следование плану', 'Following a plan'],
+    'Салым сомасы күнделікті қажетті шығын мен қаржы резервіне кедергі келтірмеуі керек. Комиссиялар шағын тұрақты салымдарға әсер етуі мүмкін. Шешім қабылдамас бұрын шарт пен нақты шығындарды салыстырыңыз.': ['Взносы не должны мешать повседневным расходам и финансовому резерву. Комиссии могут заметно влиять на небольшие регулярные вложения. Перед решением сравните условия и фактические расходы.', 'Contributions should not interfere with essential expenses or emergency savings. Fees can have a larger impact on small recurring investments. Compare terms and actual costs before deciding.'],
+    'DCA кезінде бірдей ақшаға әртүрлі үлес алынады': ['При DCA одинаковая сумма покупает разное количество долей', 'With DCA, the same amount buys different quantities'],
+    'ОЙДАН АЛЫНҒАН ДЕМО БАҒАЛАР · мысал болашақ бағаны немесе пайданы көрсетпейді.': ['УСЛОВНЫЕ ДЕМО-ЦЕНЫ · пример не предсказывает будущую цену или прибыль.', 'ILLUSTRATIVE DEMO PRICES · this example does not predict future prices or profit.'],
+    'Күрделі өсім үшін уақыт пен қайта инвестицияланған кіріс маңызды.': ['Для сложного роста важны время и реинвестирование дохода.', 'Time and reinvested returns matter for compound growth.'],
+    'DCA — тұрақты кесте, бірақ пайдаға кепіл емес.': ['DCA — регулярный график, но не гарантия прибыли.', 'DCA is a regular schedule, not a profit guarantee.'],
+    'Әртараптандыру тәуекелді азайтуы мүмкін, бірақ жоймайды.': ['Диверсификация может снизить риск, но не устранить его.', 'Diversification may reduce risk, but it does not eliminate it.'],
+    'Өзіңіз тексеріңіз': ['Проверьте себя', 'Try it yourself'],
+    'Ай сайын 20 000 ₸ салғанда, шартты баға 10 000 ₸ болса қанша үлес аласыз? Баға 8 000 ₸ болса, комиссияны есептемегенде қанша болады?': ['Если вкладывать 20 000 ₸ ежемесячно, сколько долей можно купить при условной цене 10 000 ₸? А при цене 8 000 ₸, без учёта комиссии?', 'If you invest ₸20,000 monthly, how many units can you buy at an illustrative price of ₸10,000? How many at ₸8,000, excluding fees?'],
+    'Стратегияны шынайы өмірге бейімдеу': ['Адаптация стратегии к реальным условиям', 'Adapting a strategy to real life'],
+    'Мысалы, 20 000 ₸ тұрақты салым шартты 10 000 ₸ бағамен 2 үлес, ал 8 000 ₸ бағамен 2,5 үлес алуға жетеді (бөлшек үлеске рұқсат бар деп есептейік). Бұл орташа сатып алу бағасын өзгертуі мүмкін, бірақ актив арзандаса портфель де құн жоғалтады. Салым кестесін бюджетке сай қойыңыз, комиссияны есептеңіз, ал портфель үлестері жоспардан ауытқыса қайта теңгеру ережесін алдын ала зерттеңіз.': ['Например, взнос 20 000 ₸ позволяет купить 2 условные доли по 10 000 ₸ или 2,5 доли по 8 000 ₸ (если доступны дробные доли). Это может изменить среднюю цену покупки, но при снижении цены портфель всё равно теряет стоимость. Согласуйте график с бюджетом, учитывайте комиссии и заранее изучите правила ребалансировки.', 'For example, ₸20,000 buys 2 illustrative units at ₸10,000 or 2.5 at ₸8,000 (assuming fractional units are available). This may change average purchase price, but a falling asset can still reduce portfolio value. Fit contributions to your budget, account for fees, and research rebalancing rules in advance.'],
+    'Математикалық әдістер': ['Математические методы', 'Mathematical methods'],
+    'Monte Carlo, тәуекел/табыс көрсеткіштері және Fisher теңдеуі.': ['Монте-Карло, показатели риска и доходности, уравнение Фишера.', 'Monte Carlo, risk/return metrics, and the Fisher equation.'],
+    'Monte Carlo сценарийлері': ['Сценарии Монте-Карло', 'Monte Carlo scenarios'],
+    'Құбылмалылық және тәуекел': ['Волатильность и риск', 'Volatility and risk'],
+    'Нақты кіріс формуласы': ['Формула реальной доходности', 'Real return formula'],
+    'Monte Carlo нені көрсетеді?': ['Что показывает Монте-Карло?', 'What does Monte Carlo show?'],
+    'Monte Carlo симуляциясы болжамдарға сүйеніп көптеген ықтимал жолдарды есептейді. Ол болашақты айтпайды: нәтиже параметрлер мен кездейсоқ сценарийлерге тәуелді.': ['Симуляция Монте-Карло рассчитывает множество возможных траекторий на основе предположений. Она не предсказывает будущее: результат зависит от параметров и случайных сценариев.', 'Monte Carlo simulation calculates many possible paths based on assumptions. It does not predict the future; results depend on parameters and random scenarios.'],
+    'бағаның немесе кірістіліктің ауытқу деңгейі': ['степень колебания цены или доходности', 'the degree to which price or return fluctuates'],
+    'нәтижелер үлестіріміндегі белгілі бір шек': ['определённая граница в распределении результатов', 'a specific threshold in a distribution of outcomes'],
+    'Симуляцияның 5-процентилі — модельдік жолдардың 5%-ы сол мәннен төмен аяқталғанын білдіреді; бұл ең үлкен ықтимал шығынға кепіл емес.': ['5-й процентиль симуляции означает, что 5% модельных траекторий завершились ниже этого значения; это не гарантирует оценку максимального убытка.', 'The 5th percentile means 5% of modeled paths ended below that value; it is not a guaranteed estimate of the maximum possible loss.'],
+    'Monte Carlo нәтижесін қалай түсіну керек?': ['Как интерпретировать результат Монте-Карло?', 'How should you interpret Monte Carlo results?'],
+    'Нақты болашақ бағасы ретінде': ['Как точную цену в будущем', 'As an exact future price'],
+    'Болжамдарға тәуелді ықтимал сценарийлер ретінде': ['Как возможные сценарии, зависящие от предположений', 'As possible scenarios that depend on assumptions'],
+    'Кепілдендірілген пайда ретінде': ['Как гарантированную прибыль', 'As guaranteed profit'],
+    'Дұрыс. Симуляция модель болжамдарын зерттейді, бірақ болашақ нәтижені кепілдемейді.': ['Верно. Симуляция исследует предположения модели, но не гарантирует будущий результат.', 'Correct. The simulation explores model assumptions but does not guarantee future outcomes.'],
+    'Күтілетін кіріс пен құбылмалылық': ['Ожидаемая доходность и волатильность', 'Expected return and volatility'],
+    'Күтілетін кіріс — болжамдарға сүйенген орташа нәтиже, кепілденген табыс емес. Құбылмалылық кірістіліктің орташа мәннен ауытқу деңгейін көрсетеді; стандарттық ауытқу соны өлшеудің кең тараған тәсілі. Жоғары құбылмалылық тәуекелдің барлық түрін қамтымайды.': ['Ожидаемая доходность — средний результат на основе предположений, а не гарантированный доход. Волатильность показывает отклонение доходности от среднего; стандартное отклонение — распространённый способ измерения. Высокая волатильность не охватывает все виды риска.', 'Expected return is an average based on assumptions, not guaranteed income. Volatility describes variation from the average; standard deviation is a common measure. High volatility does not capture every kind of risk.'],
+    'VaR және ең үлкен төмендеу': ['VaR и максимальная просадка', 'VaR and maximum drawdown'],
+    'Value at Risk (VaR) белгілі кезең мен сенімділік деңгейіне арналған модельдік шығын шегін бағалайды; одан да үлкен шығын болуы мүмкін. Maximum Drawdown — шыңнан кейінгі ең үлкен төмендеу. Бұл өткен құлдырауды сипаттайды, ал болашақтың кепілді шегі емес.': ['Value at Risk (VaR) оценивает модельный порог убытка для заданного периода и уровня доверия; убыток может оказаться больше. Максимальная просадка — крупнейшее падение от пика. Это описание прошлого, а не гарантированный предел будущих потерь.', 'Value at Risk (VaR) estimates a modeled loss threshold for a given period and confidence level; losses can be greater. Maximum drawdown is the largest decline from a peak. It describes the past, not a guaranteed future loss limit.'],
+    'Sharpe және тәуекел/сыйақы': ['Шарп и соотношение риска и вознаграждения', 'Sharpe and risk/reward'],
+    'Sharpe Ratio жуық түрде (портфель кірісі − тәуекелсіз мөлшерлеме) / кірістіліктің стандарттық ауытқуы деп есептеледі. Тәуекел/сыйақы қатынасы жоспарланған ықтимал табысты ықтимал шығынмен салыстырады. Екеуі де болжам мен бастапқы дерекке тәуелді; бір көрсеткішпен шешім қабылдамаңыз.': ['Коэффициент Шарпа приблизительно равен (доходность портфеля − безрисковая ставка) / стандартное отклонение доходности. Соотношение риска и вознаграждения сопоставляет возможную прибыль с возможным убытком. Оба показателя зависят от предположений и данных — не принимайте решение по одному показателю.', 'The Sharpe ratio is approximately (portfolio return − risk-free rate) / return standard deviation. Risk/reward compares potential gains with potential losses. Both depend on assumptions and data; do not rely on a single metric.'],
+    'Monte Carlo симуляциясы': ['Симуляция Монте-Карло', 'Monte Carlo simulation'],
+    'Модель кірістілік пен құбылмалылық туралы енгізілген болжамнан көптеген ықтимал жол құрады. 5-процентиль нәтижелердің төменгі бөлігіндегі шекті, 50-процентиль ортасын, 95-процентиль жоғарғы бөлігін көрсетеді. Модельге кірмеген оқиғаларды ол болжай алмайды.': ['Модель строит множество возможных траекторий на основе заданных доходности и волатильности. 5-й процентиль показывает нижнюю границу, 50-й — середину, 95-й — верхнюю часть результатов. Модель не предсказывает события, не включённые в её допущения.', 'The model creates many possible paths from the return and volatility assumptions you enter. The 5th percentile shows a lower threshold, the 50th the middle, and the 95th the upper range. It cannot predict events outside its assumptions.'],
+    'Фишер теңдеуі': ['Уравнение Фишера', 'Fisher equation'],
+    'Номиналды кіріс, нақты кіріс және инфляцияның дәл байланысы: 1 + i = (1 + r)(1 + π). Сондықтан нақты кіріс r = (1 + i) / (1 + π) − 1. Жуық есептеуде r ≈ i − π қолданылады. Мысалы, 12% номиналды кіріс пен 8% инфляция шамамен 3,70% нақты кіріс береді.': ['Точная связь номинальной доходности, реальной доходности и инфляции: 1 + i = (1 + r)(1 + π). Поэтому r = (1 + i) / (1 + π) − 1. Для приближения используют r ≈ i − π. Например, при 12% номинальной доходности и инфляции 8% реальная доходность составляет около 3,70%.', 'The exact relationship between nominal return, real return, and inflation is 1 + i = (1 + r)(1 + π), so r = (1 + i) / (1 + π) − 1. A common approximation is r ≈ i − π. A 12% nominal return with 8% inflation gives about 3.70% real return.'],
+    'Сценарийлердің үлестірімі — бір ғана нүктелік болжам емес': ['Распределение сценариев — не один точечный прогноз', 'A distribution of scenarios, not a single-point forecast'],
+    'Түсіндірмелік үлгі: 5%, 50% және 95% нүктелері ықтимал нәтижелер диапазонын сипаттайды, кепіл емес.': ['Иллюстрация: 5-й, 50-й и 95-й процентили описывают диапазон возможных результатов, а не гарантию.', 'Illustration: the 5th, 50th, and 95th percentiles describe a range of possible outcomes, not a guarantee.'],
+    'Әр тәуекел көрсеткішінің өз шектеуі мен есептеу кезеңі бар.': ['У каждого показателя риска есть ограничения и период расчёта.', 'Each risk metric has limitations and a measurement period.'],
+    'Monte Carlo нәтижесі енгізілген болжамдарға тәуелді.': ['Результат Монте-Карло зависит от введённых предположений.', 'Monte Carlo results depend on the assumptions entered.'],
+    'Нақты кіріс инфляцияны ескереді; 12% және 8% мысалы шамамен 3,70% береді.': ['Реальная доходность учитывает инфляцию; пример с 12% и 8% даёт около 3,70%.', 'Real return accounts for inflation; the 12% and 8% example gives about 3.70%.'],
+    'Фишер теңдеуін қолданып көріңіз': ['Попробуйте уравнение Фишера', 'Try the Fisher equation'],
+    'Номиналды кіріс 10%, инфляция 7% болса, жуық нақты кірісті r ≈ i − π арқылы және дәл формуламен есептеп салыстырыңыз.': ['При номинальной доходности 10% и инфляции 7% сравните приближённую реальную доходность r ≈ i − π с точным расчётом.', 'With a 10% nominal return and 7% inflation, compare the approximation r ≈ i − π with the exact real return.'],
+    'Сандар модельдің жауабы, болашақтың уәдесі емес': ['Числа модели — не обещание будущего', 'Model outputs are not promises about the future'],
+    'Сценарийді оқығанда мерзімін, валюта бірлігін, кіріс пен құбылмалылық жорамалдарын, комиссияның есепке алынған-алынбағанын тексеріңіз. 5-процентиль шығынның ең нашар мүмкін шегін көрсетпейді: үлестірімнен тыс нәтиже де болуы мүмкін. Fisher теңдеуінде инфляция нақты кірісті өзгертеді; нақты кіріс теріс болса, шоттағы номиналды сома өскенімен сатып алу қабілеті азаюы ықтимал. Үш түрлі болжамды салыстыру бір санға байланып қалмауға көмектеседі.': ['При анализе сценария проверьте срок, валюту, предположения о доходности и волатильности и учёт комиссий. 5-й процентиль не показывает максимально возможный убыток — результат может оказаться за пределами распределения. В уравнении Фишера инфляция меняет реальную доходность; при отрицательной реальной доходности покупательная способность может снизиться, даже если номинальная сумма выросла. Сравнение трёх предположений помогает не полагаться на одно число.', 'When reviewing a scenario, check the timeline, currency, return and volatility assumptions, and whether fees are included. The 5th percentile is not a worst-case loss limit; outcomes may fall outside the distribution. Inflation changes real returns in the Fisher equation, and purchasing power can fall even as the nominal balance grows. Comparing three assumptions helps avoid relying on a single number.'],
+    'Инвестор психологиясы': ['Психология инвестора', 'Investor psychology'],
+    'Эмоция, FOMO, шығыннан қорқу және шешім тәртібі.': ['Эмоции, FOMO, страх потерь и дисциплина решений.', 'Emotions, FOMO, fear of loss, and decision discipline.'],
+    'FOMO және асығыс әрекет': ['FOMO и поспешные решения', 'FOMO and impulsive decisions'],
+    'Шығыннан қорқу': ['Страх потерь', 'Fear of loss'],
+    'Жеке ереже мен жоспар': ['Личные правила и план', 'Personal rules and a plan'],
+    'FOMO кезінде жоспарды сақтау': ['Следуйте плану при FOMO', 'Stick to your plan when you feel FOMO'],
+    'FOMO — өзгелер пайда көріп жатқандай сезініп, мүмкіндікті жіберіп аламын деп қорқу. Мұндай қысым жоспарсыз сатып алу немесе шамадан тыс тәуекелге итермелеуі мүмкін.': ['FOMO — страх упустить возможность, когда кажется, что другие получают прибыль. Такое давление может привести к незапланированным покупкам или чрезмерному риску.', 'FOMO is the fear of missing out when it seems others are profiting. This pressure can lead to unplanned purchases or excessive risk.'],
+    'мүмкіндікті жіберіп алудан қорқу': ['страх упустить возможность', 'fear of missing out'],
+    'алдын ала анықталған шектеулер мен әрекет тәртібі': ['заранее установленные ограничения и порядок действий', 'predefined limits and steps to follow'],
+    'Актив бағасы күрт өскенін көргенде, бірден сатып алмай, мақсатыңызды, ықтимал шығынды және портфельдегі үлесін қайта тексеріңіз.': ['Увидев резкий рост цены актива, не спешите покупать: проверьте цель, возможный убыток и долю актива в портфеле.', 'When an asset price rises sharply, pause before buying and review your goal, potential loss, and portfolio allocation.'],
+    'FOMO сезімі туғанда ең пайдалы алғашқы қадам?': ['Какой первый шаг полезен при FOMO?', 'What is a useful first step when you feel FOMO?'],
+    'Жоспарды тексеріп, шешімді кідірту': ['Проверить план и отложить решение', 'Review the plan and pause the decision'],
+    'Барлық жинақты бір активке салу': ['Вложить все накопления в один актив', 'Put all savings into one asset'],
+    'Тәуекелді елемеу': ['Игнорировать риск', 'Ignore the risk'],
+    'Дұрыс. Үзіліс жасап, алдын ала жазылған жоспар мен тәуекел шегін қайта қарау эмоциялық шешімді азайтады.': ['Верно. Пауза и проверка заранее записанного плана и лимита риска помогают снизить влияние эмоций.', 'Correct. Pausing to review your written plan and risk limits can reduce emotion-driven decisions.'],
+    'Эмоция шешімге неліктен әсер етеді?': ['Почему эмоции влияют на решения?', 'Why do emotions affect decisions?'],
+    'Баға жылдам өскенде мүмкіндікті жіберіп аламын деген сезім тууы мүмкін. Ал баға төмендегенде қорқыныш асығыс сатуға итермелеуі ықтимал. Біз өз шешімімізді өзгелердің сәтті көрінген нәтижесімен салыстырып, ықтимал шығынды асыра бағалауымыз мүмкін.': ['Быстрый рост цены может вызвать страх упустить возможность. Падение цены, напротив, может подтолкнуть к поспешной продаже. Мы также можем сравнивать себя с кажущимися успешными другими и переоценивать возможные потери.', 'A fast price increase can trigger fear of missing out, while a decline may prompt panic selling. We may compare ourselves with others’ apparent success and overestimate potential losses.'],
+    'FOMO және шығыннан қашу': ['FOMO и неприятие потерь', 'FOMO and loss aversion'],
+    'FOMO (мүмкіндікті жіберіп алудан қорқу) шешімді шұғылдатуы мүмкін. Шығыннан қашу баға төмендегенде жоспарды қайта қарамай, асығыс әрекетке итермелеуі ықтимал. Екеуі де тәуекелді бағалауды қиындатады.': ['FOMO (страх упустить возможность) может торопить с решением. Неприятие потерь может подтолкнуть к поспешным действиям при падении цены, без пересмотра плана. Оба фактора мешают оценивать риск.', 'FOMO can make decisions feel urgent. Loss aversion may lead to impulsive action when prices fall instead of reviewing the plan. Both can make risk harder to assess.'],
+    'Қарапайым шешім тәртібі': ['Простой порядок принятия решений', 'A simple decision process'],
+    'Әрекет етпес бұрын үзіліс жасаңыз, ақпарат көзін тексеріңіз, шешімнің мақсатқа сәйкестігін, портфельдегі үлесін және ең қолайсыз ықтимал нәтижені ойлаңыз. Алдын ала жазылған ережені ұстану эмоция әсерін азайтуы мүмкін.': ['Перед действием сделайте паузу, проверьте источник информации, соответствие цели, долю в портфеле и возможный неблагоприятный результат. Заранее записанные правила могут уменьшить влияние эмоций.', 'Before acting, pause, verify the information source, check how the choice fits your goal and portfolio, and consider an adverse outcome. Written rules may reduce emotional influence.'],
+    'Өзіңізге сұрақ қойыңыз': ['Задайте себе вопросы', 'Ask yourself'],
+    '“Осы ақпаратты көрмеген болсам да, бұл шешімді қабылдар ма едім?”, “Қандай дерек менің пікірімді өзгертер еді?” және “Шығын болса, қаржылық жоспарым бұзыла ма?” деген сұрақтар асығыстықты тоқтатуға көмектеседі.': ['Вопросы «Принял(а) бы я это решение, если бы не увидел(а) эту новость?», «Какие данные изменили бы моё мнение?» и «Нарушит ли убыток мой финансовый план?» помогают остановиться и не спешить.', 'Questions like “Would I make this decision without seeing this information?”, “What evidence would change my mind?”, and “Would a loss disrupt my financial plan?” can help slow things down.'],
+    'Эмоциялық түрткі мен саналы әрекеттің арасындағы үзіліс': ['Пауза между эмоциональным импульсом и взвешенным действием', 'A pause between an emotional trigger and a considered action'],
+    'Оқу схемасы эмоцияны толық жоюды емес, шешімді тексеру дағдысын көрсетеді.': ['Учебная схема показывает не устранение эмоций, а привычку проверять решение.', 'This learning diagram is about checking decisions, not eliminating emotions.'],
+    'FOMO мен шығыннан қорқу шешімді асықтыруы мүмкін.': ['FOMO и страх потерь могут торопить с решением.', 'FOMO and fear of loss can rush a decision.'],
+    'Шешім алдында мақсат, дерек және ықтимал шығынды тексеріңіз.': ['Перед решением проверьте цель, данные и возможные потери.', 'Before deciding, review your goal, evidence, and potential losses.'],
+    'Жоспарды алдын ала жазу эмоция әсерін шектей алады.': ['Заранее записанный план может снизить влияние эмоций.', 'Writing a plan in advance can limit emotional influence.'],
+    'Жеке ережеңізді жазыңыз': ['Запишите свои правила', 'Write your own rules'],
+    'Нарық туралы ақпарат көргенде бірден әрекет етпес бұрын орындайтын үш қадамды белгілеңіз: үзіліс, ақпаратты тексеру, тәуекел лимитін салыстыру.': ['Определите три шага перед действием после рыночной новости: пауза, проверка информации и сверка с лимитом риска.', 'Choose three steps to follow before acting on market news: pause, verify the information, and check your risk limit.'],
+    'Шешім күнделігін жүргізу': ['Ведите дневник решений', 'Keep a decision journal'],
+    'Маңызды шешім алдында күнін, мақсатын, сүйенген дерегіңізді, ықтимал шығынды және шешім қабылдаған көңіл күйіңізді қысқаша жазыңыз. Кейін нәтиже қандай болғанын қосыңыз. Бұл “дұрыс/бұрыс” деп өзіңізді жазғыру үшін емес, шешім қабылдау тәсіліндегі қайталанатын әдеттерді байқау үшін қажет. Әлеуметтік желідегі бір сәттік жетістікті толық нәтиже деп қабылдамаңыз: шығын мен тәуекел туралы ақпаратты да іздеңіз.': ['Перед важным решением кратко запишите дату, цель, использованные данные, возможный убыток и своё состояние. Позже добавьте результат. Это нужно не для самокритики, а чтобы замечать повторяющиеся привычки принятия решений. Не считайте единичный успех в соцсетях полной картиной — ищите сведения о потерях и рисках.', 'Before an important decision, note the date, goal, evidence, potential loss, and how you felt. Add the outcome later. The purpose is to notice recurring decision habits, not to judge yourself. Do not treat a one-off social media success as the whole story; look for information about losses and risks too.'],
+    'Қорытынды тест және жеке оқу жоспары': ['Итоговый тест и личный план обучения', 'Final quiz and personal learning plan'],
+    'Негізгі ұғымдарды қайталап, келесі оқу қадамын анықта.': ['Повторите основные понятия и определите следующий шаг обучения.', 'Review the key concepts and choose your next learning step.'],
+    'Білімді қайталау': ['Повторение материала', 'Review key concepts'],
+    'Мақсат пен мерзім': ['Цель и срок', 'Goal and timeline'],
+    'Келесі қадам': ['Следующий шаг', 'Next step'],
+    'Жеке инвестициялық оқу жоспары': ['Личный план обучения инвестициям', 'Personal investing learning plan'],
+    'Жоспарды мақсаттан бастаңыз: не үшін жинайсыз, қашан қажет болады және қандай ауытқуға дайынсыз? Содан кейін қаржы қорын, уақыт көкжиегін және түсінікті құралдарды зерттеңіз.': ['Начните с цели: на что копите, когда понадобятся деньги и какие колебания готовы принять? Затем изучите резерв, горизонт планирования и понятные вам инструменты.', 'Start with a goal: what are you saving for, when will you need it, and what fluctuations can you tolerate? Then review your emergency fund, time horizon, and instruments you understand.'],
+    'мақсатқа дейінгі жоспарланған мерзім': ['запланированный срок до достижения цели', 'the planned time until your goal'],
+    'қаржы ауытқуын көтере алу деңгейі': ['способность переносить колебания стоимости', 'ability to withstand financial fluctuations'],
+    'Қысқа мерзімде керек ақшаға құбылмалы актив таңдау мақсатқа сай келмеуі мүмкін. Алдымен қажеттілік пен мерзімді бағалау маңызды.': ['Волатильный актив может не подойти для денег, которые понадобятся в ближайшее время. Сначала оцените потребность и срок.', 'A volatile asset may not suit money needed soon. First assess the need and timeline.'],
+    'Жеке оқу/инвестиция жоспарын неден бастаған дұрыс?': ['С чего начать личный план обучения и инвестирования?', 'Where should you start a personal learning and investing plan?'],
+    'Мақсат, мерзім және тәуекелді анықтаудан': ['С определения цели, срока и риска', 'By defining your goal, timeline, and risk'],
+    'Басқаның активін қайталаудан': ['С копирования чужих активов', 'By copying someone else’s assets'],
+    'Табысты кепілді деп қабылдаудан': ['С предположения, что доход гарантирован', 'By assuming returns are guaranteed'],
+    'Дұрыс. Мақсат, мерзім және тәуекел мүмкіндігі келесі білім мен шешімдерді таңдауға негіз болады.': ['Верно. Цель, срок и готовность к риску помогают выбрать дальнейшее обучение и решения.', 'Correct. Your goal, timeline, and risk capacity guide what to learn and decide next.'],
+    '1-қадам: мақсат пен мерзім': ['Шаг 1: цель и срок', 'Step 1: goal and timeline'],
+    'Мақсатты нақты сипаттаңыз: не үшін ақша жинайсыз, шамамен қашан қажет болады және мақсат құны өзгеруі мүмкін бе? Мерзім қысқа болса, ақшаның құбылуын көтеруге уақыт аз болуы мүмкін.': ['Чётко опишите цель: на что копите, когда примерно понадобятся деньги и может ли измениться стоимость цели. При коротком сроке остаётся меньше времени, чтобы переждать колебания.', 'Describe your goal clearly: what are you saving for, when will you need the money, and could the cost change? A shorter timeline leaves less time to recover from fluctuations.'],
+    '2-қадам: қаржылық негіз': ['Шаг 2: финансовая основа', 'Step 2: financial foundation'],
+    'Кіріс пен шығысты есептеп, күтпеген жағдайға арналған қолжетімді резервті қарастырыңыз. Жоғары пайызды қарыздар мен күнделікті қажет қаражатты инвестициялық жоспардан бөлек бағалаңыз.': ['Рассчитайте доходы и расходы и предусмотрите доступный резерв на непредвиденные случаи. Отдельно оцените долги с высокой ставкой и деньги на повседневные нужды.', 'Review income and expenses and consider an accessible emergency reserve. Assess high-interest debt and money for everyday needs separately from an investing plan.'],
+    '3-қадам: білім мен құрал': ['Шаг 3: знания и инструменты', 'Step 3: knowledge and tools'],
+    'Түсінетін активтерден бастаңыз. Шығын, өтімділік, валюта, эмитент және нарық тәуекелдерін оқыңыз. Жеке жағдайды білмейінше, бір ғана активке немесе басқа адамның шешіміне көшірмеңіз.': ['Начните с понятных вам активов. Изучите расходы, ликвидность, валютные, эмитентские и рыночные риски. Не копируйте один актив или чужое решение без учёта личной ситуации.', 'Start with assets you understand. Review costs, liquidity, currency, issuer, and market risks. Do not copy one asset or another person’s decision without considering your situation.'],
+    '4-қадам: қайта қарау': ['Шаг 4: пересмотр плана', 'Step 4: review your plan'],
+    'Мақсатыңыз бен жағдайыңыз өзгерсе, жоспарыңызды қайта тексеріңіз. Күнделікті баға ауытқуына бола жоспарды асығыс өзгертпеңіз. Нәтижеге кепіл жоқ екенін есте сақтаңыз; күрделі немесе жеке жағдайды лицензиясы бар маманмен талқылауға болады.': ['Пересматривайте план, если меняются цель или обстоятельства. Не меняйте его поспешно из-за ежедневных колебаний цены. Результат не гарантирован; сложную личную ситуацию можно обсудить с лицензированным специалистом.', 'Review your plan when your goals or circumstances change. Do not revise it impulsively because of daily price moves. Results are not guaranteed; consider discussing complex personal situations with a licensed professional.'],
+    'Мақсаттан шешімге дейінгі оқу жоспары': ['Учебный план от цели к решению', 'Learning roadmap from goal to decision'],
+    'Жалпы білім беру маршруты. Жеке қаржылық немесе инвестициялық ұсыныс емес.': ['Общий образовательный маршрут. Не является персональной финансовой или инвестиционной рекомендацией.', 'A general learning roadmap, not a personal financial or investment recommendation.'],
+    'Мақсат пен мерзім келесі қаржылық шешімдердің бағытын анықтайды.': ['Цель и срок помогают определить дальнейшие финансовые решения.', 'Your goal and timeline help guide future financial decisions.'],
+    'Резерв пен инвестицияға арналған қаражатты ажыратыңыз.': ['Разделяйте резерв и средства для инвестирования.', 'Keep emergency savings separate from money intended for investing.'],
+    'Түсінетін активті ғана зерттеп, жоспарды мерзімді түрде қайта қараңыз.': ['Изучайте только понятные вам активы и регулярно пересматривайте план.', 'Research assets you understand and review your plan regularly.'],
+    'Өзіңіздің оқу жоспарыңызды құрыңыз': ['Составьте собственный план обучения', 'Build your own learning plan'],
+    'Бір қаржылық мақсатыңызды, шамамен мерзімін және әлі түсініксіз үш тақырыпты жазыңыз. Осы курстың модульдері сол сұрақтарды зерттеуге көмектеседі.': ['Запишите одну финансовую цель, примерный срок и три темы, которые пока непонятны. Модули курса помогут их изучить.', 'Write down one financial goal, an approximate timeline, and three topics you still find unclear. The course modules can help you explore them.'],
+    'Курстан кейінгі жеке оқу бағыты': ['Личный план обучения после курса', 'Your learning path after the course'],
+    'Мақсатты өлшенетін етіп жазыңыз: қандай мақсат, шамамен қанша қаражат және қай уақытқа дейін. Қазір білетін нәрселерді, тексерілуі керек сұрақтарды және келесі аптада орындайтын бір шағын оқу қадамын белгілеңіз. Жоспарды жағдай өзгерген сайын қайта қарап, нақты қаржылық шешім алдында ресми құжаттарды, шығындарды және тәуекелді тексеріңіз. Оқу курсын аяқтау пайдаға немесе кез келген құралдың сізге сәйкестігіне кепіл бермейді.': ['Сформулируйте измеримую цель: на что, сколько примерно и к какому сроку. Запишите, что уже знаете, какие вопросы нужно проверить и один небольшой учебный шаг на следующую неделю. Пересматривайте план при изменении обстоятельств; перед финансовым решением изучите официальные документы, расходы и риски. Завершение курса не гарантирует прибыль или пригодность какого-либо инструмента.', 'Make your goal measurable: what you are saving for, roughly how much, and by when. Note what you know, what you need to verify, and one small learning step for next week. Review the plan when circumstances change, and check official documents, costs, and risks before a financial decision. Completing the course does not guarantee profit or that any instrument is right for you.'],
+    'Алдыңғы сабақтың тестіне дұрыс жауап беріңіз.': ['Правильно ответьте на тест предыдущего урока.', 'Answer the previous lesson’s quiz correctly.'],
+    'Портфель бос. Позиция қосылғанда жалпы капитал мен мақсат прогресі қайта есептеледі.': ['Портфель пока пуст. После добавления позиции будут пересчитаны общий капитал и прогресс целей.', 'Your portfolio is empty. Adding a position will update your total capital and goal progress.'],
+    'Бағам жүктелуде': ['Загружается курс валют', 'Exchange rate loading'],
+    'USD/KZT бағамы алынбады': ['Не удалось получить курс USD/KZT', 'USD/KZT exchange rate unavailable'],
+    'USD/KZT бағамы енгізілмеген': ['Курс USD/KZT не введён', 'USD/KZT rate not entered'],
+    'Нарық деректері тек жергілікті серверде қолжетімді (npm start).': ['Рыночные данные доступны только на локальном сервере (npm start).', 'Market data is only available on the local server (npm start).'],
+    'Бұл — оқу симуляторы: нақты ақша салынбайды және брокерге тапсырыс жіберілмейді.': ['Это учебный симулятор: реальные деньги не вкладываются, поручения брокеру не отправляются.', 'This is a learning simulator: no real money is invested and no orders are sent to a broker.'],
+    'Портфеліңізде компания акциясы жоқ. Компания қоссаңыз, оған қатысты жаңалықтар осы жерде көрсетіледі.': ['В вашем портфеле пока нет акций компаний. Добавьте компанию, чтобы видеть связанные с ней новости здесь.', 'Your portfolio has no company stocks yet. Add a company to see related news here.'],
+    'Салым ретінде енгізілгені': ['Внесено на цели', 'Contributed toward goals'],
+    'Мақсат сомасы, ₸': ['Сумма цели, ₸', 'Goal amount, ₸'],
+    'Өз соманы енгізіңіз': ['Введите свою сумму', 'Enter your amount'],
+    'Мақсат сомасы енгізілмеген': ['Сумма цели не указана', 'Goal amount not set'],
+    'Барлық жаңалықтарды ашу →': ['Открыть все новости →', 'Open all news →'],
+    'Инвестор үшін маңызы': ['Значение для инвестора', 'Why it matters to investors'],
+    'Дереккөз:': ['Источник:', 'Source:'],
+    'Портфеліңізде бар': ['Есть в вашем портфеле', 'In your portfolio'],
+    'Apple 2026 қаржы жылының төртінші тоқсанын қорытындылады': ['Apple подвела итоги четвёртого квартала 2026 финансового года', 'Apple reports fourth-quarter 2026 results'],
+    'Apple тоқсандық түсімін 114,5 млрд долларға жеткізгенін хабарлады: бұл өткен жылмен салыстырғанда 12% жоғары. Services түсімі жаңа рекордқа жетті, ал акцияға шаққандағы пайда 2,10 доллар болды.': ['Apple сообщила о квартальной выручке в 114,5 млрд долларов — на 12% больше, чем годом ранее. Выручка Services достигла рекорда, прибыль на акцию составила 2,10 доллара.', 'Apple reported quarterly revenue of $114.5 billion, up 12% year over year. Services revenue reached a record, and earnings per share were $2.10.'],
+    'Рекордтық түсім, Services өсімі және 28 млрд доллар операциялық ақша ағыны компанияның қаржылық тұрақтылығын бағалауға көмектеседі.': ['Рекордная выручка, рост Services и операционный денежный поток в 28 млрд долларов помогают оценить финансовое положение компании.', 'Record revenue, Services growth, and $28 billion in operating cash flow help assess the company’s financial position.'],
+    'Apple Health жаңартуы көбірек тілге қолдау қосты': ['Обновление Apple Health добавило поддержку новых языков', 'Apple Health update adds support for more languages'],
+    'Жаңартылған Health қолданбасы Apple Intelligence негізінде жұмыс істейді. Жаңа Insights, For You және Longevity бөлімдері денсаулық көрсеткіштерін жекелендіріп талдауға мүмкіндік береді; жаңарту әзірге iOS 27.3 developer beta нұсқасында.': ['Обновлённое приложение Health использует Apple Intelligence. Новые разделы Insights, For You и Longevity персонализируют анализ показателей здоровья; пока обновление доступно в бета-версии iOS 27.3 для разработчиков.', 'The redesigned Health app uses Apple Intelligence. New Insights, For You, and Longevity features personalize health insights; the update is currently in the iOS 27.3 developer beta.'],
+    'Бұл жаңалық Apple экожүйесіндегі қызметтер мен AI мүмкіндіктерінің қолданылуын арттыруы мүмкін, бірақ нақты қаржылық әсері әлі белгісіз.': ['Это может повысить использование сервисов Apple и функций ИИ, однако финансовый эффект пока неизвестен.', 'This may increase use of Apple services and AI features, but the financial impact is not yet known.'],
+    'NVIDIA 6G зерттеулеріне арналған ашық құралдардың қолданылуы артқанын хабарлады': ['NVIDIA сообщает о росте использования открытых инструментов для исследований 6G', 'NVIDIA reports increased use of open tools for 6G research'],
+    'NVIDIA мәліметінше, AI Aerial және Sionna құралдарын әзірлеушілердің қолдануы бір жылда 10 есе өскен, ал 5G/6G ашық құралдары 1 млн-нан көп жүктелген. Платформаларды әлем бойынша 8 000-нан астам зерттеу және академиялық ұйым пайдаланады.': ['По данным NVIDIA, за год использование инструментов AI Aerial и Sionna разработчиками выросло в 10 раз, а открытые инструменты 5G/6G скачали более миллиона раз. Платформами пользуются свыше 8 000 исследовательских и академических организаций.', 'NVIDIA says developer use of its AI Aerial and Sionna tools grew tenfold in a year, while its open 5G/6G tools had over one million downloads. More than 8,000 research and academic organizations use the platforms.'],
+    'Бұл GPU, edge AI және телеком инфрақұрылымы арасындағы ұзақ мерзімді сұранысты көрсетеді; бұл тоқсандық табыс болжамы емес.': ['Это может указывать на долгосрочный спрос на GPU, периферийный ИИ и телеком-инфраструктуру, но не является прогнозом квартальной выручки.', 'This points to potential long-term demand across GPUs, edge AI, and telecom infrastructure; it is not a quarterly revenue forecast.'],
+    'NVIDIA үшінші тоқсан нәтижелерін 17 қарашада жариялайды': ['NVIDIA опубликует результаты третьего квартала 17 ноября', 'NVIDIA to report third-quarter results on November 17'],
+    'Компания 2027 қаржы жылының үшінші тоқсаны бойынша есепті 17 қарашада жариялап, сол күні талдау конференциясын өткізетінін хабарлады. Тоқсан 25 қазанда аяқталған.': ['Компания сообщила, что опубликует результаты третьего квартала 2027 финансового года 17 ноября и проведёт в тот же день конференцию. Квартал завершился 25 октября.', 'The company said it will report third-quarter fiscal 2027 results and hold a conference call on November 17. The quarter ended October 25.'],
+    'Есеп жарияланғанға дейінгі күту акция құбылмалылығын арттыруы мүмкін. Нақты қорытынды тек компанияның есептерінен кейін жасалады.': ['Ожидания перед публикацией отчёта могут повысить волатильность акций. Выводы можно будет сделать после выхода отчётности компании.', 'Expectations ahead of an earnings release may increase share volatility. Conclusions should wait for the company’s actual report.'],
+    'Apple акциясына жад чиптерінің бағасы қысым түсірді': ['Рост цен на чипы памяти оказал давление на акции Apple', 'Memory chip prices weigh on Apple shares'],
+    'TIKR мақаласында Apple акциясының шамамен 4% төмендегені және компанияның келесі тоқсанға жалпы маржа болжамы 45–46% болғаны жазылған. Мақалада сарапшылар күткен 46,3% деңгейімен салыстырған.': ['В статье TIKR говорится, что акции Apple снизились примерно на 4%, а прогноз валовой маржи компании на следующий квартал составил 45–46% против ожидавшихся аналитиками 46,3%.', 'A TIKR article says Apple shares fell about 4% and the company forecast a 45–46% gross margin for the next quarter, versus analysts’ 46.3% expectation.'],
+    'Маржа болжамы — табыс пен шығынды салыстыруға арналған бір көрсеткіш; бұл акцияның келесі бағытын өздігінен анықтамайды.': ['Прогноз маржи — один из показателей соотношения выручки и затрат; сам по себе он не определяет дальнейшее движение акций.', 'A margin forecast is one measure of revenue relative to costs; it does not determine the stock’s future direction by itself.'],
+    'Anthropic өнімдері Microsoft-тың бағдарламалық бизнесіне бәсеке тудыруы мүмкін': ['Продукты Anthropic могут усилить конкуренцию для программного бизнеса Microsoft', 'Anthropic products may challenge Microsoft’s software business'],
+    'Yahoo Finance жариялаған материал Anthropic-тің жаңа өнімдерін Microsoft-тың бағдарламалық жасақтама бизнесі үшін ықтимал бәсекелік фактор ретінде қарастырады.': ['В материале Yahoo Finance новые продукты Anthropic рассматриваются как потенциальный конкурентный фактор для программного бизнеса Microsoft.', 'A Yahoo Finance article views Anthropic’s new products as a potential competitive factor for Microsoft’s software business.'],
+    'Бұл — бәсеке туралы сараптамалық мақала. Нақты ықпалды бағалау үшін Microsoft есептеріндегі Azure және өнімдер түсімін тексеріңіз.': ['Это аналитический материал о конкуренции. Чтобы оценить влияние, проверьте выручку Azure и продуктов в отчётности Microsoft.', 'This is analysis about competition. Review Microsoft’s reported Azure and product revenue to assess any impact.'],
+    'CoreWeave есебінен кейін NVIDIA мен чип өндірушілерінің акциялары көтерілді': ['После отчёта CoreWeave выросли акции NVIDIA и производителей чипов', 'NVIDIA and chip stocks rise after CoreWeave report'],
+    'Yahoo Finance материалы CoreWeave нәтижелері AI инфрақұрылымына жұмсалатын шығынға қатысты алаңдаушылықты азайтып, NVIDIA, AMD және Broadcom акцияларының өсуімен тұспа-тұс келгенін хабарлайды.': ['По данным Yahoo Finance, результаты CoreWeave снизили опасения по поводу расходов на инфраструктуру ИИ и совпали с ростом акций NVIDIA, AMD и Broadcom.', 'Yahoo Finance reports that CoreWeave’s results eased concerns about AI infrastructure spending and coincided with gains in NVIDIA, AMD, and Broadcom shares.'],
+    'Бір күндік нарық қозғалысы ұзақ мерзімді сұранысты дәлелдемейді; компаниялардың есептері мен капиталдық шығындарын жеке тексерген жөн.': ['Движение рынка за один день не доказывает долгосрочный спрос; отдельно изучите отчётность и капитальные затраты компаний.', 'A one-day market move does not prove long-term demand; review company reports and capital expenditures separately.'],
+    'Amazon Ring желісіндегі үйге арналған ұшатын қауіпсіздік камерасын таныстырды': ['Amazon представила летающую домашнюю камеру безопасности Ring', 'Amazon unveils a flying Ring home security camera'],
+    'Yahoo Finance жариялаған материалда Ring бренді үй мен бизнеске арналған екі автономды қауіпсіздік құрылғысын таныстырғаны айтылады; тақырыпта құрылғы бағасы 250 доллар деп көрсетілген.': ['В материале Yahoo Finance говорится, что бренд Ring представил два автономных устройства безопасности для дома и бизнеса; в заголовке указана цена устройства в 250 долларов.', 'Yahoo Finance says Ring introduced two autonomous security devices for homes and businesses; the article headline lists one device at $250.'],
+    'Жаңа құрылғы — өнім жаңалығы. Оның сатылымға және Amazon-ның жалпы түсіміне әсері кейінгі есептерден ғана көрінуі мүмкін.': ['Это новость о продукте. Влияние на продажи и общую выручку Amazon может стать понятно только из последующих отчётов.', 'This is a product announcement. Any effect on sales and Amazon’s overall revenue may only become clear in later reports.'],
+    'Google мен Meta онлайн жаңалықтарға қатысты жаңа ережеге қарсы пікір білдірді': ['Google и Meta выступили против новых правил об онлайн-новостях', 'Google and Meta oppose proposed online news rules'],
+    'Yahoo Finance материалы қаралып жатқан заң цифрлық платформалардан жаңалық сілтемелерін көрсету үшін баспагерлерге өтемақы төлеуді және жасанды интеллектке қатысты ережелерді енгізуді ұсынатынын түсіндіреді.': ['В материале Yahoo Finance объясняется, что рассматриваемый законопроект предлагает обязать цифровые платформы платить издателям за показ ссылок на новости и вводит правила для искусственного интеллекта.', 'Yahoo Finance explains that the proposed law would require digital platforms to compensate publishers for displaying news links and would introduce AI-related rules.'],
+    'Бұл — реттеу туралы талқылау; шешімнің нәтижесі әлі белгісіз. Заң жобасының кейінгі мәртебесін дереккөзден тексеріңіз.': ['Это обсуждение регулирования, и исход пока неизвестен. Проверьте дальнейший статус законопроекта в первоисточнике.', 'This is a regulatory debate with an unknown outcome. Check the bill’s status with the original source.'],
+    'Meta компаниясының инфрақұрылым жетекшісі 2027 жылдың басында қызметтен кетеді': ['Глава инфраструктуры Meta покинет должность в начале 2027 года', 'Meta infrastructure chief to leave role in early 2027'],
+    'Bloomberg дерегіне сүйенген материалда Meta-ның инфрақұрылым жетекшісі әрі инженерлік бөлімнің тең басшысы Сантос Джанарджан 2027 жылдың басында қызметтен кетіп, операциялық міндеттерді Дэйв Браунға тапсыратыны хабарланған.': ['В материале со ссылкой на Bloomberg сообщается, что руководитель инфраструктуры Meta и сопредседатель инженерного подразделения Сантос Джанарджан уйдёт с должности в начале 2027 года, передав операционные обязанности Дэйву Брауну.', 'A Bloomberg-sourced report says Meta infrastructure chief and engineering co-head Santosh Janardhan will leave in early 2027, handing operational duties to Dave Brown.'],
+    'Жетекшілік ауысуы AI инфрақұрылымына салынатын шығынды басқаруға қатысты; компанияның алдағы есептері шығын мен жоспардың өзгерісін нақтылайды.': ['Смена руководителя связана с управлением расходами на инфраструктуру ИИ; будущая отчётность компании покажет изменения затрат и планов.', 'The leadership change concerns AI infrastructure spending; future company reports may clarify any changes to costs and plans.'],
+    'Финляндия Tesla жүргізушіге көмек жүйесін мақұлдады; ЕО шешімі әлі күтілуде': ['Финляндия одобрила систему помощи водителю Tesla; решение ЕС ожидается', 'Finland approves Tesla driver-assistance system; EU decision pending'],
+    '24/7 Wall St. материалы Финляндия Tesla-ның жүргізушіге көмек көрсету жүйесін мақұлдағанын, ал Еуропалық Одақ деңгейіндегі дауыс беру әлі күтіліп отырғанын хабарлайды.': ['По данным 24/7 Wall St., Финляндия одобрила систему помощи водителю Tesla, а голосование на уровне Европейского союза ещё ожидается.', '24/7 Wall St. reports that Finland approved Tesla’s driver-assistance system, while an EU-level vote is still pending.'],
+    'Бір елдің мақұлдауы бүкіл Еуропалық Одаққа автоматты түрде таралмайды. Нарық мүмкіндігін бағалағанда келесі реттеуші шешімдерді тексеріңіз.': ['Одобрение в одной стране автоматически не распространяется на весь Евросоюз. При оценке рынка следите за дальнейшими решениями регуляторов.', 'Approval in one country does not automatically apply across the EU. Check subsequent regulatory decisions when assessing the market.'],
+    'Broadcom акциясы чиптерге қатысты сараптамалық пікірден кейін көтерілді': ['Акции Broadcom выросли после аналитического комментария о чипах', 'Broadcom shares rise after chip-related analyst commentary'],
+    'Yahoo Finance материалында Goldman Sachs Broadcom бағасын талқылағаны және компанияның Anthropic-ке қатысты инвестициялық жоспар туралы мәлімдегені баяндалады.': ['В материале Yahoo Finance говорится, что Goldman Sachs обсуждал оценку Broadcom, а компания сообщила об инвестиционном плане, связанном с Anthropic.', 'Yahoo Finance says Goldman Sachs discussed Broadcom’s valuation and the company announced an investment plan related to Anthropic.'],
+    'Сарапшылардың бағалауы мен компания мәлімдемесін ажыратыңыз; мақаладағы пікір акцияның болашақ кірісіне кепіл болмайды.': ['Различайте оценки аналитиков и заявления компании; мнение в статье не гарантирует будущую доходность акций.', 'Distinguish analyst opinions from company statements; an article’s view does not guarantee future stock returns.'],
+    'Bank of America Walmart бойынша баға межесін көтерді': ['Bank of America повысил целевую цену акций Walmart', 'Bank of America raises Walmart price target'],
+    'Proactive Investors мәліметінше, Bank of America Walmart акциясының нысаналы бағасын 126-дан 139 долларға көтеріп, нарық үлесі мен пайданың өсу мүмкіндігін атаған.': ['По данным Proactive Investors, Bank of America повысил целевую цену акций Walmart со 126 до 139 долларов, сославшись на долю рынка и потенциал роста прибыли.', 'Proactive Investors reports that Bank of America raised its Walmart price target from $126 to $139, citing market share and potential earnings growth.'],
+    'Нысаналы баға — банк сарапшысының болжамы, нақты баға немесе компанияның уәдесі емес.': ['Целевая цена — прогноз банковского аналитика, а не фактическая цена или обещание компании.', 'A price target is a bank analyst’s forecast, not an actual price or company promise.'],
+    'Berkshire есебінде бас директордың капитал бөлу тәсілі талданды': ['В отчёте Berkshire анализируется подход генерального директора к распределению капитала', 'Berkshire report examines CEO’s approach to capital allocation'],
+    'Yahoo Finance материалында Berkshire Hathaway-дің қаржылық есебі мен Грег Абельдің капитал бөлу стратегиясы қарастырылған.': ['В материале Yahoo Finance рассматривается финансовая отчётность Berkshire Hathaway и стратегия распределения капитала Грега Абеля.', 'Yahoo Finance reviews Berkshire Hathaway’s financial report and Greg Abel’s capital allocation strategy.'],
+    'Конгломераттың көрсеткішін бағалағанда оның әртүрлі бизнес бөлімдерінің нәтижесі мен капитал бөлу шешімдерін бірге қараңыз.': ['Оценивая конгломерат, рассматривайте результаты разных подразделений вместе с решениями о распределении капитала.', 'When assessing a conglomerate, consider the performance of its businesses alongside capital allocation decisions.'],
+    'Apple логотипі': ['Логотип Apple', 'Apple logo'],
+    'Apple Health қолданбасының жаңартылған интерфейсі': ['Обновлённый интерфейс приложения Apple Health', 'Redesigned Apple Health app interface'],
+    'NVIDIA 6G желілеріне арналған технологиялық материал': ['Материал NVIDIA о технологиях для сетей 6G', 'NVIDIA technology material for 6G networks'],
+    'NVIDIA логотипі': ['Логотип NVIDIA', 'NVIDIA logo'],
+    'Apple компаниясының логотипі': ['Логотип Apple', 'Apple company logo']
+  };
+  const allPhraseTranslations = { ...phraseTranslations, ...lessonPhraseTranslations };
+  let uiPreferences = { language: 'kk', theme: 'light' };
+  const phraseAliases = new Map();
+  const i18nPhraseKeys = new Map();
+  const originalTextNodes = new WeakMap();
+  const originalAttributeValues = new WeakMap();
+  const languageOrder = { ru: 0, en: 1 };
+  Object.entries(allPhraseTranslations).forEach(([source, localized]) => {
+    phraseAliases.set(source, source);
+    localized.forEach((value) => phraseAliases.set(value, source));
+  });
+  Object.entries(translations).forEach(([locale, dictionary]) => {
+    Object.entries(dictionary).forEach(([key, value]) => {
+      const source = translations.kk[key];
+      if (source) {
+        phraseAliases.set(value, source);
+        phraseAliases.set(source, source);
+        i18nPhraseKeys.set(value, key);
+        i18nPhraseKeys.set(source, key);
+      }
+    });
+  });
+  function localizePhrase(value, language) {
+    const source = phraseAliases.get(value);
+    if (source && allPhraseTranslations[source]) {
+      if (language === 'kk') return source;
+      return allPhraseTranslations[source][languageOrder[language]] ?? source;
+    }
+    const translationKey = i18nPhraseKeys.get(value);
+    if (translationKey) return translations[language][translationKey] || value;
+    return localizeDynamicPhrase(value, language);
+  }
+  function localizeDynamicPhrase(value, language) {
+    if (language === 'kk') return value;
+    const patterns = language === 'ru'
+      ? [
+        [/^(\d+) \/ (\d+) сабақ$/, (_, done, total) => `${done} / ${total} уроков`],
+        [/^(\d+(?:[.,]\d+)?) жыл$/, (_, years) => `${years} лет`],
+        [/^(\d+)-жыл соңы$/, (_, year) => `конец ${year}-го года`],
+        [/^Өз салымы: (.+)$/, (_, amount) => `Внесено: ${amount}`],
+        [/^Өсім: (.+)$/, (_, amount) => `Прирост: ${amount}`],
+        [/^Өзгеріс: (.+)$/, (_, amount) => `Изменение: ${amount}`],
+        [/^Мақсат: (.+)$/, (_, amount) => `Цель: ${amount}`],
+        [/^Қалды: (.+)$/, (_, amount) => `Осталось: ${amount}`],
+        [/^(\d+) сценарий$/, (_, count) => `${count} сценариев`],
+        [/^Сәлем, (.+)!$/, (_, name) => `Здравствуйте, ${name}!`],
+        [/^(\d+) күн$/, (_, days) => `${days} дней`],
+        [/^Сатып алу (.+)$/, (_, price) => `Покупка ${price}`],
+        [/^Соңғы енгізілген баға, (.+)$/, (_, currency) => `Последняя введённая цена, ${currency}`],
+        [/^Соңғы нарық бағасы, (.+) \/ (.+)$/, (_, currency, unit) => `Последняя рыночная цена, ${currency} / ${unit}`],
+        [/^(.+) бойынша тарихи бағалар жүктелуде\.\.\.$/, (_, asset) => `Загружаются исторические цены ${asset}...`],
+        [/^(.+) · (\d+) ай$/, (_, asset, months) => `${asset} · ${months} мес.`],
+        [/^Соңғы дерек: (.+)$/, (_, date) => `Последнее обновление: ${date}`],
+        [/^МОДУЛЬ (\d+) \/ (\d+)$/, (_, current, total) => `МОДУЛЬ ${current} / ${total}`],
+        [/^МОДУЛЬ (\d+) · НЕГІЗГІ САБАҚ$/, (_, number) => `МОДУЛЬ ${number} · ОСНОВНОЙ УРОК`],
+        [/^Бұл сабақта: (.+)$/, (_, topics) => `В этом уроке: ${topics.split(' · ').map((topic) => localizePhrase(topic, language)).join(' · ')}`],
+        [/^Келесі сабақ: (.+) →$/, (_, title) => `Следующий урок: ${localizePhrase(title, language)} →`],
+        [/^(\d+)-жыл: номинал (.+), сатып алу қабілеті (.+)$/, (_, year, nominal, real) => `${year}-й год: номинальная сумма ${nominal}, покупательная способность ${real}`],
+        [/^(.+) мақсаты$/, (_, goal) => `Цель: ${goal}`]
+      ]
+      : [
+        [/^(\d+) \/ (\d+) сабақ$/, (_, done, total) => `${done} / ${total} lessons`],
+        [/^(\d+(?:[.,]\d+)?) жыл$/, (_, years) => `${years} years`],
+        [/^(\d+)-жыл соңы$/, (_, year) => `end of year ${year}`],
+        [/^Өз салымы: (.+)$/, (_, amount) => `Contributed: ${amount}`],
+        [/^Өсім: (.+)$/, (_, amount) => `Growth: ${amount}`],
+        [/^Өзгеріс: (.+)$/, (_, amount) => `Change: ${amount}`],
+        [/^Мақсат: (.+)$/, (_, amount) => `Goal: ${amount}`],
+        [/^Қалды: (.+)$/, (_, amount) => `Remaining: ${amount}`],
+        [/^(\d+) сценарий$/, (_, count) => `${count} scenarios`],
+        [/^Сәлем, (.+)!$/, (_, name) => `Hello, ${name}!`],
+        [/^(\d+) күн$/, (_, days) => `${days} days`],
+        [/^Сатып алу (.+)$/, (_, price) => `Purchase ${price}`],
+        [/^Соңғы енгізілген баға, (.+)$/, (_, currency) => `Latest entered price, ${currency}`],
+        [/^Соңғы нарық бағасы, (.+) \/ (.+)$/, (_, currency, unit) => `Latest market price, ${currency} / ${unit}`],
+        [/^(.+) бойынша тарихи бағалар жүктелуде\.\.\.$/, (_, asset) => `Loading historical prices for ${asset}...`],
+        [/^(.+) · (\d+) ай$/, (_, asset, months) => `${asset} · ${months} months`],
+        [/^Соңғы дерек: (.+)$/, (_, date) => `Latest update: ${date}`],
+        [/^МОДУЛЬ (\d+) \/ (\d+)$/, (_, current, total) => `MODULE ${current} / ${total}`],
+        [/^МОДУЛЬ (\d+) · НЕГІЗГІ САБАҚ$/, (_, number) => `MODULE ${number} · CORE LESSON`],
+        [/^Бұл сабақта: (.+)$/, (_, topics) => `In this lesson: ${topics.split(' · ').map((topic) => localizePhrase(topic, language)).join(' · ')}`],
+        [/^Келесі сабақ: (.+) →$/, (_, title) => `Next lesson: ${localizePhrase(title, language)} →`],
+        [/^(\d+)-жыл: номинал (.+), сатып алу қабілеті (.+)$/, (_, year, nominal, real) => `Year ${year}: nominal value ${nominal}, purchasing power ${real}`],
+        [/^(.+) мақсаты$/, (_, goal) => `${goal} goal`]
+      ];
+    const matchPattern = patterns.find(([pattern]) => pattern.test(value));
+    return matchPattern ? value.replace(matchPattern[0], matchPattern[1]) : value;
+  }
+  function localizeTextNode(node, language) {
+    if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
+    const original = originalTextNodes.get(node);
+    const trimmed = original.trim();
+    if (!trimmed) return;
+    const leading = original.slice(0, original.indexOf(trimmed));
+    const trailing = original.slice(original.lastIndexOf(trimmed) + trimmed.length);
+    node.nodeValue = `${leading}${localizePhrase(trimmed, language)}${trailing}`;
+  }
+  function localizeElementAttributes(element, language) {
+    const attributes = ['placeholder', 'title', 'aria-label', 'alt', 'data-ai-prompt'];
+    let originals = originalAttributeValues.get(element);
+    if (!originals) {
+      originals = new Map();
+      originalAttributeValues.set(element, originals);
+    }
+    attributes.forEach((name) => {
+      if (!element.hasAttribute(name) || (name === 'placeholder' && element.hasAttribute('data-i18n-placeholder'))) return;
+      if (!originals.has(name)) originals.set(name, element.getAttribute(name));
+      const original = originals.get(name);
+      element.setAttribute(name, localizePhrase(original, language));
+    });
+  }
+  function localizeTree(root, language) {
+    if (root.nodeType === Node.TEXT_NODE) {
+      if (root.parentElement && !root.parentElement.closest('[data-i18n],script,style,textarea')) {
+        localizeTextNode(root, language);
+      }
+      return;
+    }
+    const elements = [];
+    if (root.nodeType === Node.ELEMENT_NODE) {
+      elements.push(root, ...root.querySelectorAll('*'));
+    }
+    elements.forEach((element) => {
+      localizeElementAttributes(element, language);
+      if (element.hasAttribute('data-i18n-placeholder')) {
+        const key = element.dataset.i18nPlaceholder;
+        const placeholder = translations[language][key];
+        if (placeholder) element.setAttribute('placeholder', placeholder);
+      }
+    });
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node = walker.nextNode();
+    while (node) {
+      if (!node.parentElement.closest('[data-i18n],script,style,textarea')) {
+        localizeTextNode(node, language);
+      }
+      node = walker.nextNode();
+    }
+  }
+  try {
+    const savedPreferences = window.localStorage.getItem(uiPreferencesKey);
+    if (savedPreferences) {
+      const parsedPreferences = JSON.parse(savedPreferences);
+      if (parsedPreferences && ['kk', 'ru', 'en'].includes(parsedPreferences.language)
+        && ['light', 'dark'].includes(parsedPreferences.theme)) {
+        uiPreferences = parsedPreferences;
+      } else {
+        throw new Error('Сақталған тіл немесе түс параметрі жарамсыз.');
+      }
+    }
+  } catch (error) {
+    preferenceStatus.textContent = `Тіл/түс параметрлерін оқу мүмкін болмады: ${error.message}`;
+  }
+  function applyUiPreferences() {
+    const language = translations[uiPreferences.language] ? uiPreferences.language : 'kk';
+    const isDark = uiPreferences.theme === 'dark';
+    document.documentElement.lang = language;
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    siteLanguageSelect.value = language;
+    siteLanguageSelect.setAttribute('aria-label', translations[language]['language.label']);
+    welcomeLanguageSelect.value = language;
+    welcomeLanguageSelect.setAttribute('aria-label', translations[language]['language.label']);
+    document.querySelectorAll('[data-i18n]').forEach((element) => {
+      const text = translations[language][element.dataset.i18n];
+      if (text) element.textContent = text;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
+      const placeholder = translations[language][element.dataset.i18nPlaceholder];
+      if (placeholder) element.setAttribute('placeholder', placeholder);
+    });
+    localizeTree(document.body, language);
+    const toggleLabel = translations[language][isDark ? 'theme.light' : 'theme.dark'];
+    themeToggle.setAttribute('aria-label', toggleLabel);
+    themeToggle.title = toggleLabel;
+    themeToggle.setAttribute('aria-pressed', String(isDark));
+  }
+  function saveUiPreferences() {
+    try {
+      window.localStorage.setItem(uiPreferencesKey, JSON.stringify(uiPreferences));
+      preferenceStatus.textContent = '';
+    } catch (error) {
+      preferenceStatus.textContent = `Тіл/түс параметрлерін сақтау мүмкін болмады: ${error.message}`;
+    }
+  }
+  applyUiPreferences();
+  const languageChangeHandler = (event) => {
+    uiPreferences.language = event.currentTarget.value;
+    applyUiPreferences();
+    saveUiPreferences();
+  };
+  siteLanguageSelect.addEventListener('change', languageChangeHandler);
+  welcomeLanguageSelect.addEventListener('change', languageChangeHandler);
+  const localizationObserver = new MutationObserver((records) => {
+    records.forEach((record) => {
+      record.addedNodes.forEach((node) => localizeTree(node, uiPreferences.language));
+    });
+  });
+  localizationObserver.observe(document.body, { childList: true, subtree: true });
+  themeToggle.addEventListener('click', () => {
+    uiPreferences.theme = uiPreferences.theme === 'dark' ? 'light' : 'dark';
+    applyUiPreferences();
+    saveUiPreferences();
+  });
   const researchForm = document.querySelector('#research-form');
   const assetSelect = document.querySelector('#asset-select');
   const monteCarloButton = document.querySelector('#monte-carlo-button');
@@ -282,9 +1492,11 @@ document.addEventListener('DOMContentLoaded', () => {
     walmart: 'https://cdn.jsdelivr.net/npm/simple-icons@v14/icons/walmart.svg'
   };
   let currentChartSymbol = null;
+  let tradingViewFallbackTimer = null;
   let portfolioPositions = [];
   let usdKztRate = null;
   let localProfile = null;
+  const finpathAiMessages = [];
   let loadedUserStorageKey = null;
   let completedInvestmentLessons = [];
   let pendingPageScrollTarget = null;
@@ -461,7 +1673,7 @@ document.addEventListener('DOMContentLoaded', () => {
       image: companyLogoUrls.walmart,
       imageAlt: 'Walmart логотипі',
       imageType: 'logo',
-      impact: 'Зорилтот үнэ нь банкны шинжээчийн таамаг болохоос бодит үнэ эсвэл компанийн амлалт биш.',
+      impact: 'Нысаналы баға — банк сарапшысының болжамы, нақты баға немесе компанияның уәдесі емес.',
       source: 'Proactive Investors',
       url: 'https://www.proactiveinvestors.com/companies/news/1101616/walmart-s-ai-and-advertising-businesses-strengthen-bank-of-america-s-bullish-case-1101616.html'
     },
@@ -626,6 +1838,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!Number.isFinite(usdKztRate) || usdKztRate <= 0) throw new Error('USD/KZT нақты бағамы әлі жүктелмеді.');
     status.textContent = `${asset.name} бойынша тарихи бағалар жүктелуде...`;
     const response = await fetch(`/api/market?symbol=${encodeURIComponent(asset.yahooSymbol)}&range=10y&interval=1mo`, { cache: 'no-store' });
+    if (response.status === 404) throw new Error('Нарық деректері тек жергілікті серверде қолжетімді (npm start).');
     if (!response.ok) throw new Error('Тарихи нарық деректері алынбады.');
     const payload = await response.json();
     const result = payload.chart?.result?.[0];
@@ -950,7 +2163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return new Intl.NumberFormat('kk-KZ', { maximumFractionDigits: 6 }).format(quantity);
   }
 
-  function createPositionElement(position) {
+  function createPositionElement(position, hasFxRate) {
     const item = document.createElement('article');
     item.className = 'position-item';
 
@@ -980,7 +2193,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const totalValue = document.createElement('strong');
     totalValue.textContent = formatPositionMoney(position.quantity * position.marketPriceUsd, position.asset);
     const convertedValue = document.createElement('span');
-    convertedValue.textContent = hasFxRate ? formatMoney(position.quantity * position.marketPriceUsd * getUsdKztRate()) : 'USD/KZT бағамы алынбады';
+    convertedValue.textContent = hasFxRate ? formatMoney(position.quantity * position.marketPriceUsd * getUsdKztRate()) : 'USD/KZT бағамы енгізілмеген';
     const investedValue = document.createElement('span');
     investedValue.textContent = `${formatPositionMoney(position.quantity * position.priceUsd, position.asset)} салынған`;
     valueDetails.append(totalValue, convertedValue, investedValue);
@@ -1056,7 +2269,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const percentage = hasTarget ? Math.min((amount / goalDefinition.target) * 100, 100) : 0;
       const card = document.createElement('article');
       card.className = 'goal-navigator-card';
-      card.innerHTML = `<div class="goal-art">${goalDefinition.visual}<span class="goal-art-caption">FINPATH · ${goalDefinition.title.toUpperCase()}</span></div><div class="goal-card-heading"><div><span class="goal-card-kicker">МАҚСАТ ҚОРЫ</span><h2>${goalDefinition.title}</h2></div><span class="goal-percent">${hasTarget ? `${percentage.toFixed(1)}%` : '—'}</span></div><p class="goal-description">${goalDefinition.description}</p><div class="goal-target-line"><span>Салым ретінде енгізілгені</span><strong>${hasFxRate ? formatMoney(amount) : 'Бағам жүктелуде'}</strong></div><label class="goal-target-input"><span>Мақсат сомасы, ₸</span><input type="number" min="1" step="1" data-goal-target="${goalDefinition.key}" value="${Number.isFinite(goalDefinition.target) ? goalDefinition.target : ''}" placeholder="Өз соманы енгізіңіз" aria-label="${goalDefinition.title} мақсатының сомасы"></label><div class="goal-progress-bar" role="progressbar" aria-label="${goalDefinition.title} мақсатының орындалуы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(percentage)}"><div class="goal-progress-fill" style="width:${percentage}%"></div></div><div class="goal-target-row"><span>${hasTarget ? `Мақсат: ${formatMoney(goalDefinition.target)}` : goalDefinition.target ? 'USD/KZT бағамы алынбады' : 'Мақсат сомасы енгізілмеген'}</span><strong>${hasTarget ? `Қалды: ${formatMoney(Math.max(0, goalDefinition.target - amount))}` : '—'}</strong></div><button class="recalculate-button goal-action" type="button" data-add-goal="${goalDefinition.key}">${goalDefinition.action} →</button>`;
+      card.innerHTML = `<div class="goal-art">${goalDefinition.visual}<span class="goal-art-caption">FINPATH · ${goalDefinition.title.toUpperCase()}</span></div><div class="goal-card-heading"><div><span class="goal-card-kicker">МАҚСАТ ҚОРЫ</span><h2>${goalDefinition.title}</h2></div><span class="goal-percent">${hasTarget ? `${percentage.toFixed(1)}%` : '—'}</span></div><p class="goal-description">${goalDefinition.description}</p><div class="goal-target-line"><span>Салым ретінде енгізілгені</span><strong>${hasFxRate ? formatMoney(amount) : 'USD/KZT бағамы енгізілмеген'}</strong></div><label class="goal-target-input"><span>Мақсат сомасы, ₸</span><input type="number" min="1" step="1" data-goal-target="${goalDefinition.key}" value="${Number.isFinite(goalDefinition.target) ? goalDefinition.target : ''}" placeholder="Өз соманы енгізіңіз" aria-label="${goalDefinition.title} мақсатының сомасы"></label><div class="goal-progress-bar" role="progressbar" aria-label="${goalDefinition.title} мақсатының орындалуы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(percentage)}"><div class="goal-progress-fill" style="width:${percentage}%"></div></div><div class="goal-target-row"><span>${hasTarget ? `Мақсат: ${formatMoney(goalDefinition.target)}` : goalDefinition.target ? 'USD/KZT бағамы енгізілмеген' : 'Мақсат сомасы енгізілмеген'}</span><strong>${hasTarget ? `Қалды: ${formatMoney(Math.max(0, goalDefinition.target - amount))}` : '—'}</strong></div><button class="recalculate-button goal-action" type="button" data-add-goal="${goalDefinition.key}">${goalDefinition.action} →</button>`;
       navigator.append(card);
     });
 
@@ -1135,15 +2348,15 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('#dashboard-onboarding').hidden = portfolioPositions.length > 0;
     document.querySelector('#dashboard-market-value').textContent = hasFxRate
       ? `${formatMoney(holdingsValue)} · ${formatUsd(portfolioPositions.reduce((sum, position) => sum + position.quantity * position.marketPriceUsd, 0))}`
-      : 'USD/KZT бағамы алынбады';
+      : 'USD/KZT бағамы енгізілмеген';
     document.querySelector('#dashboard-market-invested').textContent = hasFxRate
       ? `${formatMoney(invested)} · ${formatUsd(portfolioPositions.reduce((sum, position) => sum + position.quantity * position.priceUsd, 0))}`
-      : 'USD/KZT бағамы алынбады';
+      : 'USD/KZT бағамы енгізілмеген';
     const changeElement = document.querySelector('#dashboard-market-change');
     const changeUsd = portfolioPositions.reduce((sum, position) => sum + position.quantity * (position.marketPriceUsd - position.priceUsd), 0);
     changeElement.textContent = hasFxRate
       ? `${netChange > 0 ? '+' : ''}${formatMoney(netChange)} · ${changeUsd > 0 ? '+' : ''}${formatUsd(changeUsd)}`
-      : 'USD/KZT бағамы алынбады';
+      : 'USD/KZT бағамы енгізілмеген';
     changeElement.classList.toggle('market-positive', netChange >= 0);
     changeElement.classList.toggle('market-negative', netChange < 0);
 
@@ -1187,9 +2400,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const value = document.createElement('div');
       value.className = 'holding-value';
       const current = document.createElement('strong');
-      current.textContent = `${formatPositionMoney(position.quantity * position.marketPriceUsd, position.asset)} · ${hasFxRate ? formatMoney(position.quantity * position.marketPriceUsd * getUsdKztRate()) : 'USD/KZT бағамы алынбады'}`;
+      current.textContent = `${formatPositionMoney(position.quantity * position.marketPriceUsd, position.asset)} · ${hasFxRate ? formatMoney(position.quantity * position.marketPriceUsd * getUsdKztRate()) : 'USD/KZT бағамы енгізілмеген'}`;
       const basis = document.createElement('span');
-      basis.textContent = `Салынғаны ${formatPositionMoney(position.quantity * position.priceUsd, position.asset)} · ${hasFxRate ? formatMoney(position.quantity * position.priceUsd * getUsdKztRate()) : 'USD/KZT бағамы алынбады'}`;
+      basis.textContent = `Салынғаны ${formatPositionMoney(position.quantity * position.priceUsd, position.asset)} · ${hasFxRate ? formatMoney(position.quantity * position.priceUsd * getUsdKztRate()) : 'USD/KZT бағамы енгізілмеген'}`;
       value.append(current, basis);
       const returnLabel = document.createElement('span');
       returnLabel.className = `holding-return ${change >= 0 ? 'positive' : 'negative'}`;
@@ -1212,7 +2425,7 @@ document.addEventListener('DOMContentLoaded', () => {
       .filter((position) => Object.hasOwn(goalTargets, position.goal))
       .reduce((sum, position) => sum + getPositionInvested(position), 0);
     document.querySelector('#dashboard-goal-contributions').textContent =
-      Number.isFinite(usdKztRate) && usdKztRate > 0 ? formatMoney(goalContributions) : 'Бағам жүктелуде';
+      Number.isFinite(usdKztRate) && usdKztRate > 0 ? formatMoney(goalContributions) : 'USD/KZT бағамы енгізілмеген';
 
     renderNews();
   }
@@ -1221,7 +2434,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const heldAssets = new Set(portfolioPositions.map((position) => normalizePortfolioAsset(position.asset)));
     const homeNews = document.querySelector('#home-news-list');
     const officialNews = document.querySelector('#official-news-list');
-    const monthNames = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
     const latestNewsDate = companyNews.reduce((latest, story) => story.date > latest ? story.date : latest, companyNews[0].date);
     document.querySelector('#news-updated-label').textContent = `Соңғы дерек: ${formatDate(new Date(`${latestNewsDate}T00:00:00`))}`;
 
@@ -1252,20 +2464,26 @@ document.addEventListener('DOMContentLoaded', () => {
       meta.className = 'real-news-meta';
       const [year, month, day] = story.date.split('-').map(Number);
       const isHeldAsset = heldAssets.has(normalizePortfolioAsset(story.asset));
-      meta.textContent = `${story.company} · ${day} ${monthNames[month - 1]} ${year}${isHeldAsset ? ' · Портфеліңізде бар' : ''}`;
+      const language = uiPreferences.language;
+      const dateLabel = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      meta.textContent = `${story.company} · ${dateLabel}${isHeldAsset ? ` · ${localizePhrase('Портфеліңізде бар', language)}` : ''}`;
       const title = document.createElement('h3');
-      title.textContent = story.headline;
+      title.textContent = localizePhrase(story.headline, language);
       const summary = document.createElement('p');
-      summary.textContent = story.summary;
+      summary.textContent = localizePhrase(story.summary, language);
       const impact = document.createElement('div');
       impact.className = 'news-impact';
-      impact.innerHTML = `<strong>Инвестор үшін маңызы</strong><span>${story.impact}</span>`;
+      const impactHeading = document.createElement('strong');
+      impactHeading.textContent = localizePhrase('Инвестор үшін маңызы', language);
+      const impactText = document.createElement('span');
+      impactText.textContent = localizePhrase(story.impact, language);
+      impact.append(impactHeading, impactText);
       const source = document.createElement('a');
       source.className = 'real-news-source';
       source.href = story.url;
       source.target = '_blank';
       source.rel = 'noopener noreferrer';
-      source.textContent = `Дереккөз: ${story.source} ↗`;
+      source.textContent = `${localizePhrase('Дереккөз:', language)} ${story.source} ↗`;
       content.append(meta, title, summary, impact, source);
       card.append(image, content);
       return card;
@@ -1276,8 +2494,8 @@ document.addEventListener('DOMContentLoaded', () => {
         homeNews.addEventListener('click', (event) => {
           const button = event.target.closest('[data-open-page]');
           if (!button) return;
-          const targetItem = navItems.find((item) => item.dataset.page === button.dataset.openPage);
-          if (targetItem) targetItem.click();
+          const tab = assistantTabByPage[button.dataset.openPage];
+          if (tab) activateAssistantTab(tab);
         });
         homeNews.dataset.navigationBound = 'true';
       }
@@ -1409,7 +2627,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelector('#portfolio-empty').hidden = portfolioPositions.length > 0;
     document.querySelector('#clear-portfolio').hidden = portfolioPositions.length === 0;
-    portfolioList.replaceChildren(...portfolioPositions.map(createPositionElement));
+    portfolioList.replaceChildren(...portfolioPositions.map(position => createPositionElement(position, hasFxRate)));
 
     const allocation = document.querySelector('#goal-allocation');
     allocation.replaceChildren();
@@ -1462,6 +2680,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const container = document.querySelector('#tradingview-chart');
     if (!container) return;
     if (currentChartSymbol === asset.symbol && container.querySelector('iframe, .tradingview-widget-container__widget')) return;
+    window.clearTimeout(tradingViewFallbackTimer);
     container.replaceChildren();
     currentChartSymbol = asset.symbol;
 
@@ -1496,7 +2715,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     script.addEventListener('error', showFallback);
     container.append(script);
-    window.setTimeout(showFallback, 8000);
+    tradingViewFallbackTimer = window.setTimeout(showFallback, 8000);
   }
 
   async function loadHistoricalData(asset) {
@@ -1507,6 +2726,7 @@ document.addEventListener('DOMContentLoaded', () => {
         fetch(`${baseUrl}&range=10y&interval=1mo`, { cache: 'no-store' }),
         fetch(`${baseUrl}&range=2y&interval=1d`, { cache: 'no-store' })
       ]);
+      if (longResponse.status === 404 || dailyResponse.status === 404) throw new Error('Нарық деректері тек жергілікті серверде қолжетімді (npm start).');
       if (!longResponse.ok || !dailyResponse.ok) throw new Error('Нарық деректерінің сервері жауап бермеді.');
       const [longPayload, dailyPayload] = await Promise.all([longResponse.json(), dailyResponse.json()]);
       const parseSeries = (payload) => {
@@ -2828,62 +4048,271 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelector('#investment-start-learning').addEventListener('click', openNextInvestmentLesson);
   document.querySelector('#investment-resume-learning').addEventListener('click', openNextInvestmentLesson);
 
-  if (menuToggle && appShell) {
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = appShell.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
+  let currentAssistantTab = 'home';
+  const assistantViews = {
+    home: ['home'],
+    goals: ['goals'],
+    news: ['news'],
+    research: ['research'],
+    broker: ['portfolio', 'broker']
+  };
+  const assistantTabByPage = {
+    home: 'home',
+    portfolio: 'broker',
+    broker: 'broker',
+    goals: 'goals',
+    news: 'news',
+    research: 'research'
+  };
+
+  function finishPageNavigation() {
+    if (pendingPageScrollTarget) {
+      const destination = document.getElementById(pendingPageScrollTarget);
+      pendingPageScrollTarget = null;
+      if (!destination) throw new Error('Өту керек есептегіш беттен табылмады.');
+      requestAnimationFrame(() => destination.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function activateAssistantTab(tab) {
+    const views = assistantViews[tab];
+    if (!views) throw new Error(`Ассистент бөлімі табылмады: ${tab}`);
+    currentAssistantTab = tab;
+    navItems.forEach((item) => item.classList.toggle('active', item.dataset.page === 'assistant'));
+    assistantTabsContainer.hidden = false;
+    assistantTabs.forEach((item) => {
+      const isActive = item.dataset.assistantTab === tab;
+      item.classList.toggle('active', isActive);
+      item.setAttribute('aria-current', isActive ? 'page' : 'false');
     });
+    pageViews.forEach((view) => {
+      const isTarget = views.includes(view.dataset.view);
+      view.hidden = !isTarget;
+      view.classList.toggle('active', isTarget);
+    });
+    if (tab === 'research') {
+      currentChartSymbol = null;
+      requestAnimationFrame(() => renderTradingView(assets[assetSelect.value]));
+    }
+    if (tab === 'broker') renderPortfolio();
+    if (tab === 'goals') renderGoals();
+    if (tab === 'news') renderNews();
+    finishPageNavigation();
+  }
+
+  function activateTopLevelPage(page) {
+    if (page === 'assistant') {
+      activateAssistantTab(currentAssistantTab);
+      return;
+    }
+    if (!['academy', 'ai', 'profile'].includes(page)) throw new Error(`Бөлім табылмады: ${page}`);
+    navItems.forEach((item) => item.classList.toggle('active', item.dataset.page === page));
+    assistantTabsContainer.hidden = true;
+    pageViews.forEach((view) => {
+      const isTarget = view.dataset.view === page;
+      view.hidden = !isTarget;
+      view.classList.toggle('active', isTarget);
+    });
+    if (page === 'ai') renderFinpathAiMessages();
+    if (page === 'profile') renderProfile();
+    finishPageNavigation();
   }
 
   navItems.forEach((item) => {
-    item.addEventListener('click', () => {
-      const target = item.dataset.page;
+    item.addEventListener('click', () => activateTopLevelPage(item.dataset.page));
+  });
 
-      navItems.forEach((navItem) => navItem.classList.remove('active'));
-      item.classList.add('active');
-      appShell.classList.remove('open');
-      if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+  assistantTabs.forEach((item) => {
+    item.addEventListener('click', () => activateAssistantTab(item.dataset.assistantTab));
+  });
 
-      if (target) {
-        pageViews.forEach((view) => {
-          const isTarget = view.dataset.view === target;
-          view.hidden = !isTarget;
-          view.classList.toggle('active', isTarget);
+  function renderProfile() {
+    if (!localProfile) return;
+    document.querySelector('#profile-name').value = localProfile.name || '';
+    document.querySelector('#profile-username').value = localProfile.username || '';
+    document.querySelector('#profile-interest').textContent = localProfile.interest || 'Көрсетілмеген';
+    document.querySelector('#profile-plan').textContent = localProfile.plan || 'Көрсетілмеген';
+  }
+
+  function localFinpathAiAnswer(question) {
+    const lower = question.toLowerCase();
+    const locale = uiPreferences.language;
+    const monthlyPatterns = {
+      kk: /ай\s*сайын\s*([\d\s]+(?:[.,]\d+)?)/i,
+      ru: /(?:ежемесячно|каждый\s+месяц)\s*([\d\s]+(?:[.,]\d+)?)/i,
+      en: /(?:monthly|each\s+month|per\s+month)\s*([\d\s]+(?:[.,]\d+)?)/i
+    };
+    const yearsPatterns = {
+      kk: /(\d{1,2})\s*жыл/,
+      ru: /(\d{1,2})\s*(?:лет|год|года)/,
+      en: /(\d{1,2})\s*years?/
+    };
+    const monthlyMatch = question.match(monthlyPatterns[locale])
+      || (locale === 'en' ? question.match(/([\d\s]+(?:[.,]\d+)?)\s*(?:per month|each month|monthly)/i) : null);
+    const yearsMatch = lower.match(yearsPatterns[locale]);
+    const asksForCalculation = {
+      kk: /қанша|жина|бол|өс|есеп/.test(lower),
+      ru: /сколько|накоп|будет|рассч/.test(lower),
+      en: /how much|save|will be|calculate/.test(lower)
+    }[locale];
+    if (monthlyMatch && yearsMatch && asksForCalculation) {
+      const monthlyText = monthlyMatch[1].trim().replace(/\s/g, '');
+      const monthly = Number(/,\d{3}$/.test(monthlyText) ? monthlyText.replace(/,/g, '') : monthlyText.replace(',', '.'));
+      const years = Number(yearsMatch[1]);
+      if (Number.isFinite(monthly) && monthly > 0 && years > 0 && years <= 50) {
+        const scenarios = [0, 0.08, 0.12].map((annualRate) => {
+          const monthlyRate = (1 + annualRate) ** (1 / 12) - 1;
+          let balance = 0;
+          for (let month = 0; month < years * 12; month += 1) {
+            balance *= 1 + monthlyRate;
+            balance += monthly;
+          }
+          const label = {
+            kk: 'сценарийі',
+            ru: 'сценарий',
+            en: 'scenario'
+          }[locale];
+          return `• ${Math.round(annualRate * 100)}% ${label}: ${formatMoney(balance)}`;
         });
-        if (target === 'research') {
-          currentChartSymbol = null;
-          requestAnimationFrame(() => renderTradingView(assets[assetSelect.value]));
-        }
-        if (target === 'portfolio') renderPortfolio();
-        if (target === 'goals') renderGoals();
-        if (target === 'news') renderNews();
-        if (pendingPageScrollTarget) {
-          const destination = document.getElementById(pendingPageScrollTarget);
-          pendingPageScrollTarget = null;
-          if (!destination) throw new Error('Өту керек есептегіш беттен табылмады.');
-          requestAnimationFrame(() => destination.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        const opening = {
+          kk: `Ай сайын ${formatMoney(monthly)} салып, ${years} жыл жинаудың оқу есебі:`,
+          ru: `Учебный расчёт накоплений по ${formatMoney(monthly)} в месяц в течение ${years} лет:`,
+          en: `Illustrative savings calculation for ${formatMoney(monthly)} per month over ${years} years:`
+        }[locale];
+        return `${opening}\n${scenarios.join('\n')}\n\n${translations[locale]['ai.assumption']}\n${translations[locale]['ai.method']}\n${translations[locale]['ai.noMarketData']}`;
       }
+    }
+    if (/күрделі пайыз|сложн\w*\s+процент|compound interest/.test(lower)) {
+      return {
+        kk: 'Күрделі пайызда бұрын есептелген өсім де келесі кезеңде өсім есептелетін сомаға қосылады. Ай сайынғы салым мен болжамды кірісті калькуляторда салыстырыңыз. Нәтиже — оқу сценарийі ғана.',
+        ru: 'При сложном проценте начисленный доход добавляется к сумме, на которую начисляется доход в следующем периоде. Сравните ежемесячный взнос и предполагаемую доходность в калькуляторе. Это только учебный сценарий.',
+        en: 'With compound interest, earned returns are added to the balance and can earn returns in later periods. Compare monthly contributions and an assumed rate in the calculator. This is an educational scenario only.'
+      }[locale];
+    }
+    if (/инфляц|inflation/.test(lower)) {
+      return {
+        kk: 'Инфляция уақыт өте ақшаның сатып алу қабілетін төмендетуі мүмкін: бірдей сомаға тауар мен қызметтің азырақ мөлшері алынуы ықтимал. Нәтиже инфляция мен кіріске байланысты.',
+        ru: 'Инфляция со временем может снизить покупательную способность денег: на ту же сумму можно будет купить меньше товаров и услуг. Результат зависит от инфляции и доходности.',
+        en: 'Inflation can reduce purchasing power over time: the same amount may buy fewer goods and services. The effect depends on inflation and returns.'
+      }[locale];
+    }
+    if (/\bvar\b|тәуекел|құбылмал|риск|волатиль|risk|volatil/.test(lower)) {
+      return {
+        kk: 'VaR таңдалған модель мен кезең негізінде ықтимал шығынды бағалайды. 95% VaR шығын бұдан аспайды деген кепіл емес; ерекше нарық жағдайында нәтиже модельден тыс болуы мүмкін.',
+        ru: 'VaR оценивает возможный убыток на основе выбранной модели и периода. VaR 95% не гарантирует, что убыток не превысит оценку; необычные рыночные условия могут выйти за пределы модели.',
+        en: 'VaR estimates potential losses using a selected model and time horizon. 95% VaR does not guarantee losses will stay below the estimate; unusual market conditions may fall outside the model.'
+      }[locale];
+    }
+    if (/портфел|акция|нарық|жаңалық|баға|portfolio|stock|market|news|цена|новост|акци/.test(lower)) {
+      return {
+        kk: 'Бұл жергілікті көмекші нақты уақыттағы баға мен жаңалықтарды алмайды. Портфельге енгізілген деректерді брокерлік шоттан көріңіз; жаңалық пен бағаны ресми дереккөзден тексеріңіз.',
+        ru: 'Этот локальный помощник не получает актуальные цены и новости. Данные портфеля доступны в разделе брокерского счёта; проверяйте новости и цены по официальным источникам.',
+        en: 'This local assistant does not access live prices or news. Find entered portfolio data in Brokerage account; verify prices and news with official sources.'
+      }[locale];
+    }
+    if (/мақсат|жинақ|цель|накоп|goal|sav/.test(lower)) {
+      return {
+        kk: 'Қаржылық жоспарды мақсат сомасы, мерзімі және ай сайын бөле алатын сома арқылы бастаңыз. «Менің мақсаттарым» бөлімінде бірнеше сценарийді салыстырыңыз.',
+        ru: 'Начните финансовый план с суммы цели, срока и доступного ежемесячного взноса. Сравните сценарии в разделе «Мои цели».',
+        en: 'Start a financial plan with a target amount, time horizon, and affordable monthly contribution. Compare scenarios in My goals.'
+      }[locale];
+    }
+    return {
+      kk: 'Мен қаржы ұғымдарын түсіндіруге және қарапайым жинақ сценарийлерін есептеуге көмектесемін. Күрделі пайыз, инфляция немесе жинақ жоспары туралы сұрап көріңіз.',
+      ru: 'Я объясняю финансовые понятия и помогаю рассчитывать простые сценарии накоплений. Спросите о сложном проценте, инфляции или плане накоплений.',
+      en: 'I explain financial concepts and help calculate simple savings scenarios. Ask about compound interest, inflation, or a savings plan.'
+    }[locale];
+  }
+
+  function renderFinpathAiMessages() {
+    const container = document.querySelector('#finpath-ai-messages');
+    if (!finpathAiMessages.length) {
+      finpathAiMessages.push({
+        role: 'assistant',
+        text: translations[uiPreferences.language]['ai.welcome']
+      });
+    }
+    container.replaceChildren();
+    finpathAiMessages.forEach((message) => {
+      const bubble = document.createElement('article');
+      bubble.className = `finpath-ai-message ${message.role}`;
+      const role = document.createElement('strong');
+      role.textContent = message.role === 'user' ? translations[uiPreferences.language]['ai.you'] : 'FinPath AI';
+      const text = document.createElement('p');
+      text.textContent = message.text;
+      bubble.append(role, text);
+      container.append(bubble);
     });
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function askFinpathAi(question) {
+    const normalized = question.trim();
+    if (!normalized) return;
+    finpathAiMessages.push({ role: 'user', text: normalized });
+    finpathAiMessages.push({ role: 'assistant', text: localFinpathAiAnswer(normalized) });
+    renderFinpathAiMessages();
+    document.querySelector('#finpath-ai-input').value = '';
+  }
+
+  document.querySelector('#finpath-ai-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    askFinpathAi(document.querySelector('#finpath-ai-input').value);
+  });
+  document.querySelector('#finpath-ai-input').addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      document.querySelector('#finpath-ai-form').requestSubmit();
+    }
+  });
+  document.querySelectorAll('[data-ai-prompt]').forEach((button) => {
+    button.addEventListener('click', () => askFinpathAi(button.dataset.aiPrompt));
+  });
+
+  document.querySelector('#profile-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const status = document.querySelector('#profile-status');
+    const name = document.querySelector('#profile-name').value.trim();
+    if (!name) {
+      status.textContent = 'Атыңызды енгізіңіз.';
+      return;
+    }
+    try {
+      const accounts = getLocalAccounts();
+      const account = accounts.find((item) => item.username === localProfile.username);
+      if (!account) throw new Error('Осы браузерден аккаунт табылмады.');
+      account.name = name;
+      window.localStorage.setItem(localAccountsKey, JSON.stringify(accounts));
+      localProfile.name = name;
+      document.querySelector('#dashboard-greeting').textContent = `Сәлем, ${name}!`;
+      status.textContent = 'Атыңыз сақталды.';
+    } catch (error) {
+      status.textContent = `Сақтау мүмкін болмады: ${error.message}`;
+    }
   });
 
   document.querySelectorAll('[data-open-page]').forEach((button) => {
     button.addEventListener('click', () => {
-      const targetItem = navItems.find((item) => item.dataset.page === button.dataset.openPage);
-      if (targetItem) {
-        pendingPageScrollTarget = button.dataset.scrollTarget || null;
-        targetItem.click();
-      }
+      const page = button.dataset.openPage;
+      pendingPageScrollTarget = button.dataset.scrollTarget || null;
+      if (page === 'academy') activateTopLevelPage('academy');
+      else if (assistantTabByPage[page]) activateAssistantTab(assistantTabByPage[page]);
+      else throw new Error(`Ашылатын бөлім табылмады: ${page}`);
     });
   });
 
   document.querySelectorAll('[data-open-topic]').forEach((button) => {
     button.addEventListener('click', () => {
       const targetView = `${button.dataset.openTopic}-details`;
-      navItems.forEach((item) => item.classList.toggle('active', item.dataset.page === 'research'));
+      navItems.forEach((item) => item.classList.toggle('active', item.dataset.page === 'assistant'));
+      assistantTabsContainer.hidden = false;
+      assistantTabs.forEach((item) => {
+        const isActive = item.dataset.assistantTab === 'research';
+        item.classList.toggle('active', isActive);
+        item.setAttribute('aria-current', isActive ? 'page' : 'false');
+      });
       pageViews.forEach((view) => {
         const isTarget = view.dataset.view === targetView;
         view.hidden = !isTarget;
@@ -2898,13 +4327,14 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
+      currentAssistantTab = 'research';
     });
   });
 
   document.querySelector('#goal-navigator').addEventListener('click', (event) => {
     const button = event.target.closest('[data-add-goal]');
     if (!button) return;
-      navItems.find((item) => item.dataset.page === 'portfolio').click();
+      activateAssistantTab('broker');
       document.querySelector('#portfolio-goal').value = button.dataset.addGoal;
       document.querySelector('#portfolio-goal').dispatchEvent(new Event('change', { bubbles: true }));
   });
