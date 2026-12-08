@@ -963,6 +963,77 @@ document.addEventListener('DOMContentLoaded', () => {
     'Бағам жүктелуде': ['Загружается курс валют', 'Exchange rate loading'],
     'USD/KZT бағамы алынбады': ['Не удалось получить курс USD/KZT', 'USD/KZT exchange rate unavailable'],
     'USD/KZT бағамы енгізілмеген': ['Курс USD/KZT не введён', 'USD/KZT rate not entered'],
+    'Баға мен компания тәуекелі': ['цена и риск компании', 'price and company risk'],
+    'Эмитент пен мөлшерлеме': ['эмитент и ставка', 'issuer and interest rate'],
+    'Құрам мен комиссия': ['состав и комиссия', 'holdings and fees'],
+    'Баға және сақтау': ['цена и хранение', 'price and storage'],
+    'Өтімділік пен шығын': ['ликвидность и расходы', 'liquidity and costs'],
+    'Жоғары құбылмалылық': ['высокая волатильность', 'high volatility'],
+    'Сақталған бағам. Өзгерсе, мұнда жаңартыңыз.': ['Курс сохранён. Если он изменится, обновите его здесь.', 'Rate saved. Update it here if it changes.'],
+    'Үй': ['Жильё', 'Home'],
+    'Енгізілген мәндерді тексеріңіз.': ['Проверьте введённые значения.', 'Check the values you entered.'],
+    'МАҚСАТ ҚОРЫ': ['ФОНД ЦЕЛИ', 'GOAL FUND'],
+    'FINPATH · КӨЛІК': ['FINPATH · АВТОМОБИЛЬ', 'FINPATH · CAR'],
+    'FINPATH · ҮЙ': ['FINPATH · ЖИЛЬЁ', 'FINPATH · HOME'],
+    'FINPATH · ЗЕЙНЕТ': ['FINPATH · ПЕНСИЯ', 'FINPATH · RETIREMENT'],
+    'FINPATH · БІЛІМ': ['FINPATH · ОБРАЗОВАНИЕ', 'FINPATH · EDUCATION'],
+    'FINPATH · ТЕЛЕФОН': ['FINPATH · ТЕЛЕФОН', 'FINPATH · PHONE'],
+    'Алғашқы көлікке немесе отбасылық автокөлікке қор жинау.': ['Накопления на первый или семейный автомобиль.', 'Saving for a first car or a family car.'],
+    'Баспанаға бастапқы жарна немесе үй қорын қалыптастыру.': ['Первоначальный взнос за жильё или накопления на дом.', 'A down payment or a fund for a home.'],
+    'Ұзақ мерзімді еркіндікке арналған капитал.': ['Капитал для долгосрочной финансовой свободы.', 'Capital for long-term financial freedom.'],
+    'Оқу, курс немесе баланың білім қорына жинақ.': ['Накопления на учёбу, курсы или образование ребёнка.', 'Saving for studies, courses or a child’s education.'],
+    'Құрылғы немесе байланысқа қажет қаражат.': ['Средства на устройство или связь.', 'Money for a device or phone plan.'],
+    'Көлікке актив қосу →': ['Добавить актив для автомобиля →', 'Add an asset for the car →'],
+    'Үйге актив қосу →': ['Добавить актив для жилья →', 'Add an asset for the home →'],
+    'Зейнетке актив қосу →': ['Добавить актив для пенсии →', 'Add an asset for retirement →'],
+    'Білімге актив қосу →': ['Добавить актив для образования →', 'Add an asset for education →'],
+    'Телефонға актив қосу →': ['Добавить актив для телефона →', 'Add an asset for the phone →'],
+    'Мақсат сомаларын әр картаға өзіңіз енгізіп, өзгерісті сақтаңыз.': ['Введите сумму цели в каждой карточке и сохраните изменения.', 'Enter a target amount on each card and save your changes.'],
+    'Мақсатты таңдаңыз': ['Выберите цель', 'Choose a goal'],
+    'Портфельден мақсатқа сәйкес бағытты белгілеңіз.': ['Отметьте в портфеле, к какой цели относится актив.', 'Mark in your portfolio which goal each asset is for.'],
+    'Ай сайын ақша қосыңыз': ['Пополняйте каждый месяц', 'Add money every month'],
+    'Тұрақты салым мақсат прогресін жылдамдатады.': ['Регулярные взносы ускоряют движение к цели.', 'Regular contributions speed up your progress.'],
+    'Нәтижені бақылаңыз': ['Следите за результатом', 'Track the result'],
+    'Нақты жиналған соманы, қалған қаражатты және пайызды салыстырыңыз.': ['Сравнивайте накопленную сумму, остаток и процент выполнения.', 'Compare the amount saved, the amount left and the percentage.'],
+    'Компаниядағы үлес': ['Доля в компании', 'A share in a company'],
+    'Қарыз міндеттемесі': ['Долговое обязательство', 'A debt obligation'],
+    'Қор үлесі': ['Доля в фонде', 'A share in a fund'],
+    'Тауар активі': ['Товарный актив', 'A commodity'],
+    'Жылжымайтын мүлік': ['Недвижимость', 'Real estate'],
+    'Нақты актив': ['Реальный актив', 'A physical asset'],
+    'Цифрлық актив': ['Цифровой актив', 'A digital asset'],
+    'Есте сақтаңыз': ['Запомните', 'Remember'],
+    'Негізгі терминдер': ['Основные термины', 'Key terms'],
+    'Өмірлік мысал': ['Пример из жизни', 'Real-life example'],
+    'Өзіңді тексер': ['Проверь себя', 'Test yourself'],
+    'Сабақ аяқталған': ['Урок пройден', 'Lesson completed'],
+    'Сабақ жабық': ['Урок закрыт', 'Lesson locked'],
+    'Жабу ×': ['Закрыть ×', 'Close ×'],
+    'Жауапты тексеру': ['Проверить ответ', 'Check answer'],
+    'нақты тарихи есеп': ['расчёт по реальной истории', 'calculation on real history'],
+    'Нақты тарихи дерек · Yahoo Finance': ['Реальные исторические данные · Yahoo Finance', 'Real historical data · Yahoo Finance'],
+    'Нақты айлық жабылу бағалары': ['Реальные месячные цены закрытия', 'Real monthly closing prices'],
+    'Жоғары': ['Высокий', 'High'],
+    'Сценарийді есептеу үшін өз кіріс және құбылмалылық мәндеріңізді енгізіңіз.': ['Чтобы рассчитать сценарий, введите свои значения доходности и волатильности.', 'Enter your own return and volatility values to calculate the scenario.'],
+    'Бастапқы сома, ₸': ['Начальная сумма, ₸', 'Starting amount, ₸'],
+    'Келесі баланс = баланс × exp(айлық дрейф + құбылмалылық × кездейсоқ шама) + айлық салым': ['Следующий баланс = баланс × exp(месячный дрейф + волатильность × случайная величина) + месячный взнос', 'Next balance = balance × exp(monthly drift + volatility × random value) + monthly contribution'],
+    '5-процентиль — нәтижелердің шамамен 5%-ы бұдан төмен болған шек; медиана — ортасындағы сценарий; 95-процентиль — нәтижелердің шамамен 95%-ы бұдан төмен болған шек. Бұлар кепілдік немесе нарық болжамы емес.': ['5-й процентиль — уровень, ниже которого оказались около 5% результатов; медиана — средний сценарий; 95-й процентиль — уровень, ниже которого оказались около 95% результатов. Это не гарантия и не прогноз рынка.', '5th percentile: about 5% of outcomes ended below this level; median: the middle scenario; 95th percentile: about 95% of outcomes ended below this level. These are not a guarantee or a market forecast.'],
+    'Өз мәндеріңізді енгізіп, есепті іске қосыңыз': ['Введите свои значения и запустите расчёт', 'Enter your values and run the calculation'],
+    'Monte Carlo калькуляторын толтыру нұсқаулығы': ['Как заполнить калькулятор Монте-Карло', 'How to fill in the Monte Carlo calculator'],
+    'Нақты жылдық кіріс · дәл': ['Реальная годовая доходность · точно', 'Real annual return · exact'],
+    'Жуық нақты кіріс · i − π': ['Приближённая реальная доходность · i − π', 'Approximate real return · i − π'],
+    'акция': ['акций', 'shares'],
+    'трой унция': ['тройских унций', 'troy ounces'],
+    'индекс бірлігі': ['единиц индекса', 'index units'],
+    'бірлік': ['единиц', 'units'],
+    'Tesla: компания есептері, электр көлігі нарығы және технологиялық сектор факторлары.': ['Tesla: отчётность компании, рынок электромобилей и факторы технологического сектора.', 'Tesla: company earnings, the electric vehicle market and tech-sector factors.'],
+    'Apple: құрылғылар сатылымы, қызметтер сегменті және компания есептері.': ['Apple: продажи устройств, сегмент сервисов и отчётность компании.', 'Apple: device sales, the services segment and company earnings.'],
+    'NVIDIA: чиптерге сұраныс, дата-орталықтар және технологиялық сектор факторлары.': ['NVIDIA: спрос на чипы, дата-центры и факторы технологического сектора.', 'NVIDIA: chip demand, data centers and tech-sector factors.'],
+    'Gold: мөлшерлеме, доллар және инфляция — бағасына ықпал ететін факторлар.': ['Gold: ставки, доллар и инфляция — факторы, влияющие на цену.', 'Gold: interest rates, the dollar and inflation drive the price.'],
+    'S&P 500: компания табысы, пайыздық мөлшерлеме және экономикалық өсім — негізгі факторлар.': ['S&P 500: прибыль компаний, процентные ставки и экономический рост — основные факторы.', 'S&P 500: company profits, interest rates and economic growth are the main factors.'],
+    'NASDAQ 100: технология секторындағы өзгерістер мен пайыздық мөлшерлеме — негізгі факторлар.': ['NASDAQ 100: изменения в технологическом секторе и процентные ставки — основные факторы.', 'NASDAQ 100: changes in the tech sector and interest rates are the main factors.'],
+    'Bitcoin: жоғары құбылмалылық пен цифрлық активтер нарығының өзгерістері.': ['Bitcoin: высокая волатильность и изменения рынка цифровых активов.', 'Bitcoin: high volatility and changes in the digital asset market.'],
+    'EUR/USD: орталық банктердің шешімдері мен валюталық нарық қозғалысы.': ['EUR/USD: решения центральных банков и движение валютного рынка.', 'EUR/USD: central bank decisions and currency market moves.'],
     'Нарық деректері тек жергілікті серверде қолжетімді (npm start).': ['Рыночные данные доступны только на локальном сервере (npm start).', 'Market data is only available on the local server (npm start).'],
     'Бұл — оқу симуляторы: нақты ақша салынбайды және брокерге тапсырыс жіберілмейді.': ['Это учебный симулятор: реальные деньги не вкладываются, поручения брокеру не отправляются.', 'This is a learning simulator: no real money is invested and no orders are sent to a broker.'],
     'Портфеліңізде компания акциясы жоқ. Компания қоссаңыз, оған қатысты жаңалықтар осы жерде көрсетіледі.': ['В вашем портфеле пока нет акций компаний. Добавьте компанию, чтобы видеть связанные с ней новости здесь.', 'Your portfolio has no company stocks yet. Add a company to see related news here.'],
@@ -1080,7 +1151,26 @@ document.addEventListener('DOMContentLoaded', () => {
         [/^Бұл сабақта: (.+)$/, (_, topics) => `В этом уроке: ${topics.split(' · ').map((topic) => localizePhrase(topic, language)).join(' · ')}`],
         [/^Келесі сабақ: (.+) →$/, (_, title) => `Следующий урок: ${localizePhrase(title, language)} →`],
         [/^(\d+)-жыл: номинал (.+), сатып алу қабілеті (.+)$/, (_, year, nominal, real) => `${year}-й год: номинальная сумма ${nominal}, покупательная способность ${real}`],
-        [/^(.+) мақсаты$/, (_, goal) => `Цель: ${goal}`]
+        [/^(.+) мақсаты$/, (_, goal) => `Цель: ${goal}`],
+        [/^Салынғаны (.+) · (.+)$/, (_, usd, kzt) => `Вложено ${usd} · ${localizePhrase(kzt, language)}`],
+        [/^(.+) · Портфеліңізде бар$/, (_, meta) => `${meta} · Есть в вашем портфеле`],
+        [/^Дереккөз: (.+) · Yahoo Finance арқылы ↗$/, (_, source) => `Источник: ${source} · через Yahoo Finance ↗`],
+        [/^Дереккөз: (.+) ↗$/, (_, source) => `Источник: ${source} ↗`],
+        [/^(.+) · енгізілген бағалар бойынша$/, (_, value) => `${value} · по введённым ценам`],
+        [/^(.+) · сатып алу құны$/, (_, value) => `${value} · стоимость покупки`],
+        [/^(.+) · USD салынған$/, (_, value) => `${value} · USD вложено`],
+        [/^Осы сомаға алынатын (.+) саны$/, (_, unit) => `Количество ${localizePhrase(unit, language)} на эту сумму`],
+        [/^(.+) үшін соңғы көрген баға мен сатып алған саныңызды енгізіңіз\.$/, (_, asset) => `Для ${asset} введите последнюю увиденную цену и купленное количество.`],
+        [/^(.+) · (.+) · қалды: (.+)$/, (_, amounts, percent, left) => `${amounts} · ${percent} · осталось: ${left}`],
+        [/^(.+) позициясын өшіру$/, (_, asset) => `Удалить позицию ${asset}`],
+        [/^(\S+) (.+) соңғы енгізілген бағасы (\S+)$/, (_, asset, unit, currency) => `${asset}: последняя введённая цена (${localizePhrase(unit, language)}), ${currency}`],
+        [/^(.+) мақсатының сомасы$/, (_, goal) => `Сумма цели «${localizePhrase(goal, language)}»`],
+        [/^(.+) мақсатының орындалуы$/, (_, goal) => `Выполнение цели «${localizePhrase(goal, language)}»`],
+        [/^Ескеріңіз: (.+)$/, (_, risk) => `Учтите: ${localizePhrase(risk, language)}`],
+        [/^(.+)\. Алдыңғы модуль тестінен соң ашылады\.$/, (_, title) => `${localizePhrase(title, language)}. Откроется после теста предыдущего модуля.`],
+        [/^(.+) Есеп (\S+)–(\S+) аралығындағы нақты жабылу бағаларына негізделген\. Соңғы қолжетімді жабылу бағасы: (\S+)\. Өткен нәтиже болашақ кіріске кепілдік бермейді\.$/, (_, factors, from, to, price) => `${localizePhrase(factors, language)} Расчёт основан на реальных ценах закрытия с ${from} по ${to}. Последняя доступная цена закрытия: ${price}. Прошлые результаты не гарантируют будущую доходность.`],
+        [/^Осы тарихи кезеңдегі CAGR (\S+), жылдық құбылмалылық (\S+), ең терең төмендеу (\S+)\. Бұл өткен деректің есебі, болашақ нәтижесінің болжамы емес\.$/, (_, cagr, vol, drawdown) => `За этот исторический период CAGR ${cagr}, годовая волатильность ${vol}, максимальная просадка ${drawdown}. Это расчёт по прошлым данным, а не прогноз будущего результата.`],
+        [/^Қайта ойланып көр\. (.+)$/, (_, text) => `Подумайте ещё раз. ${localizePhrase(`Дұрыс. ${text}`, language).replace(/^Верно\.\s*/, '')}`]
       ]
       : [
         [/^(\d+) \/ (\d+) сабақ$/, (_, done, total) => `${done} / ${total} lessons`],
@@ -1105,7 +1195,26 @@ document.addEventListener('DOMContentLoaded', () => {
         [/^Бұл сабақта: (.+)$/, (_, topics) => `In this lesson: ${topics.split(' · ').map((topic) => localizePhrase(topic, language)).join(' · ')}`],
         [/^Келесі сабақ: (.+) →$/, (_, title) => `Next lesson: ${localizePhrase(title, language)} →`],
         [/^(\d+)-жыл: номинал (.+), сатып алу қабілеті (.+)$/, (_, year, nominal, real) => `Year ${year}: nominal value ${nominal}, purchasing power ${real}`],
-        [/^(.+) мақсаты$/, (_, goal) => `${goal} goal`]
+        [/^(.+) мақсаты$/, (_, goal) => `${goal} goal`],
+        [/^Салынғаны (.+) · (.+)$/, (_, usd, kzt) => `Invested ${usd} · ${localizePhrase(kzt, language)}`],
+        [/^(.+) · Портфеліңізде бар$/, (_, meta) => `${meta} · In your portfolio`],
+        [/^Дереккөз: (.+) · Yahoo Finance арқылы ↗$/, (_, source) => `Source: ${source} · via Yahoo Finance ↗`],
+        [/^Дереккөз: (.+) ↗$/, (_, source) => `Source: ${source} ↗`],
+        [/^(.+) · енгізілген бағалар бойынша$/, (_, value) => `${value} · at the prices you entered`],
+        [/^(.+) · сатып алу құны$/, (_, value) => `${value} · purchase cost`],
+        [/^(.+) · USD салынған$/, (_, value) => `${value} · USD invested`],
+        [/^Осы сомаға алынатын (.+) саны$/, (_, unit) => `Number of ${localizePhrase(unit, language)} bought for this amount`],
+        [/^(.+) үшін соңғы көрген баға мен сатып алған саныңызды енгізіңіз\.$/, (_, asset) => `For ${asset}, enter the latest price you saw and the quantity you bought.`],
+        [/^(.+) · (.+) · қалды: (.+)$/, (_, amounts, percent, left) => `${amounts} · ${percent} · left: ${left}`],
+        [/^(.+) позициясын өшіру$/, (_, asset) => `Remove ${asset} position`],
+        [/^(\S+) (.+) соңғы енгізілген бағасы (\S+)$/, (_, asset, unit, currency) => `${asset} latest entered price per ${localizePhrase(unit, language)}, ${currency}`],
+        [/^(.+) мақсатының сомасы$/, (_, goal) => `${localizePhrase(goal, language)} goal amount`],
+        [/^(.+) мақсатының орындалуы$/, (_, goal) => `${localizePhrase(goal, language)} goal progress`],
+        [/^Ескеріңіз: (.+)$/, (_, risk) => `Watch out: ${localizePhrase(risk, language)}`],
+        [/^(.+)\. Алдыңғы модуль тестінен соң ашылады\.$/, (_, title) => `${localizePhrase(title, language)}. Unlocks after the previous module’s quiz.`],
+        [/^(.+) Есеп (\S+)–(\S+) аралығындағы нақты жабылу бағаларына негізделген\. Соңғы қолжетімді жабылу бағасы: (\S+)\. Өткен нәтиже болашақ кіріске кепілдік бермейді\.$/, (_, factors, from, to, price) => `${localizePhrase(factors, language)} Based on real closing prices from ${from} to ${to}. Latest available close: ${price}. Past performance does not guarantee future returns.`],
+        [/^Осы тарихи кезеңдегі CAGR (\S+), жылдық құбылмалылық (\S+), ең терең төмендеу (\S+)\. Бұл өткен деректің есебі, болашақ нәтижесінің болжамы емес\.$/, (_, cagr, vol, drawdown) => `Over this historical period: CAGR ${cagr}, annual volatility ${vol}, maximum drawdown ${drawdown}. This is a calculation on past data, not a forecast.`],
+        [/^Қайта ойланып көр\. (.+)$/, (_, text) => `Think again. ${localizePhrase(`Дұрыс. ${text}`, language).replace(/^Correct\.\s*/, '')}`]
       ];
     const matchPattern = patterns.find(([pattern]) => pattern.test(value));
     return matchPattern ? value.replace(matchPattern[0], matchPattern[1]) : value;
@@ -1926,6 +2035,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-welcome-step]').forEach((section) => {
       section.hidden = section.dataset.welcomeStep !== step;
     });
+    window.scrollTo(0, 0);
   }
 
   function updateRegistrationUI() {
@@ -3687,7 +3797,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      feedback.textContent = `Дұрыс жауап. ${lesson.explanationAnswer}`;
+      feedback.textContent = lesson.explanationAnswer;
       feedback.className = 'investment-quiz-feedback is-correct';
       feedback.hidden = false;
       if (!completedInvestmentLessons.includes(lesson.id)) {
@@ -4519,7 +4629,7 @@ document.addEventListener('DOMContentLoaded', () => {
     registrationError.hidden = true;
     welcomeError.hidden = true;
     showWelcomeStep('register');
-    document.querySelector('#registration-name').focus();
+    document.querySelector('#registration-name').focus({ preventScroll: true });
   });
 
   registrationForm.addEventListener('submit', async (event) => {

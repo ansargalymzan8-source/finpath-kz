@@ -5582,7 +5582,7 @@ button {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1240px) {
   .app-topbar {
     flex-wrap: wrap;
     gap: 8px 14px;
@@ -9387,7 +9387,7 @@ html[data-theme="dark"] .main-panel :is(.portfolio-kicker, .dashboard-eyebrow, .
   color: #a4d8b8 !important;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1240px) {
   .app-topbar .topbar-tools {
     order: 2;
   }
