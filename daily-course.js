@@ -135,7 +135,10 @@
       return {};
     }
   };
-  const save = (data) => window.localStorage.setItem(storageKey(), JSON.stringify(data));
+  const save = (data) => {
+    window.localStorage.setItem(storageKey(), JSON.stringify(data));
+    document.dispatchEvent(new Event('finpath:progress-changed'));
+  };
   const ic = (name, size = 18) => window.FinPathIcons.icon(name, { size });
 
   function h(tag, attrs = {}, ...children) {

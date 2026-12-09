@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; frame-src https://*.tradingview.com https://*.tradingview-widget.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://gvidiziqefruxnfyyfdg.supabase.co; frame-src https://*.tradingview.com https://*.tradingview-widget.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="color-scheme" content="light dark" />
     <title>FinPath KZ</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" />
-    <link rel="stylesheet" href="styles.css?v=20261209d" />
+    <link rel="stylesheet" href="styles.css?v=20261209e" />
   </head>
   <body>
     <section class="welcome-screen" id="welcome-screen" aria-label="FinPath KZ кіріспесі">
@@ -187,6 +187,8 @@
             </div>
             <article class="dash-next" id="dash-next" aria-live="polite"></article>
           </header>
+
+          <section class="teacher-panel" id="teacher-panel" aria-label="Мұғалім тақтасы" hidden></section>
 
           <section class="dash-tiles" aria-label="Қысқаша шолу">
             <article class="dash-tile">
@@ -1300,6 +1302,11 @@
             <div class="pf-badges" id="pf-badges"></div>
           </section>
 
+          <section class="pf-section" aria-labelledby="pf-class-title">
+            <div class="pf-section-head"><h2 id="pf-class-title">Сынып</h2></div>
+            <div class="pf-class" id="pf-class"></div>
+          </section>
+
           <div class="profile-layout">
             <section class="profile-card">
               <h2 data-i18n="profile.accountInfo">Аккаунт ақпараты</h2>
@@ -1365,11 +1372,12 @@
       </form>
     </dialog>
 
-    <script src="icons.js?v=20261209d"></script>
-    <script src="academy-quizzes.js?v=20261209d"></script>
-    <script src="script.js?v=20261209d"></script>
-    <script src="budget-game.js?v=20261209d"></script>
-    <script src="daily-course.js?v=20261209d"></script>
-    <script src="certificate.js?v=20261209d"></script>
+    <script src="icons.js?v=20261209e"></script>
+    <script src="cloud.js?v=20261209e"></script>
+    <script src="academy-quizzes.js?v=20261209e"></script>
+    <script src="script.js?v=20261209e"></script>
+    <script src="budget-game.js?v=20261209e"></script>
+    <script src="daily-course.js?v=20261209e"></script>
+    <script src="certificate.js?v=20261209e"></script>
   </body>
 </html>

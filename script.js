@@ -2215,6 +2215,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function createLocalAccount({ name, username, password, interest, plan }) {
     const normalizedUsername = username.trim().toLowerCase();
+    if (cloud()) {
+      try {
+        await cloud().connect(normalizedUsername, password, name.trim());
+      } catch (error) {
+        if (/already|registered|exists/i.test(error.message)) throw new Error('Бұл логин бос емес. Басқа логин таңдаңыз.');
+      }
+    }
     const accounts = getLocalAccounts();
     if (accounts.some((account) => account.username === normalizedUsername)) {
       throw new Error('Бұл логин осы браузерде қолданылып тұр. Басқа логин таңдаңыз.');
@@ -2234,6 +2241,7 @@ document.addEventListener('DOMContentLoaded', () => {
     accounts.push(account);
     window.localStorage.setItem(localAccountsKey, JSON.stringify(accounts));
     startLocalSession(normalizedUsername);
+    window.setTimeout(syncFromCloud, 0);
     return account;
   }
 
@@ -2278,6 +2286,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const accounts = getLocalAccounts();
     const account = accounts.find((item) => item.username === normalizedUsername);
+    if (!account) {
+      const restored = await restoreAccountFromCloud(normalizedUsername, password);
+      if (restored) return restored;
+    }
     const iterations = Number.isInteger(account?.iterations) ? account.iterations : LEGACY_PASSWORD_ITERATIONS;
     // Аккаунт жоқ болса да хэш есептеледі: жауап уақыты логиннің бар-жоғын білдірмейді.
     const salt = account ? hexToBytes(account.salt) : new Uint8Array(16);
@@ -2298,6 +2310,7 @@ document.addEventListener('DOMContentLoaded', () => {
       window.localStorage.setItem(localAccountsKey, JSON.stringify(accounts));
     }
     startLocalSession(normalizedUsername);
+    window.setTimeout(() => connectCloud(normalizedUsername, password, account.name), 0);
     return account;
   }
 
@@ -2324,6 +2337,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (account) {
         startLocalSession(account.username);
         showAuthenticatedUser(account);
+        window.setTimeout(syncFromCloud, 0);
         return;
       }
       window.localStorage.removeItem(localSessionKey);
@@ -3823,6 +3837,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function saveAcademyState() {
     syncCompletedInvestmentLessons();
+    window.setTimeout(scheduleCloudPush, 0);
     try {
       window.localStorage.setItem(getUserStorageKey(academyStateKey), JSON.stringify(academyState));
       window.localStorage.setItem(getUserStorageKey(investmentProgressKey), JSON.stringify(completedInvestmentLessons));
@@ -4747,6 +4762,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (tab === 'broker') renderPortfolio();
     if (tab === 'goals') renderGoals();
     if (tab === 'news') renderNews();
+    if (tab === 'home') renderTeacherPanel();
     finishPageNavigation();
   }
 
@@ -4944,6 +4960,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('#profile-name').value = localProfile.name || '';
     document.querySelector('#profile-username').value = localProfile.username || '';
     document.querySelector('#pf-password-username').value = localProfile.username || '';
+    renderClassSection();
     const interest = profileInterestLabels[localProfile.interest];
     document.querySelector('#profile-interest').textContent = interest ? tq(interest) : (localProfile.interest || tl('Көрсетілмеген', 'Не указано', 'Not set'));
     document.querySelector('#profile-plan').textContent = localProfile.plan || tl('Көрсетілмеген', 'Не указано', 'Not set');
@@ -4991,6 +5008,7 @@ document.addEventListener('DOMContentLoaded', () => {
       account.iterations = PASSWORD_ITERATIONS;
       window.localStorage.setItem(localAccountsKey, JSON.stringify(accounts));
       event.target.reset();
+      if (cloud() && cloud().isConnected()) await cloud().changePassword(next).catch(() => {});
       status.textContent = 'Құпиясөз ауыстырылды.';
       status.classList.add('is-success');
     } catch (error) {
@@ -5038,7 +5056,8 @@ document.addEventListener('DOMContentLoaded', () => {
   deleteConfirmInput.addEventListener('input', () => {
     deleteButton.disabled = !localProfile || deleteConfirmInput.value.trim().toLowerCase() !== localProfile.username;
   });
-  deleteButton.addEventListener('click', () => {
+  deleteButton.addEventListener('click', async () => {
+    if (cloud() && cloud().isConnected()) await cloud().deleteMe().catch(() => {});
     if (!localProfile || deleteConfirmInput.value.trim().toLowerCase() !== localProfile.username) return;
     const username = localProfile.username;
     try {
@@ -5504,6 +5523,8 @@ document.addEventListener('DOMContentLoaded', () => {
     accountLogoutButton.disabled = true;
     try {
       window.localStorage.removeItem(localSessionKey);
+      if (cloud()) cloud().signOut();
+      cloudProfile = null;
       localProfile = null;
       loadedUserStorageKey = null;
       appShell.hidden = true;
@@ -5516,6 +5537,236 @@ document.addEventListener('DOMContentLoaded', () => {
       accountLogoutButton.disabled = false;
     }
   });
+
+  // ===================== Бұлт: синхрондау, сыныптар, мұғалім тақтасы =====================
+  let cloudProfile = null;
+  let cloudPushTimer = null;
+  const cloud = () => window.FinPathCloud;
+
+  function readJsonKey(key) {
+    try {
+      return JSON.parse(window.localStorage.getItem(key) || 'null');
+    } catch {
+      return null;
+    }
+  }
+
+  function collectCloudSnapshot() {
+    const daily = readJsonKey(`finpath-daily-course-v1:${localProfile.username}`) || {};
+    const gameBest = readJsonKey('finpath-budget-game-best');
+    return {
+      xp: academyTotalXp(),
+      modules_done: investmentLessons.filter((lesson) => academyLesson(lesson.id).passed).length,
+      stars: investmentLessons.reduce((sum, lesson) => sum + academyStars(academyLesson(lesson.id).best), 0),
+      daily_done: Object.values(daily).filter((entry) => entry && entry.passed).length,
+      game_best: gameBest && Number.isFinite(gameBest.score) ? gameBest.score : null,
+      data: {
+        academy: academyState,
+        daily,
+        gameBest,
+        notebook: readJsonKey(getUserStorageKey(investmentNotebookKey))
+      }
+    };
+  }
+
+  function scheduleCloudPush() {
+    if (!localProfile || !cloud() || !cloud().isConnected()) return;
+    window.clearTimeout(cloudPushTimer);
+    cloudPushTimer = window.setTimeout(() => {
+      cloud().pushProgress(collectCloudSnapshot()).catch(() => {});
+    }, 1500);
+  }
+  document.addEventListener('finpath:progress-changed', scheduleCloudPush);
+
+  async function syncFromCloud() {
+    if (!localProfile || !cloud() || !cloud().isConnected()) return;
+    try {
+      cloudProfile = await cloud().profile();
+      const remote = await cloud().pullProgress();
+      const localXp = academyTotalXp();
+      if (remote && remote.data && remote.xp > localXp) {
+        // Бұлттағы прогресс жаңарақ: оны осы құрылғыға жазамыз.
+        const { academy, daily, gameBest, notebook } = remote.data;
+        if (academy) window.localStorage.setItem(getUserStorageKey(academyStateKey), JSON.stringify(academy));
+        if (daily) window.localStorage.setItem(`finpath-daily-course-v1:${localProfile.username}`, JSON.stringify(daily));
+        if (gameBest) window.localStorage.setItem('finpath-budget-game-best', JSON.stringify(gameBest));
+        if (notebook) window.localStorage.setItem(getUserStorageKey(investmentNotebookKey), JSON.stringify(notebook));
+        loadedUserStorageKey = null;
+        initializeUserData();
+      } else {
+        await cloud().pushProgress(collectCloudSnapshot());
+      }
+    } catch {
+      // Желі болмаса, сайт жергілікті режимде жұмыс істей береді.
+    }
+    renderClassSection();
+    renderTeacherPanel();
+  }
+
+  async function connectCloud(username, password, displayName) {
+    if (!cloud()) return;
+    try {
+      await cloud().connect(username, password, displayName);
+    } catch {
+      return;
+    }
+    await syncFromCloud();
+  }
+
+  // Осы браузерде аккаунт жоқ болса, оны бұлттан қалпына келтіреміз.
+  async function restoreAccountFromCloud(username, password) {
+    if (!cloud()) return null;
+    try {
+      await cloud().signIn(username, password);
+    } catch {
+      return null;
+    }
+    const remoteProfile = await cloud().profile();
+    if (!remoteProfile) return null;
+    const salt = window.crypto.getRandomValues(new Uint8Array(16));
+    const account = {
+      username,
+      name: remoteProfile.display_name,
+      interest: '',
+      plan: '',
+      salt: bytesToHex(salt),
+      iterations: PASSWORD_ITERATIONS,
+      passwordHash: bytesToHex(await hashLocalPassword(password, salt, PASSWORD_ITERATIONS)),
+      createdAt: remoteProfile.created_at
+    };
+    const accounts = getLocalAccounts().filter((item) => item.username !== username);
+    accounts.push(account);
+    window.localStorage.setItem(localAccountsKey, JSON.stringify(accounts));
+    startLocalSession(username);
+    window.setTimeout(syncFromCloud, 0);
+    return account;
+  }
+
+  function cloudDate(value) {
+    if (!value) return '—';
+    const date = new Date(value);
+    const minutes = Math.round((Date.now() - date.getTime()) / 60000);
+    if (minutes < 60) return `${Math.max(1, minutes)} мин бұрын`;
+    if (minutes < 1440) return `${Math.round(minutes / 60)} сағ бұрын`;
+    return `${Math.round(minutes / 1440)} күн бұрын`;
+  }
+
+  function renderClassSection() {
+    const box = document.querySelector('#pf-class');
+    if (!box || !localProfile) return;
+    if (!cloud() || !cloud().isConnected() || !cloudProfile) {
+      box.replaceChildren(acEl('p', { class: 'profile-local-note' }, 'Бұлтпен байланыс жоқ. Сыныпқа қосылу үшін интернетке қосылып, аккаунтқа қайта кіріңіз.'));
+      return;
+    }
+    const status = acEl('p', { class: 'profile-status', role: 'status' });
+    if (cloudProfile.role === 'teacher') {
+      box.replaceChildren(
+        acEl('p', {}, 'Сіз мұғалім ретінде тіркелдіңіз. Сыныптарыңыз бен оқушыларыңыздың прогресі басты бетте көрсетіледі.'),
+        acEl('button', { type: 'button', class: 'recalculate-button', 'data-open-page': 'home', onclick: () => activateAssistantTab('home') }, 'Мұғалім тақтасын ашу'));
+      return;
+    }
+    const input = acEl('input', { id: 'pf-class-code', type: 'text', maxlength: '6', autocomplete: 'off', placeholder: 'ABC123' });
+    const list = acEl('ul', { class: 'pf-class-list' });
+    cloud().myClasses().then((classes) => {
+      list.replaceChildren(...(classes.length ? classes.map((item) => acEl('li', {},
+        acEl('strong', {}, item.name),
+        acEl('button', { type: 'button', class: 'pf-link-dark', onclick: async () => {
+          await cloud().leaveClass(item.id).catch(() => {});
+          renderClassSection();
+        } }, 'Сыныптан шығу'))) : [acEl('li', { class: 'pf-class-empty' }, 'Әзірге ешбір сыныпқа қосылмағансыз.')]));
+    }).catch(() => {});
+    box.replaceChildren(
+      acEl('form', { class: 'pf-class-form', onsubmit: async (event) => {
+        event.preventDefault();
+        status.classList.remove('is-error', 'is-success');
+        try {
+          const joined = await cloud().joinClass(input.value);
+          status.textContent = `«${joined.name}» сыныбына қосылдыңыз.`;
+          status.classList.add('is-success');
+          input.value = '';
+          await cloud().pushProgress(collectCloudSnapshot());
+          renderClassSection();
+        } catch (error) {
+          status.textContent = /табылмады/.test(error.message) ? 'Сынып коды табылмады. Кодты мұғалімнен тексеріңіз.' : `Қосылу мүмкін болмады: ${error.message}`;
+          status.classList.add('is-error');
+        }
+      } },
+      acEl('label', { class: 'research-field' }, acEl('span', {}, 'Мұғалім берген сынып коды'), input),
+      acEl('button', { type: 'submit', class: 'recalculate-button' }, 'Сыныпқа қосылу')),
+      status,
+      list,
+      acEl('button', { type: 'button', class: 'pf-link-dark', onclick: async () => {
+        await cloud().updateProfile({ role: 'teacher' });
+        cloudProfile = await cloud().profile();
+        renderClassSection();
+        renderTeacherPanel();
+      } }, 'Мен мұғаліммін: сынып ашу'));
+  }
+
+  let teacherSelectedClass = null;
+  async function renderTeacherPanel() {
+    const panel = document.querySelector('#teacher-panel');
+    if (!panel) return;
+    const isTeacher = Boolean(localProfile && cloudProfile && cloudProfile.role === 'teacher' && cloud() && cloud().isConnected());
+    panel.hidden = !isTeacher;
+    if (!isTeacher) return;
+    let classes = [];
+    try {
+      classes = (await cloud().myClasses()).filter((item) => item.teacher_id === cloud().userId());
+    } catch {
+      panel.replaceChildren(acEl('p', {}, 'Сыныптарды жүктеу мүмкін болмады. Интернетті тексеріңіз.'));
+      return;
+    }
+    if (!teacherSelectedClass || !classes.some((item) => item.id === teacherSelectedClass)) teacherSelectedClass = classes[0] ? classes[0].id : null;
+    const nameInput = acEl('input', { type: 'text', maxlength: '60', placeholder: 'Мысалы, 9 «А» сыныбы', required: true, 'aria-label': 'Сынып атауы' });
+    const head = acEl('div', { class: 'tp-head' },
+      acEl('h2', {}, 'Мұғалім тақтасы'),
+      acEl('form', { class: 'tp-create', onsubmit: async (event) => {
+        event.preventDefault();
+        if (!nameInput.value.trim()) return;
+        const created = await cloud().createClass(nameInput.value.trim()).catch(() => null);
+        if (created) teacherSelectedClass = created.id;
+        renderTeacherPanel();
+      } }, nameInput, acEl('button', { type: 'submit', class: 'recalculate-button' }, 'Сынып ашу')));
+    if (!classes.length) {
+      panel.replaceChildren(head, acEl('p', { class: 'tp-empty' }, 'Алғашқы сыныбыңызды ашыңыз. Әр сыныпқа код беріледі, оқушылар оны профильде енгізіп қосылады.'));
+      return;
+    }
+    const tabs = acEl('div', { class: 'tp-tabs' }, classes.map((item) => acEl('button', {
+      type: 'button',
+      class: `tp-tab${item.id === teacherSelectedClass ? ' active' : ''}`,
+      onclick: () => { teacherSelectedClass = item.id; renderTeacherPanel(); }
+    }, item.name)));
+    const current = classes.find((item) => item.id === teacherSelectedClass);
+    let rows = [];
+    try {
+      rows = await cloud().roster(current.id);
+    } catch {
+      rows = [];
+    }
+    const table = acEl('table', { class: 'tp-table' },
+      acEl('thead', {}, acEl('tr', {}, ['Оқушы', 'XP', 'Инвестиция (7)', 'Жұлдыз', 'Күнделікті қаржы (6)', 'Ойын', 'Соңғы белсенділік'].map((title) => acEl('th', { scope: 'col' }, title)))),
+      acEl('tbody', {}, rows.length ? rows.map((row) => {
+        const student = row.student || {};
+        const progress = (Array.isArray(student.progress) ? student.progress[0] : student.progress) || {};
+        return acEl('tr', {},
+          acEl('th', { scope: 'row' }, acEl('strong', {}, student.display_name || '—'), acEl('small', {}, `@${student.username || ''}`)),
+          acEl('td', {}, String(progress.xp ?? 0)),
+          acEl('td', {}, acEl('span', { class: 'tp-bar' }, acEl('i', { style: `width:${((progress.modules_done || 0) / 7) * 100}%` })), ` ${progress.modules_done || 0}/7`),
+          acEl('td', {}, `${progress.stars || 0}/21`),
+          acEl('td', {}, `${progress.daily_done || 0}/6`),
+          acEl('td', {}, progress.game_best == null ? '—' : `${progress.game_best}/100`),
+          acEl('td', {}, cloudDate(progress.updated_at || row.joined_at)));
+      }) : [acEl('tr', {}, acEl('td', { colspan: '7', class: 'tp-empty' }, 'Әзірге оқушы жоқ. Төмендегі кодты оқушыларға беріңіз.'))]));
+    panel.replaceChildren(head, tabs,
+      acEl('div', { class: 'tp-code' },
+        acEl('span', {}, 'Сынып коды:'),
+        acEl('strong', {}, current.code),
+        acEl('button', { type: 'button', class: 'pf-link-dark', onclick: () => navigator.clipboard?.writeText(current.code) }, 'Көшіру'),
+        acEl('span', { class: 'tp-count' }, `${rows.length} оқушы`),
+        acEl('button', { type: 'button', class: 'pf-link-dark', onclick: () => renderTeacherPanel() }, 'Жаңарту')),
+      acEl('div', { class: 'tp-table-wrap' }, table));
+  }
 
   // Калькулятордың нәтиже тақталары мен графигі нақты сан шыққанда ғана көрінеді.
   document.querySelectorAll('.learning-results, .monte-carlo-stats, .compound-results').forEach((group) => {

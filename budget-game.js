@@ -390,6 +390,7 @@
     if (best && best.score >= result.score) return false;
     try {
       window.localStorage.setItem(BEST_KEY, JSON.stringify({ score: result.score, role: state.roleId }));
+      document.dispatchEvent(new Event('finpath:progress-changed'));
     } catch {
       return false;
     }

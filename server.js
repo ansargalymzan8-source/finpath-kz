@@ -14,7 +14,8 @@ const publicFiles = new Map([
   ['/academy-quizzes.js', 'text/javascript; charset=utf-8'],
   ['/icons.js', 'text/javascript; charset=utf-8'],
   ['/daily-course.js', 'text/javascript; charset=utf-8'],
-  ['/certificate.js', 'text/javascript; charset=utf-8']
+  ['/certificate.js', 'text/javascript; charset=utf-8'],
+  ['/cloud.js', 'text/javascript; charset=utf-8']
 ]);
 const upstreamTimeoutMs = 10000;
 const marketCacheTtlMs = 60 * 60 * 1000;
@@ -22,7 +23,7 @@ const marketCache = new Map();
 
 // Әр жауапқа қосылатын қауіпсіздік тақырыптары.
 const securityHeaders = {
-  'Content-Security-Policy': "default-src 'self'; script-src 'self' https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; frame-src https://*.tradingview.com https://*.tradingview-widget.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://gvidiziqefruxnfyyfdg.supabase.co; frame-src https://*.tradingview.com https://*.tradingview-widget.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'strict-origin-when-cross-origin',

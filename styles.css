@@ -13281,3 +13281,218 @@ html[data-theme="dark"] .academy-daily-card {
 .main-panel .academy-course-card .academy-course-copy > p {
   color: var(--fp-muted);
 }
+
+/* ===================== Мұғалім тақтасы және сынып ===================== */
+.teacher-panel {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 26px;
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid var(--fp-line);
+  border-left: 6px solid var(--fp-green);
+  border-radius: var(--fp-radius-lg);
+  background: var(--fp-surface);
+}
+
+.tp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.main-panel .tp-head h2 {
+  margin: 0;
+  color: var(--fp-ink);
+  font-size: 1.4rem;
+}
+
+.tp-create,
+.pf-class-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+
+.tp-create input,
+.pf-class-form input {
+  min-width: 220px;
+  padding: 10px 12px;
+  border: 1px solid var(--fp-line);
+  border-radius: var(--fp-radius-sm);
+  background: var(--fp-paper);
+  color: var(--fp-text);
+  font: inherit;
+}
+
+.pf-class-form input {
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  font-weight: 700;
+}
+
+.tp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tp-tab {
+  padding: 8px 14px;
+  border: 1px solid var(--fp-line);
+  border-radius: 999px;
+  background: var(--fp-paper);
+  color: var(--fp-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tp-tab.active {
+  border-color: var(--fp-ink);
+  background: var(--fp-ink);
+  color: var(--fp-paper);
+}
+
+.tp-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 12px 16px;
+  border-radius: var(--fp-radius);
+  background: var(--fp-surface-2);
+  color: var(--fp-muted);
+}
+
+.tp-code strong {
+  color: var(--fp-ink);
+  font-family: var(--fp-font-display);
+  font-size: 1.4rem;
+  letter-spacing: .15em;
+}
+
+.tp-count {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+.tp-table-wrap {
+  overflow-x: auto;
+}
+
+.tp-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+.tp-table th,
+.tp-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--fp-line);
+  color: var(--fp-text);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-table thead th {
+  color: var(--fp-muted);
+  font-size: .82rem;
+  font-weight: 600;
+}
+
+.tp-table tbody th strong {
+  display: block;
+  color: var(--fp-ink);
+}
+
+.tp-table tbody th small {
+  color: var(--fp-muted);
+}
+
+.tp-bar {
+  display: inline-block;
+  width: 60px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--fp-surface-2);
+  vertical-align: middle;
+}
+
+.tp-bar i {
+  display: block;
+  height: 100%;
+  background: var(--fp-green);
+}
+
+.tp-empty {
+  margin: 0;
+  color: var(--fp-muted);
+}
+
+.pf-class {
+  display: grid;
+  gap: 12px;
+  padding: clamp(18px, 3vw, 24px);
+  border: 1px solid var(--fp-line);
+  border-radius: var(--fp-radius-lg);
+  background: var(--fp-surface);
+}
+
+.pf-class p {
+  margin: 0;
+  color: var(--fp-muted);
+}
+
+.pf-class-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-class-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--fp-radius);
+  background: var(--fp-surface-2);
+  color: var(--fp-ink);
+}
+
+.pf-class-list .pf-class-empty {
+  color: var(--fp-muted);
+}
+
+.pf-link-dark {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fp-green-strong);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+html[data-theme="dark"] .main-panel :is(.teacher-panel, .pf-class) {
+  border-color: var(--fp-line);
+  background: var(--fp-surface);
+}
+
+html[data-theme="dark"] .teacher-panel {
+  border-left-color: var(--fp-green);
+}
+
+html[data-theme="dark"] .news-visual-fallback span {
+  color: #0b7454;
+}
