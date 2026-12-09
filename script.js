@@ -2329,6 +2329,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const session = JSON.parse(storedSession);
         if (!session || typeof session.username !== 'string' || !(session.expires > Date.now())) {
           window.localStorage.removeItem(localSessionKey);
+          if (cloud()) cloud().signOut();
           return;
         }
         username = session.username;
@@ -5008,7 +5009,7 @@ document.addEventListener('DOMContentLoaded', () => {
       account.iterations = PASSWORD_ITERATIONS;
       window.localStorage.setItem(localAccountsKey, JSON.stringify(accounts));
       event.target.reset();
-      if (cloud() && cloud().isConnected()) await cloud().changePassword(next).catch(() => {});
+      if (cloud() && cloud().isConnectedAs(localProfile && localProfile.username)) await cloud().changePassword(next).catch(() => {});
       status.textContent = 'Құпиясөз ауыстырылды.';
       status.classList.add('is-success');
     } catch (error) {
@@ -5057,7 +5058,7 @@ document.addEventListener('DOMContentLoaded', () => {
     deleteButton.disabled = !localProfile || deleteConfirmInput.value.trim().toLowerCase() !== localProfile.username;
   });
   deleteButton.addEventListener('click', async () => {
-    if (cloud() && cloud().isConnected()) await cloud().deleteMe().catch(() => {});
+    if (cloud() && cloud().isConnectedAs(localProfile && localProfile.username)) await cloud().deleteMe().catch(() => {});
     if (!localProfile || deleteConfirmInput.value.trim().toLowerCase() !== localProfile.username) return;
     const username = localProfile.username;
     try {
@@ -5570,7 +5571,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function scheduleCloudPush() {
-    if (!localProfile || !cloud() || !cloud().isConnected()) return;
+    if (!localProfile || !cloud() || !cloud().isConnectedAs(localProfile && localProfile.username)) return;
     window.clearTimeout(cloudPushTimer);
     cloudPushTimer = window.setTimeout(() => {
       cloud().pushProgress(collectCloudSnapshot()).catch(() => {});
@@ -5579,7 +5580,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('finpath:progress-changed', scheduleCloudPush);
 
   async function syncFromCloud() {
-    if (!localProfile || !cloud() || !cloud().isConnected()) return;
+    if (!localProfile || !cloud() || !cloud().isConnectedAs(localProfile && localProfile.username)) return;
     try {
       cloudProfile = await cloud().profile();
       const remote = await cloud().pullProgress();
@@ -5603,11 +5604,12 @@ document.addEventListener('DOMContentLoaded', () => {
     renderTeacherPanel();
   }
 
-  async function connectCloud(username, password, displayName) {
+  async function connectCloud(username, password, displayName, { throwErrors = false } = {}) {
     if (!cloud()) return;
     try {
       await cloud().connect(username, password, displayName);
-    } catch {
+    } catch (error) {
+      if (throwErrors) throw error;
       return;
     }
     await syncFromCloud();
@@ -5654,8 +5656,35 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderClassSection() {
     const box = document.querySelector('#pf-class');
     if (!box || !localProfile) return;
-    if (!cloud() || !cloud().isConnected() || !cloudProfile) {
-      box.replaceChildren(acEl('p', { class: 'profile-local-note' }, 'Бұлтпен байланыс жоқ. Сыныпқа қосылу үшін интернетке қосылып, аккаунтқа қайта кіріңіз.'));
+    if (!cloud() || !cloud().isConnectedAs(localProfile && localProfile.username) || !cloudProfile) {
+      // Құпиясөз енгізілмеген (бет жаңартылған немесе ескі аккаунт): осы жерден бұлтқа қосыламыз.
+      const passwordInput = acEl('input', { type: 'password', autocomplete: 'current-password', maxlength: '128', required: true });
+      const connectStatus = acEl('p', { class: 'profile-status', role: 'status' });
+      box.replaceChildren(
+        acEl('p', {}, 'Сыныпқа қосылу және прогресті басқа құрылғыда көру үшін аккаунтыңызды бұлтқа қосыңыз. Ол үшін құпиясөзіңізді бір рет енгізіңіз.'),
+        acEl('form', { class: 'pf-class-form', onsubmit: async (event) => {
+          event.preventDefault();
+          connectStatus.classList.remove('is-error');
+          connectStatus.textContent = 'Қосылып жатыр...';
+          try {
+            const accounts = getLocalAccounts();
+            const account = accounts.find((item) => item.username === localProfile.username);
+            const iterations = Number.isInteger(account?.iterations) ? account.iterations : LEGACY_PASSWORD_ITERATIONS;
+            const hash = account ? await hashLocalPassword(passwordInput.value, hexToBytes(account.salt), iterations) : null;
+            if (!account || !constantTimeEqual(hash, hexToBytes(account.passwordHash))) throw new Error('Құпиясөз қате.');
+            await connectCloud(localProfile.username, passwordInput.value, localProfile.name, { throwErrors: true });
+            passwordInput.value = '';
+            if (!cloudProfile) throw new Error('Бұлттан жауап келмеді.');
+          } catch (error) {
+            connectStatus.textContent = /already|registered/i.test(error.message)
+              ? 'Бұл логин бұлтта басқа құпиясөзбен тіркелген. Басқа логинмен жаңа аккаунт ашыңыз.'
+              : `Қосылу мүмкін болмады: ${error.message}`;
+            connectStatus.classList.add('is-error');
+          }
+        } },
+        acEl('label', { class: 'research-field' }, acEl('span', {}, 'Құпиясөз'), passwordInput),
+        acEl('button', { type: 'submit', class: 'recalculate-button' }, 'Бұлтқа қосылу')),
+        connectStatus);
       return;
     }
     const status = acEl('p', { class: 'profile-status', role: 'status' });
@@ -5681,6 +5710,7 @@ document.addEventListener('DOMContentLoaded', () => {
         status.classList.remove('is-error', 'is-success');
         try {
           const joined = await cloud().joinClass(input.value);
+          if (!joined) throw new Error('табылмады');
           status.textContent = `«${joined.name}» сыныбына қосылдыңыз.`;
           status.classList.add('is-success');
           input.value = '';
@@ -5707,7 +5737,7 @@ document.addEventListener('DOMContentLoaded', () => {
   async function renderTeacherPanel() {
     const panel = document.querySelector('#teacher-panel');
     if (!panel) return;
-    const isTeacher = Boolean(localProfile && cloudProfile && cloudProfile.role === 'teacher' && cloud() && cloud().isConnected());
+    const isTeacher = Boolean(localProfile && cloudProfile && cloudProfile.role === 'teacher' && cloud() && cloud().isConnectedAs(localProfile && localProfile.username));
     panel.hidden = !isTeacher;
     if (!isTeacher) return;
     let classes = [];

@@ -21,7 +21,8 @@
     else window.localStorage.removeItem(SESSION_KEY);
   };
 
-  const fromAuthResponse = (data) => ({
+  const fromAuthResponse = (data, username) => ({
+    username: username.toLowerCase(),
     access_token: data.access_token,
     refresh_token: data.refresh_token,
     expires_at: Date.now() + (data.expires_in || 3600) * 1000,
@@ -48,7 +49,7 @@
     if (!session) throw new Error('Бұлтқа кірілмеген');
     if (session.expires_at - Date.now() > 60000) return;
     try {
-      saveSession(fromAuthResponse(await authRequest('token?grant_type=refresh_token', { refresh_token: session.refresh_token })));
+      saveSession(fromAuthResponse(await authRequest('token?grant_type=refresh_token', { refresh_token: session.refresh_token }), session.username || ''));
     } catch (error) {
       saveSession(null);
       throw error;
@@ -67,14 +68,16 @@
   }
 
   async function signUp(username, password, displayName) {
+    saveSession(null);
     const data = await authRequest('signup', { email: emailFor(username), password, data: { username, display_name: displayName } });
     if (!data.access_token) throw new Error('Supabase-те «Confirm email» өшірілмеген');
-    saveSession(fromAuthResponse(data));
-    await api('profiles', { method: 'POST', body: { id: session.user_id, username: username.toLowerCase(), display_name: displayName }, prefer: 'resolution=merge-duplicates' });
+    saveSession(fromAuthResponse(data, username));
+    await api('profiles', { method: 'POST', body: { id: session.user_id, username: username.toLowerCase(), display_name: displayName } });
   }
 
   async function signIn(username, password) {
-    saveSession(fromAuthResponse(await authRequest('token?grant_type=password', { email: emailFor(username), password })));
+    saveSession(null);
+    saveSession(fromAuthResponse(await authRequest('token?grant_type=password', { email: emailFor(username), password }), username));
   }
 
   // Бар болса кіреді, жоқ болса тіркейді (ескі жергілікті аккаунттарды бұлтқа көшіру үшін).
@@ -141,6 +144,8 @@
 
   window.FinPathCloud = Object.freeze({
     isConnected: () => Boolean(session),
+    // Сессия тек өз логині үшін жарамды: басқа адамның атынан жазуға жол бермейміз.
+    isConnectedAs: (username) => Boolean(session && username && session.username === String(username).toLowerCase()),
     connect,
     signIn,
     signOut: () => saveSession(null),
