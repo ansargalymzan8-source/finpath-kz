@@ -2127,7 +2127,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateRegistrationUI() {
-    signupStatus.textContent = `Аккаунт: ${localProfile.username}`;
+    signupStatus.replaceChildren(avatarElement('topbar-avatar'), document.createTextNode(`Аккаунт: ${localProfile.username}`));
     signupStatus.hidden = false;
     signupOpenButton.hidden = true;
     accountLogoutButton.hidden = false;
@@ -4778,6 +4778,71 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
   }
 
+  // ---------- Профиль суреті ----------
+  const avatarStorageKey = 'finpath-avatar-v1';
+  const AVATAR_SIZE = 256;
+  const AVATAR_MAX_BYTES = 8 * 1024 * 1024;
+  const AVATAR_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
+
+  function readAvatar() {
+    if (!localProfile) return null;
+    try {
+      const value = window.localStorage.getItem(getUserStorageKey(avatarStorageKey));
+      // Тек өзіміз жасаған data:image URL қабылданады.
+      return value && /^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(value) ? value : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async function saveAvatarFromFile(file) {
+    if (!AVATAR_TYPES.includes(file.type)) throw new Error(tl('Тек PNG, JPEG, WebP немесе GIF сурет таңдаңыз.', 'Выберите изображение PNG, JPEG, WebP или GIF.', 'Choose a PNG, JPEG, WebP or GIF image.'));
+    if (file.size > AVATAR_MAX_BYTES) throw new Error(tl('Сурет 8 МБ-тан аспауы керек.', 'Изображение должно быть не больше 8 МБ.', 'The image must be 8 MB or smaller.'));
+    let bitmap;
+    try {
+      bitmap = await createImageBitmap(file);
+    } catch {
+      throw new Error(tl('Бұл файлды сурет ретінде ашу мүмкін болмады.', 'Не удалось открыть файл как изображение.', 'This file could not be opened as an image.'));
+    }
+    // Ортасынан шаршы кесіп, қайта саламыз: метадеректер (мысалы, GPS) жойылады.
+    const side = Math.min(bitmap.width, bitmap.height);
+    const canvas = document.createElement('canvas');
+    canvas.width = AVATAR_SIZE;
+    canvas.height = AVATAR_SIZE;
+    const context = canvas.getContext('2d');
+    context.imageSmoothingQuality = 'high';
+    context.drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, AVATAR_SIZE, AVATAR_SIZE);
+    bitmap.close?.();
+    let dataUrl = canvas.toDataURL('image/webp', 0.85);
+    if (!dataUrl.startsWith('data:image/webp')) dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+    try {
+      window.localStorage.setItem(getUserStorageKey(avatarStorageKey), dataUrl);
+    } catch {
+      throw new Error(tl('Браузер жадында орын жетпеді.', 'В памяти браузера не хватило места.', 'There is not enough browser storage.'));
+    }
+  }
+
+  function avatarElement(className) {
+    const photo = readAvatar();
+    const initials = (localProfile.name || localProfile.username).split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join('');
+    return acEl('span', { class: className, 'aria-hidden': 'true' }, photo ? acEl('img', { src: photo, alt: '' }) : initials);
+  }
+
+  document.querySelector('#pf-avatar-input').addEventListener('change', async (event) => {
+    const file = event.target.files && event.target.files[0];
+    event.target.value = '';
+    if (!file || !localProfile) return;
+    const status = document.querySelector('#pf-avatar-status');
+    try {
+      await saveAvatarFromFile(file);
+      renderProfile();
+      updateRegistrationUI();
+      document.querySelector('#pf-avatar-status').textContent = tl('Сурет сақталды.', 'Фото сохранено.', 'Photo saved.');
+    } catch (error) {
+      (document.querySelector('#pf-avatar-status') || status).textContent = error.message;
+    }
+  });
+
   function renderProfile() {
     if (!localProfile) return;
     const icon = (name, size = 20) => window.FinPathIcons.icon(name, { size });
@@ -4788,8 +4853,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const share = nextLevel ? (xp - level.xp) / (nextLevel.xp - level.xp) : 1;
     const initials = (localProfile.name || localProfile.username).split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join('');
 
+    const hasPhoto = Boolean(readAvatar());
+    const avatarButton = acEl('button', {
+      type: 'button',
+      class: 'pf-avatar',
+      'aria-label': tl('Профиль суретін өзгерту', 'Изменить фото профиля', 'Change profile photo'),
+      title: tl('Суретті өзгерту', 'Изменить фото', 'Change photo'),
+      onclick: () => document.querySelector('#pf-avatar-input').click()
+    }, hasPhoto ? acEl('img', { src: readAvatar(), alt: '' }) : initials, acEl('span', { class: 'pf-avatar-edit', 'aria-hidden': 'true' }, icon('camera', 22)));
+    const avatarActions = acEl('div', { class: 'pf-avatar-actions' },
+      acEl('button', { type: 'button', class: 'pf-link', onclick: () => document.querySelector('#pf-avatar-input').click() }, hasPhoto ? tl('Суретті өзгерту', 'Изменить фото', 'Change photo') : tl('Сурет қою', 'Добавить фото', 'Add a photo')),
+      hasPhoto ? acEl('button', { type: 'button', class: 'pf-link', onclick: () => {
+        window.localStorage.removeItem(getUserStorageKey(avatarStorageKey));
+        renderProfile();
+        updateRegistrationUI();
+      } }, tl('Алып тастау', 'Удалить', 'Remove')) : null,
+      acEl('span', { id: 'pf-avatar-status', role: 'status' }));
     document.querySelector('#pf-hero').replaceChildren(
-      acEl('span', { class: 'pf-avatar', 'aria-hidden': 'true' }, initials),
+      acEl('div', { class: 'pf-avatar-wrap' }, avatarButton, avatarActions),
       acEl('div', { class: 'pf-hero-copy' },
         acEl('h1', {}, localProfile.name || localProfile.username),
         acEl('p', {}, `@${localProfile.username}`),
