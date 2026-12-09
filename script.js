@@ -2026,6 +2026,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (!Number.isFinite(usdKztRate) || usdKztRate <= 0) throw new Error('USD/KZT нақты бағамы әлі жүктелмеді.');
     status.textContent = `${asset.name} бойынша тарихи бағалар жүктелуде...`;
+    if (!marketApiAvailable) throw new Error('Нарық деректері тек жергілікті серверде қолжетімді (npm start).');
     const response = await fetch(`/api/market?symbol=${encodeURIComponent(asset.yahooSymbol)}&range=10y&interval=1mo`, { cache: 'no-store' });
     if (response.status === 404) throw new Error('Нарық деректері тек жергілікті серверде қолжетімді (npm start).');
     if (!response.ok) throw new Error('Тарихи нарық деректері алынбады.');
@@ -2987,7 +2988,11 @@ document.addEventListener('DOMContentLoaded', () => {
     tradingViewFallbackTimer = window.setTimeout(showFallback, 8000);
   }
 
+  // GitHub Pages сияқты статикалық хостингте /api/market жоқ: сұрауды мүлдем жібермейміз.
+  const marketApiAvailable = !/\.github\.io$/i.test(window.location.hostname) && window.location.protocol !== 'file:';
+
   async function loadHistoricalData(asset) {
+    if (!marketApiAvailable) throw new Error('Нарық деректері тек жергілікті серверде қолжетімді (npm start).');
     if (historicalDataCache.has(asset.yahooSymbol)) return historicalDataCache.get(asset.yahooSymbol);
     const request = (async () => {
       const baseUrl = `/api/market?symbol=${encodeURIComponent(asset.yahooSymbol)}`;
