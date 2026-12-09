@@ -13277,3 +13277,7 @@ html[data-theme="dark"] .academy-daily-card {
   border-color: var(--fp-line);
   background: var(--fp-surface);
 }
+
+.main-panel .academy-course-card .academy-course-copy > p {
+  color: var(--fp-muted);
+}
