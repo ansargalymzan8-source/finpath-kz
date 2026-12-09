@@ -5710,7 +5710,7 @@ document.addEventListener('DOMContentLoaded', () => {
         status.classList.remove('is-error', 'is-success');
         try {
           const joined = await cloud().joinClass(input.value);
-          if (!joined) throw new Error('табылмады');
+          if (!joined || !joined.id) throw new Error('табылмады');
           status.textContent = `«${joined.name}» сыныбына қосылдыңыз.`;
           status.classList.add('is-success');
           input.value = '';
