@@ -1149,7 +1149,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'NVIDIA логотипі': ['Логотип NVIDIA', 'NVIDIA logo'],
     'Apple компаниясының логотипі': ['Логотип Apple', 'Apple company logo']
   };
-  const allPhraseTranslations = { ...phraseTranslations, ...lessonPhraseTranslations };
+  const allPhraseTranslations = { ...phraseTranslations, ...lessonPhraseTranslations, ...(window.FinPathI18nExtra || {}) };
   let uiPreferences = { language: 'kk', theme: 'light' };
   const phraseAliases = new Map();
   const i18nPhraseKeys = new Map();
@@ -1181,8 +1181,42 @@ document.addEventListener('DOMContentLoaded', () => {
     if (translationKey) return translations[language][translationKey] || value;
     return localizeDynamicPhrase(value, language);
   }
+  // Сандары бар қосымша мәтіндер: [үлгі, орысша, ағылшынша]. $1, $2... орнына табылған бөліктер қойылады.
+  const extraDynamicPatterns = [
+    [/^Сұрақ (\d+) \/ (\d+)$/, 'Вопрос $1 / $2', 'Question $1 / $2'],
+    [/^Ең жақсы нәтиже: (.+)$/, 'Лучший результат: $1', 'Best result: $1'],
+    [/^Жаңартылды: (.+)$/, 'Обновлено: $1', 'Updated: $1'],
+    [/^Ұлттық банктің ресми бағамы \((.+)\)\.$/, 'Официальный курс Нацбанка ($1).', 'Official National Bank rate ($1).'],
+    [/^Қазіргі баға: (\S+) \((.+)\)\. Сома осы бағамен (.+) санына айналады, ал құны баға өзгерген сайын өзгереді\.$/, 'Текущая цена: $1 ($2). Сумма по этой цене переводится в количество, а стоимость меняется вместе с ценой.', 'Current price: $1 ($2). The amount is converted into units at this price, and its value changes with the price.'],
+    [/^(.+) · портфельдің (.+)$/, '$1 · $2 портфеля', '$1 · $2 of portfolio'],
+    [/^(.+) жылдық модель · ай сайын салым және капиталдандыру$/, 'Модель $1 годовых · ежемесячный взнос и капитализация', '$1 annual model · monthly deposits and compounding'],
+    [/^(\d+)-жыл · номинал: (.+) · нақты құн: (.+)$/, '$1-й год · номинал: $2 · реальная стоимость: $3', 'Year $1 · nominal: $2 · real value: $3'],
+    [/^(\d+)-бағыт ·$/, 'Направление $1 ·', 'Track $1 ·'],
+    [/^(\d+) жыл · (.+) бастапқы сома · айына (.+) · енгізілген кіріс (.+) · құбылмалылық (.+)$/, '$1 лет · начальная сумма $2 · в месяц $3 · доходность $4 · волатильность $5', '$1 years · starting amount $2 · $3 a month · return $4 · volatility $5'],
+    [/^Өз салымыңыз: (.+)$/, 'Ваши взносы: $1', 'Your contributions: $1'],
+    [/^Сіз енгізген (.+) мөлшерлемесімен$/, 'С вашей инфляцией $1', 'At your $1 inflation rate'],
+    [/^Мақсатқа жеткен сынақ үлесі: (.+)$/, 'Доля прогонов, достигших цели: $1', 'Share of runs reaching the goal: $1'],
+    [/^(\d+) жыл ішіндегі модельдік сценарийлердің капитал өзгерісі$/, 'Изменение капитала в модельных сценариях за $1 лет', 'Capital change across model scenarios over $1 years'],
+    [/^Төмен сценарий · (.+)$/, 'Низкий сценарий · $1', 'Low scenario · $1'],
+    [/^Жоғары сценарий · (.+)$/, 'Высокий сценарий · $1', 'High scenario · $1'],
+    [/^Енгізген резервіңіз: (.+)\. Бұл модель оның сізге жеткілікті екенін бағаламайды\.$/, 'Ваш резерв: $1. Модель не оценивает, достаточно ли его.', 'Your reserve: $1. The model does not judge whether it is enough.'],
+    [/^Кіріс өсімін есептемейтін қарапайым салыстыруда мақсатқа жету үшін айына (.+) бөлу қажет болар еді\. Бұл енгізген сомаңыздан (.+) жоғары; (.+)$/, 'Без учёта доходности для цели пришлось бы откладывать $1 в месяц. Это на $2 больше вашей суммы; сравните срок, сумму цели и месячный бюджет.', 'Ignoring returns, you would need to save $1 a month. That is $2 more than your amount; compare the term, goal and monthly budget.'],
+    [/^Кіріс пен инфляцияны есептемейтін қарапайым салыстыруда айына (.+) бөлу (.+) мөлшеріндегі межеден жоғары\. Бұл мақсатқа жетуге кепіл емес\.$/, 'Без учёта доходности и инфляции откладывать $1 в месяц — выше порога $2. Это не гарантирует достижение цели.', 'Ignoring returns and inflation, saving $1 a month is above the $2 threshold. This does not guarantee reaching the goal.'],
+    [/^(.+) — сіз енгізген жалпы ақша; базалық модельдегі сома (.+)\. Бүгінгі сатып алу қабілеті инфляция болжамымен (.+) шамасында\.$/, '$1 — всего внесено вами; в базовой модели сумма $2. В сегодняшних деньгах с учётом инфляции это около $3.', '$1 is what you put in; the base model gives $2. In today\'s money, after inflation, that is about $3.'],
+    [/^Симуляциядағы 5–95 процентиль аралығы (.+) мен (.+) аралығында, ал мақсат сомасына жеткен сынақ үлесі (.+) болды\. Бұл тек модель ішіндегі нәтиже\.$/, 'В симуляции диапазон 5–95 перцентилей — от $1 до $2, а доля прогонов, достигших цели, — $3. Это результат только внутри модели.', 'In the simulation the 5–95 percentile range is $1 to $2, and $3 of runs reached the goal. This is a result inside the model only.'],
+    [/^(\d+) жылға (.+) сценарий есептелді\. Мақсат: (.+)\. Нәтиже ықтимал сценарийлерді көрсетеді, кепілдік емес\.$/, 'Рассчитано $2 сценариев на $1 лет. Цель: $3. Результат показывает возможные сценарии, а не гарантию.', '$2 scenarios calculated for $1 years. Goal: $3. The result shows possible scenarios, not a guarantee.']
+  ];
+  function localizeExtraPattern(value, language) {
+    for (const [pattern, ru, en] of extraDynamicPatterns) {
+      const match = value.match(pattern);
+      if (match) return (language === 'ru' ? ru : en).replace(/\$(\d)/g, (_, n) => match[Number(n)]);
+    }
+    return null;
+  }
   function localizeDynamicPhrase(value, language) {
     if (language === 'kk') return value;
+    const extra = localizeExtraPattern(value, language);
+    if (extra !== null) return extra;
     const patterns = language === 'ru'
       ? [
         [/^(\d+) \/ (\d+) сабақ$/, (_, done, total) => `${done} / ${total} уроков`],
@@ -1191,7 +1225,7 @@ document.addEventListener('DOMContentLoaded', () => {
         [/^Өз салымы: (.+)$/, (_, amount) => `Внесено: ${amount}`],
         [/^Өсім: (.+)$/, (_, amount) => `Прирост: ${amount}`],
         [/^Өзгеріс: (.+)$/, (_, amount) => `Изменение: ${amount}`],
-        [/^Мақсат: (.+)$/, (_, amount) => `Цель: ${amount}`],
+        [/^Мақсат: (.+)$/, (_, amount) => `Цель: ${localizePhrase(amount, language)}`],
         [/^Қалды: (.+)$/, (_, amount) => `Осталось: ${amount}`],
         [/^(\d+) сценарий$/, (_, count) => `${count} сценариев`],
         [/^Сәлем, (.+)!$/, (_, name) => `Здравствуйте, ${name}!`],
@@ -1207,7 +1241,7 @@ document.addEventListener('DOMContentLoaded', () => {
         [/^Бұл сабақта: (.+)$/, (_, topics) => `В этом уроке: ${topics.split(' · ').map((topic) => localizePhrase(topic, language)).join(' · ')}`],
         [/^Келесі сабақ: (.+) →$/, (_, title) => `Следующий урок: ${localizePhrase(title, language)} →`],
         [/^(\d+)-жыл: номинал (.+), сатып алу қабілеті (.+)$/, (_, year, nominal, real) => `${year}-й год: номинальная сумма ${nominal}, покупательная способность ${real}`],
-        [/^(.+) мақсаты$/, (_, goal) => `Цель: ${goal}`],
+        [/^(.+) мақсаты$/, (_, goal) => `Цель: ${localizePhrase(goal, language)}`],
         [/^Салынғаны (.+) · (.+)$/, (_, usd, kzt) => `Вложено ${usd} · ${localizePhrase(kzt, language)}`],
         [/^(.+) · Портфеліңізде бар$/, (_, meta) => `${meta} · Есть в вашем портфеле`],
         [/^Дереккөз: (.+) · Yahoo Finance арқылы ↗$/, (_, source) => `Источник: ${source} · через Yahoo Finance ↗`],
@@ -1235,7 +1269,7 @@ document.addEventListener('DOMContentLoaded', () => {
         [/^Өз салымы: (.+)$/, (_, amount) => `Contributed: ${amount}`],
         [/^Өсім: (.+)$/, (_, amount) => `Growth: ${amount}`],
         [/^Өзгеріс: (.+)$/, (_, amount) => `Change: ${amount}`],
-        [/^Мақсат: (.+)$/, (_, amount) => `Goal: ${amount}`],
+        [/^Мақсат: (.+)$/, (_, amount) => `Goal: ${localizePhrase(amount, language)}`],
         [/^Қалды: (.+)$/, (_, amount) => `Remaining: ${amount}`],
         [/^(\d+) сценарий$/, (_, count) => `${count} scenarios`],
         [/^Сәлем, (.+)!$/, (_, name) => `Hello, ${name}!`],
@@ -1251,7 +1285,7 @@ document.addEventListener('DOMContentLoaded', () => {
         [/^Бұл сабақта: (.+)$/, (_, topics) => `In this lesson: ${topics.split(' · ').map((topic) => localizePhrase(topic, language)).join(' · ')}`],
         [/^Келесі сабақ: (.+) →$/, (_, title) => `Next lesson: ${localizePhrase(title, language)} →`],
         [/^(\d+)-жыл: номинал (.+), сатып алу қабілеті (.+)$/, (_, year, nominal, real) => `Year ${year}: nominal value ${nominal}, purchasing power ${real}`],
-        [/^(.+) мақсаты$/, (_, goal) => `${goal} goal`],
+        [/^(.+) мақсаты$/, (_, goal) => `Goal: ${localizePhrase(goal, language)}`],
         [/^Салынғаны (.+) · (.+)$/, (_, usd, kzt) => `Invested ${usd} · ${localizePhrase(kzt, language)}`],
         [/^(.+) · Портфеліңізде бар$/, (_, meta) => `${meta} · In your portfolio`],
         [/^Дереккөз: (.+) · Yahoo Finance арқылы ↗$/, (_, source) => `Source: ${source} · via Yahoo Finance ↗`],
@@ -2801,8 +2835,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function drawLiveNews() {
     const items = (liveNews && Array.isArray(liveNews.items)) ? liveNews.items : [];
     const language = uiPreferences.language;
-    // Таңдалған тілдегі жаңалықтар алдымен, қалған тілдер астында.
-    const pool = [...items.filter((item) => item.lang === language), ...items.filter((item) => item.lang !== language)];
+    // Тек таңдалған тілдегі жаңалықтар (ол тілде жоқ болса ғана бәрі).
+    const inLanguage = items.filter((item) => item.lang === language);
+    const pool = inLanguage.length ? inLanguage : items;
     const updated = liveNews ? `Жаңартылды: ${formatDate(new Date(liveNews.updatedAt))}` : 'Жаңалықтар жүктелмеді';
     const updatedLabel = document.querySelector('#live-news-updated');
     if (updatedLabel) updatedLabel.textContent = updated;

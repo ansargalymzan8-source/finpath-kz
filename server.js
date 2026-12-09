@@ -23,6 +23,7 @@ const publicFiles = new Map([
   ['/budget-game.js', 'text/javascript; charset=utf-8'],
   ['/academy-quizzes.js', 'text/javascript; charset=utf-8'],
   ['/icons.js', 'text/javascript; charset=utf-8'],
+  ['/i18n-extra.js', 'text/javascript; charset=utf-8'],
   ['/daily-course.js', 'text/javascript; charset=utf-8'],
   ['/certificate.js', 'text/javascript; charset=utf-8'],
   ['/cloud.js', 'text/javascript; charset=utf-8']
