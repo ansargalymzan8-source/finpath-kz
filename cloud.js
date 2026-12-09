@@ -134,7 +134,7 @@
   }
 
   async function roster(classId) {
-    return api(`class_members?class_id=eq.${classId}&select=joined_at,student:profiles(id,username,display_name,progress(xp,modules_done,stars,daily_done,game_best,updated_at))`);
+    return api(`class_members?class_id=eq.${classId}&select=joined_at,student:profiles(id,username,display_name,progress(xp,modules_done,stars,daily_done,game_best,updated_at,data))`);
   }
 
   async function deleteMe() {
@@ -160,6 +160,10 @@
     deleteClass: (classId) => api(`classes?id=eq.${classId}`, { method: 'DELETE' }),
     myClasses,
     roster,
+    sendMessage: (classId, recipientId, body) => api('messages', { method: 'POST', body: { class_id: classId, sender_id: session.user_id, recipient_id: recipientId, body } }),
+    sentMessages: (recipientId) => api(`messages?recipient_id=eq.${recipientId}&sender_id=eq.${session.user_id}&select=id,body,created_at,read_at&order=created_at.desc&limit=20`),
+    inbox: () => api(`messages?recipient_id=eq.${session.user_id}&select=id,body,created_at,read_at&order=created_at.desc&limit=20`),
+    markRead: (id) => api(`messages?id=eq.${id}`, { method: 'PATCH', body: { read_at: new Date().toISOString() } }),
     deleteMe,
     userId: () => session && session.user_id
   });

@@ -13557,3 +13557,275 @@ html[data-theme="dark"] .news-visual-fallback span {
 @media (max-width: 620px) {
   .welcome-roles { grid-template-columns: 1fr; }
 }
+
+/* ===================== Мұғалім рөлі: тек қажетті бөлімдер ===================== */
+body.role-teacher :is(
+  .nav-item[data-page="ai"], #assistant-tabs, .dash-hero p, .dash-next, .dash-tiles,
+  #dashboard-onboarding, #dash-holdings-section, #dash-market-section, #student-messages,
+  #pf-stats, .pf-section:has(#pf-badges), .pf-level, .pf-level-track
+) {
+  display: none !important;
+}
+
+body.role-teacher .nav-item[data-page="assistant"] span[data-i18n] {
+  font-size: 0;
+}
+
+body.role-teacher .nav-item[data-page="assistant"] span[data-i18n]::after {
+  content: "Сыныптар";
+  font-size: 1rem;
+}
+
+body.role-teacher .dash-hero {
+  grid-template-columns: 1fr;
+  padding-bottom: 0;
+}
+
+.tp-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--fp-line);
+  border-radius: var(--fp-radius);
+}
+
+.tp-stat {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+}
+
+.tp-stat + .tp-stat {
+  border-left: 1px solid var(--fp-line);
+}
+
+.tp-stat strong {
+  color: var(--fp-ink);
+  font-family: var(--fp-font-display);
+  font-size: 1.4rem;
+}
+
+.tp-stat small,
+.tp-hint,
+.tp-meta {
+  color: var(--fp-muted);
+}
+
+.tp-overview {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 16px;
+}
+
+.tp-overview section {
+  padding: 16px;
+  border-radius: var(--fp-radius);
+  background: var(--fp-surface-2);
+}
+
+.main-panel .tp-overview h3,
+.main-panel .tp-sub,
+.main-panel .tp-detail h3,
+.main-panel .tp-message-form h4,
+.main-panel .student-messages h2 {
+  margin: 0 0 10px;
+  color: var(--fp-ink);
+  font-size: 1.05rem;
+}
+
+.tp-insights {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tp-insights li {
+  padding: 8px 12px;
+  border-left: 4px solid var(--fp-muted);
+  border-radius: 8px;
+  background: var(--fp-surface);
+  color: var(--fp-text);
+  line-height: 1.45;
+}
+
+.tp-insights .is-warn { border-left-color: var(--fp-marker); }
+.tp-insights .is-good { border-left-color: var(--fp-green); }
+.tp-insights .is-info { border-left-color: var(--fp-focus); }
+
+.tp-dist {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  align-items: end;
+  gap: 6px;
+  height: 150px;
+}
+
+.tp-dist-col {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: end;
+  justify-items: center;
+  height: 100%;
+}
+
+.tp-dist-col i {
+  width: 100%;
+  min-height: 3px;
+  border-radius: 6px 6px 0 0;
+  background: var(--fp-green);
+}
+
+.tp-dist-val,
+.tp-dist-col small {
+  color: var(--fp-muted);
+  font-size: .78rem;
+}
+
+.tp-sub {
+  margin-top: 6px !important;
+}
+
+.tp-hint {
+  margin: -6px 0 0;
+  font-size: .88rem;
+}
+
+.tp-row {
+  cursor: pointer;
+}
+
+.tp-row:hover,
+.tp-row:focus-visible {
+  background: var(--fp-surface-2);
+}
+
+.tp-flag {
+  display: inline-block;
+  max-width: 260px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: .8rem;
+  line-height: 1.35;
+}
+
+.tp-flag.is-warn { background: rgba(245, 197, 66, .22); color: var(--fp-text); }
+.tp-flag.is-good { background: rgba(14, 138, 100, .14); color: var(--fp-green-strong); }
+
+.tp-refresh {
+  margin-left: auto;
+}
+
+.tp-detail {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border: 2px solid var(--fp-green);
+  border-radius: var(--fp-radius-lg);
+  scroll-margin-top: 100px;
+}
+
+.tp-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tp-ok {
+  color: var(--fp-green-strong);
+  font-weight: 700;
+}
+
+.tp-daily {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tp-daily span {
+  padding: 6px 12px;
+  border: 1px solid var(--fp-line);
+  border-radius: 999px;
+  color: var(--fp-muted);
+  font-size: .86rem;
+}
+
+.tp-daily .is-done {
+  border-color: var(--fp-green);
+  color: var(--fp-green-strong);
+  font-weight: 600;
+}
+
+.tp-meta {
+  margin: 0;
+}
+
+.tp-message-form {
+  display: grid;
+  gap: 8px;
+}
+
+.tp-message-form textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--fp-line);
+  border-radius: var(--fp-radius-sm);
+  background: var(--fp-paper);
+  color: var(--fp-text);
+  font: inherit;
+  resize: vertical;
+}
+
+.tp-message-form button {
+  justify-self: start;
+}
+
+.tp-messages {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tp-messages li {
+  padding: 10px 14px;
+  border-radius: var(--fp-radius);
+  background: var(--fp-surface-2);
+}
+
+.tp-messages p {
+  margin: 0 0 4px;
+  color: var(--fp-text);
+  white-space: pre-wrap;
+}
+
+.tp-messages small {
+  color: var(--fp-muted);
+}
+
+.tp-messages .is-new {
+  border-left: 4px solid var(--fp-marker);
+}
+
+.student-messages {
+  margin-bottom: 22px;
+  padding: 18px 20px;
+  border: 1px solid var(--fp-line);
+  border-left: 6px solid var(--fp-marker);
+  border-radius: var(--fp-radius-lg);
+  background: var(--fp-surface);
+}
+
+html[data-theme="dark"] .main-panel .student-messages {
+  border-color: var(--fp-line);
+  border-left-color: var(--fp-marker);
+  background: var(--fp-surface);
+}
+
+@media (max-width: 900px) {
+  .tp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tp-stat + .tp-stat { border-left: 0; }
+  .tp-stat { border-bottom: 1px solid var(--fp-line); }
+  .tp-overview { grid-template-columns: 1fr; }
+}

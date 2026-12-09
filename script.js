@@ -3857,6 +3857,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderDashboardLearning() {
+    applyRoleLayout();
     const next = document.querySelector('#dash-next');
     if (!next || !localProfile) return;
     const xp = academyTotalXp();
@@ -4764,7 +4765,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (tab === 'broker') renderPortfolio();
     if (tab === 'goals') renderGoals();
     if (tab === 'news') renderNews();
-    if (tab === 'home') renderTeacherPanel();
+    if (tab === 'home') {
+      renderTeacherPanel();
+      renderStudentMessages();
+    }
     finishPageNavigation();
   }
 
@@ -5529,6 +5533,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (cloud()) cloud().signOut();
       cloudProfile = null;
       localProfile = null;
+      document.body.classList.remove('role-teacher');
       loadedUserStorageKey = null;
       appShell.hidden = true;
       welcomeScreen.hidden = false;
@@ -5611,6 +5616,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     renderClassSection();
     renderTeacherPanel();
+    renderStudentMessages();
   }
 
   async function connectCloud(username, password, displayName, { throwErrors = false } = {}) {
@@ -5768,13 +5774,150 @@ document.addEventListener('DOMContentLoaded', () => {
       list);
   }
 
+  // ---------- Мұғалім кабинеті ----------
   let teacherSelectedClass = null;
+  let teacherSelectedStudent = null;
+  const DAILY_TITLES = ['Бюджет', 'Банк және карта', 'Несие', 'Салық және зейнетақы', 'Сақтандыру', 'Алаяқтық'];
+  const DAY_MS = 24 * 60 * 60 * 1000;
+
+  function applyRoleLayout() {
+    document.body.classList.toggle('role-teacher', Boolean(localProfile) && accountRole() === 'teacher');
+  }
+
+  function studentSnapshot(row) {
+    const student = row.student || {};
+    const progress = (Array.isArray(student.progress) ? student.progress[0] : student.progress) || {};
+    const data = progress.data || {};
+    const lessons = (data.academy && data.academy.lessons) || {};
+    return { student, progress, lessons, daily: data.daily || {}, lastActive: progress.updated_at || row.joined_at };
+  }
+
+  // Ережелерге негізделген талдау: оқушының сайттағы әрекеттерінен шығады.
+  function studentInsights(snap) {
+    const insights = [];
+    const { progress, lessons } = snap;
+    const idle = snap.lastActive ? (Date.now() - new Date(snap.lastActive).getTime()) / DAY_MS : 0;
+    if (!progress.xp) insights.push({ level: 'warn', text: 'Әлі оқуды бастамаған' });
+    else if (idle >= 7) insights.push({ level: 'warn', text: `${Math.floor(idle)} күннен бері белсенділік жоқ` });
+    investmentLessons.forEach((lesson, index) => {
+      const item = lessons[lesson.id];
+      if (!item) return;
+      if (!item.passed && item.best > 0 && item.best < ACADEMY_PASS_SCORE) {
+        insights.push({ level: 'warn', text: `${index + 1}-модуль квизінде қиналып жүр (ең жақсысы ${item.best}/5)` });
+      } else if (!item.passed && item.watched > 0 && item.watched < ACADEMY_VIDEO_REQUIRED) {
+        insights.push({ level: 'info', text: `${index + 1}-модуль видеосын ${Math.round(item.watched * 100)}% көріп тоқтаған` });
+      }
+    });
+    if ((progress.modules_done || 0) >= 7) insights.push({ level: 'good', text: 'Инвестиция курсын толық аяқтады' });
+    else if ((progress.stars || 0) >= 12) insights.push({ level: 'good', text: 'Квиздерді жоғары нәтижемен тапсырып жүр' });
+    if ((progress.daily_done || 0) >= 6) insights.push({ level: 'good', text: '«Күнделікті қаржы» курсын аяқтады' });
+    return insights;
+  }
+
+  function classInsights(snaps) {
+    const result = [];
+    if (!snaps.length) return result;
+    const inactive = snaps.filter((snap) => !snap.progress.xp || (Date.now() - new Date(snap.lastActive).getTime()) / DAY_MS >= 7).length;
+    if (inactive) result.push({ level: 'warn', text: `${inactive} оқушы бір аптадан бері оқымаған немесе әлі бастамаған` });
+    let hardest = null;
+    investmentLessons.forEach((lesson, index) => {
+      const struggling = snaps.filter((snap) => {
+        const item = snap.lessons[lesson.id];
+        return item && !item.passed && item.best > 0 && item.best < ACADEMY_PASS_SCORE;
+      }).length;
+      if (struggling && (!hardest || struggling > hardest.count)) hardest = { index, count: struggling, title: lesson.title };
+    });
+    if (hardest) result.push({ level: 'warn', text: `${hardest.index + 1}-модуль («${hardest.title}») ең қиын: ${hardest.count} оқушы квизден өте алмай жүр. Сабақта бірге талдаған дұрыс.` });
+    const leaders = snaps.filter((snap) => (snap.progress.modules_done || 0) >= 5).length;
+    if (leaders) result.push({ level: 'good', text: `${leaders} оқушы курстың көп бөлігін өтті: оларды көмекші ретінде тартуға болады` });
+    if (!result.length) result.push({ level: 'good', text: 'Сынып біркелкі алға жылжып келеді' });
+    return result;
+  }
+
+  const insightList = (items) => acEl('ul', { class: 'tp-insights' }, items.map((item) => acEl('li', { class: `is-${item.level}` }, item.text)));
+
+  function moduleDistribution(snaps) {
+    const counts = Array.from({ length: investmentLessons.length + 1 }, () => 0);
+    snaps.forEach((snap) => { counts[Math.min(snap.progress.modules_done || 0, investmentLessons.length)] += 1; });
+    const max = Math.max(1, ...counts);
+    return acEl('div', { class: 'tp-dist', role: 'img', 'aria-label': 'Аяқталған модульдер бойынша оқушылар саны' },
+      counts.map((count, done) => acEl('div', { class: 'tp-dist-col' },
+        acEl('span', { class: 'tp-dist-val' }, String(count)),
+        acEl('i', { style: `height:${(count / max) * 100}%` }),
+        acEl('small', {}, String(done)))));
+  }
+
+  async function renderStudentDetail(container, snap, classId) {
+    const { student, progress, lessons, daily } = snap;
+    const moduleRows = investmentLessons.map((lesson, index) => {
+      const item = lessons[lesson.id] || {};
+      const status = item.passed ? 'Өтті' : item.best ? 'Квизде' : item.theory ? 'Теорияда' : item.watched ? 'Видеода' : '—';
+      return acEl('tr', {},
+        acEl('th', { scope: 'row' }, `${index + 1}. ${lesson.title}`),
+        acEl('td', {}, item.watched ? `${Math.round(item.watched * 100)}%` : '—'),
+        acEl('td', {}, item.theory ? '✓' : '—'),
+        acEl('td', {}, item.best ? `${item.best}/5` : '—'),
+        acEl('td', { class: item.passed ? 'tp-ok' : '' }, status));
+    });
+    const messageInput = acEl('textarea', { rows: '3', maxlength: '1000', placeholder: 'Мысалы: 3-модульдің теориясын қайта оқып шық, сосын квизді тапсыр.', 'aria-label': 'Хабар мәтіні' });
+    const messageStatus = acEl('p', { class: 'profile-status', role: 'status' });
+    const history = acEl('ul', { class: 'tp-messages' });
+    const loadHistory = async () => {
+      const items = await cloud().sentMessages(student.id).catch(() => null);
+      if (!items) {
+        history.replaceChildren(acEl('li', { class: 'tp-empty' }, 'Хабарлар қолжетімсіз: Supabase-те migration-002 іске қосылуы керек.'));
+        return;
+      }
+      history.replaceChildren(...(items.length ? items.map((item) => acEl('li', {},
+        acEl('p', {}, item.body),
+        acEl('small', {}, `${cloudDate(item.created_at)} · ${item.read_at ? 'оқылды' : 'әлі оқылмаған'}`))) : [acEl('li', { class: 'tp-empty' }, 'Әзірге хабар жіберілмеген.')]));
+    };
+    container.replaceChildren(
+      acEl('div', { class: 'tp-detail-head' },
+        acEl('h3', {}, student.display_name || student.username),
+        acEl('button', { type: 'button', class: 'pf-link-dark', onclick: () => { teacherSelectedStudent = null; container.replaceChildren(); container.hidden = true; } }, 'Жабу ×')),
+      insightList(studentInsights(snap).length ? studentInsights(snap) : [{ level: 'good', text: 'Ерекше белгі жоқ, қалыпты оқып жүр' }]),
+      acEl('div', { class: 'tp-table-wrap' }, acEl('table', { class: 'tp-table' },
+        acEl('thead', {}, acEl('tr', {}, ['Инвестиция модулі', 'Видео', 'Теория', 'Квиз', 'Күйі'].map((title) => acEl('th', { scope: 'col' }, title)))),
+        acEl('tbody', {}, moduleRows))),
+      acEl('div', { class: 'tp-daily' }, DAILY_TITLES.map((title, index) => {
+        const item = daily[index] || {};
+        return acEl('span', { class: item.passed ? 'is-done' : '' }, `${title}: ${item.best ? `${item.best}/5` : '—'}`);
+      })),
+      acEl('p', { class: 'tp-meta' }, `Бюджет ойыны: ${progress.game_best == null ? 'ойнамаған' : `${progress.game_best}/100`} · XP: ${progress.xp || 0} · Соңғы белсенділік: ${cloudDate(snap.lastActive)}`),
+      acEl('form', { class: 'tp-message-form', onsubmit: async (event) => {
+        event.preventDefault();
+        const body = messageInput.value.trim();
+        if (!body) return;
+        messageStatus.classList.remove('is-error', 'is-success');
+        try {
+          await cloud().sendMessage(classId, student.id, body);
+          messageInput.value = '';
+          messageStatus.textContent = 'Хабар жіберілді.';
+          messageStatus.classList.add('is-success');
+          loadHistory();
+        } catch (error) {
+          messageStatus.textContent = `Жіберу мүмкін болмады: ${error.message}`;
+          messageStatus.classList.add('is-error');
+        }
+      } }, acEl('h4', {}, 'Оқушыға хабар жазу'), messageInput, acEl('button', { type: 'submit', class: 'recalculate-button' }, 'Жіберу')),
+      messageStatus,
+      history);
+    container.hidden = false;
+    loadHistory();
+  }
+
   async function renderTeacherPanel() {
     const panel = document.querySelector('#teacher-panel');
     if (!panel) return;
+    applyRoleLayout();
     const isTeacher = Boolean(localProfile && accountRole() === 'teacher' && cloudProfile && cloudProfile.role === 'teacher' && cloud() && cloud().isConnectedAs(localProfile && localProfile.username));
-    panel.hidden = !isTeacher;
-    if (!isTeacher) return;
+    panel.hidden = !(localProfile && accountRole() === 'teacher');
+    if (!localProfile || accountRole() !== 'teacher') return;
+    if (!isTeacher) {
+      panel.replaceChildren(acEl('h2', {}, 'Сыныптар'), acEl('p', { class: 'tp-empty' }, 'Сыныптарды көру үшін аккаунтты бұлтқа қосыңыз: Профиль → Сынып бөлімінде құпиясөзді енгізіңіз.'));
+      return;
+    }
     let classes = [];
     try {
       classes = (await cloud().myClasses()).filter((item) => item.teacher_id === cloud().userId());
@@ -5785,7 +5928,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!teacherSelectedClass || !classes.some((item) => item.id === teacherSelectedClass)) teacherSelectedClass = classes[0] ? classes[0].id : null;
     const nameInput = acEl('input', { type: 'text', maxlength: '60', placeholder: 'Мысалы, 9 «А» сыныбы', required: true, 'aria-label': 'Сынып атауы' });
     const head = acEl('div', { class: 'tp-head' },
-      acEl('h2', {}, 'Мұғалім тақтасы'),
+      acEl('h2', {}, 'Сыныптар'),
       acEl('form', { class: 'tp-create', onsubmit: async (event) => {
         event.preventDefault();
         if (!nameInput.value.trim()) return;
@@ -5797,40 +5940,71 @@ document.addEventListener('DOMContentLoaded', () => {
       panel.replaceChildren(head, acEl('p', { class: 'tp-empty' }, 'Алғашқы сыныбыңызды ашыңыз. Әр сыныпқа код беріледі, оқушылар оны профильде енгізіп қосылады.'));
       return;
     }
-    const tabs = acEl('div', { class: 'tp-tabs' }, classes.map((item) => acEl('button', {
-      type: 'button',
-      class: `tp-tab${item.id === teacherSelectedClass ? ' active' : ''}`,
-      onclick: () => { teacherSelectedClass = item.id; renderTeacherPanel(); }
-    }, item.name)));
     const current = classes.find((item) => item.id === teacherSelectedClass);
-    let rows = [];
-    try {
-      rows = await cloud().roster(current.id);
-    } catch {
-      rows = [];
-    }
-    const table = acEl('table', { class: 'tp-table' },
-      acEl('thead', {}, acEl('tr', {}, ['Оқушы', 'XP', 'Инвестиция (7)', 'Жұлдыз', 'Күнделікті қаржы (6)', 'Ойын', 'Соңғы белсенділік'].map((title) => acEl('th', { scope: 'col' }, title)))),
-      acEl('tbody', {}, rows.length ? rows.map((row) => {
-        const student = row.student || {};
-        const progress = (Array.isArray(student.progress) ? student.progress[0] : student.progress) || {};
-        return acEl('tr', {},
-          acEl('th', { scope: 'row' }, acEl('strong', {}, student.display_name || '—'), acEl('small', {}, `@${student.username || ''}`)),
-          acEl('td', {}, String(progress.xp ?? 0)),
-          acEl('td', {}, acEl('span', { class: 'tp-bar' }, acEl('i', { style: `width:${((progress.modules_done || 0) / 7) * 100}%` })), ` ${progress.modules_done || 0}/7`),
-          acEl('td', {}, `${progress.stars || 0}/21`),
-          acEl('td', {}, `${progress.daily_done || 0}/6`),
-          acEl('td', {}, progress.game_best == null ? '—' : `${progress.game_best}/100`),
-          acEl('td', {}, cloudDate(progress.updated_at || row.joined_at)));
-      }) : [acEl('tr', {}, acEl('td', { colspan: '7', class: 'tp-empty' }, 'Әзірге оқушы жоқ. Төмендегі кодты оқушыларға беріңіз.'))]));
-    panel.replaceChildren(head, tabs,
+    const rows = await cloud().roster(current.id).catch(() => []);
+    const snaps = rows.map(studentSnapshot);
+    const avg = (pick) => (snaps.length ? Math.round(snaps.reduce((sum, snap) => sum + (pick(snap) || 0), 0) / snaps.length) : 0);
+    const active7 = snaps.filter((snap) => snap.progress.xp && (Date.now() - new Date(snap.lastActive).getTime()) < 7 * DAY_MS).length;
+    const finished = snaps.filter((snap) => (snap.progress.modules_done || 0) >= investmentLessons.length).length;
+    const stat = (value, label) => acEl('div', { class: 'tp-stat' }, acEl('strong', {}, value), acEl('small', {}, label));
+    const detail = acEl('div', { class: 'tp-detail', hidden: true });
+    const table = acEl('table', { class: 'tp-table tp-roster' },
+      acEl('thead', {}, acEl('tr', {}, ['Оқушы', 'XP', 'Инвестиция', 'Күнделікті қаржы', 'Ойын', 'Белсенділік', 'Белгі'].map((title) => acEl('th', { scope: 'col' }, title)))),
+      acEl('tbody', {}, snaps.length ? snaps.map((snap) => {
+        const flags = studentInsights(snap);
+        const worst = flags.find((item) => item.level === 'warn') || flags.find((item) => item.level === 'good');
+        const open = () => { teacherSelectedStudent = snap.student.id; renderStudentDetail(detail, snap, current.id); detail.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+        return acEl('tr', { class: 'tp-row', tabindex: '0', onclick: open, onkeydown: (event) => { if (event.key === 'Enter') open(); } },
+          acEl('th', { scope: 'row' }, acEl('strong', {}, snap.student.display_name || '—'), acEl('small', {}, `@${snap.student.username || ''}`)),
+          acEl('td', {}, String(snap.progress.xp || 0)),
+          acEl('td', {}, acEl('span', { class: 'tp-bar' }, acEl('i', { style: `width:${((snap.progress.modules_done || 0) / 7) * 100}%` })), ` ${snap.progress.modules_done || 0}/7`),
+          acEl('td', {}, `${snap.progress.daily_done || 0}/6`),
+          acEl('td', {}, snap.progress.game_best == null ? '—' : `${snap.progress.game_best}`),
+          acEl('td', {}, cloudDate(snap.lastActive)),
+          acEl('td', {}, worst ? acEl('span', { class: `tp-flag is-${worst.level}` }, worst.text) : ''));
+      }) : [acEl('tr', {}, acEl('td', { colspan: '7', class: 'tp-empty' }, 'Әзірге оқушы жоқ. Жоғарыдағы кодты оқушыларға беріңіз.'))]));
+
+    panel.replaceChildren(head,
+      acEl('div', { class: 'tp-tabs' }, classes.map((item) => acEl('button', {
+        type: 'button', class: `tp-tab${item.id === teacherSelectedClass ? ' active' : ''}`,
+        onclick: () => { teacherSelectedClass = item.id; teacherSelectedStudent = null; renderTeacherPanel(); }
+      }, item.name))),
       acEl('div', { class: 'tp-code' },
-        acEl('span', {}, 'Сынып коды:'),
-        acEl('strong', {}, current.code),
+        acEl('span', {}, 'Сынып коды:'), acEl('strong', {}, current.code),
         acEl('button', { type: 'button', class: 'pf-link-dark', onclick: () => navigator.clipboard?.writeText(current.code) }, 'Көшіру'),
-        acEl('span', { class: 'tp-count' }, `${rows.length} оқушы`),
-        acEl('button', { type: 'button', class: 'pf-link-dark', onclick: () => renderTeacherPanel() }, 'Жаңарту')),
-      acEl('div', { class: 'tp-table-wrap' }, table));
+        acEl('button', { type: 'button', class: 'pf-link-dark tp-refresh', onclick: () => renderTeacherPanel() }, 'Жаңарту')),
+      acEl('div', { class: 'tp-stats' },
+        stat(String(snaps.length), 'оқушы'),
+        stat(String(avg((snap) => snap.progress.xp)), 'орташа XP'),
+        stat(`${avg((snap) => snap.progress.modules_done)}/7`, 'орташа модуль'),
+        stat(`${active7}/${snaps.length}`, 'осы аптада белсенді'),
+        stat(String(finished), 'курсты аяқтады')),
+      acEl('div', { class: 'tp-overview' },
+        acEl('section', {}, acEl('h3', {}, 'Сынып бойынша талдау'), insightList(classInsights(snaps))),
+        acEl('section', {}, acEl('h3', {}, 'Аяқталған модульдер (оқушы саны)'), moduleDistribution(snaps))),
+      acEl('h3', { class: 'tp-sub' }, 'Оқушылар'),
+      acEl('p', { class: 'tp-hint' }, 'Толық прогресті көру және хабар жазу үшін оқушыны басыңыз.'),
+      acEl('div', { class: 'tp-table-wrap' }, table),
+      detail);
+    if (teacherSelectedStudent) {
+      const snap = snaps.find((item) => item.student.id === teacherSelectedStudent);
+      if (snap) renderStudentDetail(detail, snap, current.id);
+    }
+  }
+
+  // Оқушының басты бетіндегі мұғалім хабарлары.
+  async function renderStudentMessages() {
+    const box = document.querySelector('#student-messages');
+    if (!box) return;
+    box.hidden = true;
+    if (!localProfile || accountRole() === 'teacher' || !cloud() || !cloud().isConnectedAs(localProfile.username)) return;
+    const items = await cloud().inbox().catch(() => []);
+    if (!items.length) return;
+    box.replaceChildren(acEl('h2', {}, 'Мұғалімнен хабарлар'),
+      acEl('ul', { class: 'tp-messages' }, items.slice(0, 5).map((item) => acEl('li', { class: item.read_at ? '' : 'is-new' },
+        acEl('p', {}, item.body), acEl('small', {}, `${cloudDate(item.created_at)}${item.read_at ? '' : ' · жаңа'}`)))));
+    box.hidden = false;
+    items.filter((item) => !item.read_at).forEach((item) => cloud().markRead(item.id).catch(() => {}));
   }
 
   // Калькулятордың нәтиже тақталары мен графигі нақты сан шыққанда ғана көрінеді.
