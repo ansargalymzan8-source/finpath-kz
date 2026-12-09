@@ -1013,6 +1013,15 @@ document.addEventListener('DOMContentLoaded', () => {
     'Сабақ аяқталған': ['Урок пройден', 'Lesson completed'],
     'Сабақ жабық': ['Урок закрыт', 'Lesson locked'],
     'Жабу ×': ['Закрыть ×', 'Close ×'],
+    'Оқуды жалғастыру': ['Продолжить обучение', 'Continue learning'],
+    'КУРС КАРТАСЫ': ['КАРТА КУРСА', 'COURSE MAP'],
+    '7 модуль ретімен': ['7 модулей по порядку', '7 modules in order'],
+    'Келесі модуль алдыңғы модуль квизінен кемінде 4/5 алғанда ашылады. Әр модульден 140 XP жинауға болады.': ['Следующий модуль открывается, когда квиз предыдущего сдан минимум на 4/5. За каждый модуль можно получить 140 XP.', 'The next module unlocks once you score at least 4/5 on the previous quiz. Each module is worth up to 140 XP.'],
+    '7 модуль. Әр модульде алдымен видеосабақ, содан кейін теория, соңында квиз. Әр қадам үшін XP жинап, деңгейіңді көтер.': ['7 модулей. В каждом сначала видеоурок, затем теория и в конце квиз. Получайте XP за каждый шаг и повышайте уровень.', '7 modules. Each starts with a video lesson, then theory, then a quiz. Earn XP for every step and level up.'],
+    'Видео': ['Видео', 'Video'],
+    'Теория': ['Теория', 'Theory'],
+    'Квиз': ['Квиз', 'Quiz'],
+    'ЖЕКЕ ОҚУ ДӘПТЕРІ · ҚОСЫМША': ['ЛИЧНАЯ ТЕТРАДЬ · ДОПОЛНИТЕЛЬНО', 'PERSONAL NOTEBOOK · EXTRA'],
     'ВИДЕОСАБАҚ': ['ВИДЕОУРОК', 'VIDEO LESSON'],
     'Видео жүктелмеді. Интернет байланысын тексеріп, бетті қайта ашыңыз.': ['Видео не загрузилось. Проверьте подключение к интернету и откройте страницу заново.', 'The video did not load. Check your internet connection and reopen the page.'],
     'Жауапты тексеру': ['Проверить ответ', 'Check answer'],
@@ -2081,6 +2090,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderPortfolio();
     showSavedUsdKztRate();
     loadInvestmentProgress();
+    loadAcademyState();
     renderInvestmentProgress();
     renderInvestmentPathways();
     loadInvestmentNotebook();
@@ -3366,58 +3376,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function renderInvestmentProgress() {
-    const completedCount = completedInvestmentLessons.length;
-    const percentage = Math.round((completedCount / investmentLessons.length) * 100);
-    document.querySelector('#investment-progress-percent').textContent = `${percentage}%`;
-    document.querySelector('#investment-progress-count').textContent = `${completedCount} / ${investmentLessons.length} сабақ`;
-    document.querySelector('#investment-progress-fill').style.width = `${percentage}%`;
-    document.querySelector('.investment-progress-track').setAttribute('aria-valuenow', String(percentage));
-  }
-
-  function renderInvestmentPathways() {
-    const nextLessonIndex = investmentLessons.findIndex((lesson) => !completedInvestmentLessons.includes(lesson.id));
-    const unlockedThrough = nextLessonIndex === -1 ? investmentLessons.length - 1 : nextLessonIndex;
-    investmentPathways.replaceChildren(...investmentLessons.map((lesson, index) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'investment-pathway-card';
-      const locked = index > unlockedThrough;
-      button.classList.toggle('is-locked', locked);
-      button.disabled = locked;
-      button.dataset.lessonId = lesson.id;
-      button.setAttribute('aria-controls', 'investment-lesson-panel');
-      button.setAttribute('aria-expanded', 'false');
-      if (locked) button.setAttribute('aria-label', `${lesson.title}. Алдыңғы модуль тестінен соң ашылады.`);
-
-      const number = document.createElement('span');
-      number.className = 'investment-pathway-number';
-      number.textContent = String(index + 1).padStart(2, '0');
-      const content = document.createElement('span');
-      content.className = 'investment-pathway-content';
-      const eyebrow = document.createElement('small');
-      eyebrow.textContent = `МОДУЛЬ ${String(index + 1).padStart(2, '0')} / ${String(investmentLessons.length).padStart(2, '0')}`;
-      const title = document.createElement('strong');
-      title.textContent = lesson.title;
-      const description = document.createElement('span');
-      description.textContent = locked ? 'Алдыңғы сабақтың тестіне дұрыс жауап беріңіз.' : lesson.description;
-      const topicList = document.createElement('span');
-      topicList.className = 'investment-pathway-topics';
-      topicList.textContent = `Бұл сабақта: ${lesson.topics.join(' · ')}`;
-      content.append(eyebrow, title, description);
-      if (!locked) content.append(topicList);
-
-      const status = document.createElement('span');
-      status.className = 'investment-pathway-status';
-      const completed = completedInvestmentLessons.includes(lesson.id);
-      status.textContent = locked ? '🔒' : completed ? '✓' : '→';
-      if (completed && !locked) status.setAttribute('aria-label', 'Сабақ аяқталған');
-      if (locked) status.setAttribute('aria-label', 'Сабақ жабық');
-      button.append(number, content, status);
-      return button;
-    }));
-  }
-
   function loadInvestmentNotebook() {
     const status = document.querySelector('#investment-notebook-status');
     try {
@@ -3461,28 +3419,6 @@ document.addEventListener('DOMContentLoaded', () => {
         status.classList.remove('is-error');
       });
     });
-  }
-
-  function renderInvestmentLessonPlaceholder() {
-    investmentLessonPanel.querySelectorAll('video').forEach((video) => video.pause());
-    investmentLessonPanel.replaceChildren();
-    const label = document.createElement('span');
-    label.className = 'investment-section-kicker';
-    label.textContent = 'КУРС ҚҰРЫЛЫМЫ';
-    const title = document.createElement('h3');
-    title.textContent = 'Алдымен бір модульді таңдаңыз';
-    const description = document.createElement('p');
-    description.className = 'investment-lesson-explanation';
-    description.textContent = 'Сабақтар негізгі ұғымдардан басталып, активтер мен стратегияларға қарай біртіндеп жалғасады.';
-    const steps = document.createElement('ol');
-    steps.className = 'investment-lesson-outline';
-    ['Қысқа теорияны оқыңыз', 'Мысал арқылы түсініңіз', 'Тесттен өтіп, келесі модульге өтіңіз'].forEach((text) => {
-      const step = document.createElement('li');
-      step.textContent = text;
-      steps.append(step);
-    });
-    investmentLessonPanel.append(label, title, description, steps);
-    investmentLessonPanel.hidden = false;
   }
 
   function createLessonSvgElement(name, attributes = {}) {
@@ -3644,215 +3580,545 @@ document.addEventListener('DOMContentLoaded', () => {
     return figure;
   }
 
-  function openInvestmentLesson(lessonId) {
+  // ===================== Академия: видео → теория → квиз =====================
+  const academyStateKey = 'finpath-academy-progress-v2';
+  const ACADEMY_VIDEO_REQUIRED = 0.85;
+  const ACADEMY_PASS_SCORE = 4;
+  const ACADEMY_XP = { video: 40, theory: 20, perCorrect: 10, perfect: 30 };
+  const ACADEMY_LESSON_MAX_XP = ACADEMY_XP.video + ACADEMY_XP.theory + ACADEMY_XP.perCorrect * 5 + ACADEMY_XP.perfect;
+  const academyLevels = [
+    { xp: 0, icon: '🌱', name: ['Жаңадан бастаушы', 'Новичок', 'Beginner'] },
+    { xp: 150, icon: '🪙', name: ['Жинақшы', 'Накопитель', 'Saver'] },
+    { xp: 350, icon: '📊', name: ['Талдаушы', 'Аналитик', 'Analyst'] },
+    { xp: 600, icon: '🧭', name: ['Стратег', 'Стратег', 'Strategist'] },
+    { xp: 850, icon: '🏆', name: ['Инвестор', 'Инвестор', 'Investor'] }
+  ];
+  let academyState = { lessons: {} };
+  const academyCurrent = { lessonId: null, step: 'video', quiz: null, videoTime: 0 };
+  const tl = (kk, ru, en) => ({ kk, ru, en })[uiPreferences.language] || kk;
+  const tq = (triple) => triple[{ kk: 0, ru: 1, en: 2 }[uiPreferences.language] ?? 0];
+
+  function acEl(tag, attrs = {}, ...children) {
+    const element = document.createElement(tag);
+    Object.entries(attrs).forEach(([key, value]) => {
+      if (value === undefined || value === null || value === false) return;
+      if (key === 'class') element.className = value;
+      else if (key === 'style') element.setAttribute('style', value);
+      else if (key.startsWith('on')) element.addEventListener(key.slice(2), value);
+      else element.setAttribute(key, value === true ? '' : value);
+    });
+    children.flat().forEach((child) => {
+      if (child === null || child === undefined || child === false) return;
+      element.append(child instanceof Node ? child : document.createTextNode(String(child)));
+    });
+    return element;
+  }
+
+  function academyLesson(id) {
+    if (!academyState.lessons[id]) academyState.lessons[id] = { watched: 0, theory: false, best: 0, passed: false };
+    return academyState.lessons[id];
+  }
+
+  function academyLessonXp(id) {
+    const progress = academyLesson(id);
+    return (progress.watched >= ACADEMY_VIDEO_REQUIRED ? ACADEMY_XP.video : 0)
+      + (progress.theory ? ACADEMY_XP.theory : 0)
+      + progress.best * ACADEMY_XP.perCorrect
+      + (progress.best === 5 ? ACADEMY_XP.perfect : 0);
+  }
+
+  const academyTotalXp = () => investmentLessons.reduce((sum, lesson) => sum + academyLessonXp(lesson.id), 0);
+  const academyStars = (best) => (best >= 5 ? 3 : best >= ACADEMY_PASS_SCORE ? 2 : best >= 3 ? 1 : 0);
+  const academyUnlocked = (index) => index === 0 || academyLesson(investmentLessons[index - 1].id).passed;
+
+  function syncCompletedInvestmentLessons() {
+    completedInvestmentLessons = [];
+    for (const lesson of investmentLessons) {
+      if (!academyLesson(lesson.id).passed) break;
+      completedInvestmentLessons.push(lesson.id);
+    }
+  }
+
+  function loadAcademyState() {
+    academyState = { lessons: {} };
+    try {
+      const stored = window.localStorage.getItem(getUserStorageKey(academyStateKey));
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (!parsed || typeof parsed.lessons !== 'object') throw new Error('Оқу барысының пішімі жарамсыз.');
+        investmentLessons.forEach((lesson) => {
+          const saved = parsed.lessons[lesson.id];
+          if (!saved) return;
+          academyState.lessons[lesson.id] = {
+            watched: Math.max(0, Math.min(1, Number(saved.watched) || 0)),
+            theory: saved.theory === true,
+            best: Math.max(0, Math.min(5, Math.round(Number(saved.best) || 0))),
+            passed: saved.passed === true
+          };
+        });
+      }
+    } catch (error) {
+      investmentProgressStatus.textContent = `Оқу барысын оқу мүмкін болмады: ${error.message}`;
+      investmentProgressStatus.hidden = false;
+    }
+    // Бұрынғы нұсқада аяқталған сабақтар ашық күйде қалады.
+    completedInvestmentLessons.forEach((id) => {
+      const progress = academyLesson(id);
+      progress.passed = true;
+      progress.theory = true;
+      progress.watched = Math.max(progress.watched, 1);
+    });
+    syncCompletedInvestmentLessons();
+  }
+
+  function saveAcademyState() {
+    syncCompletedInvestmentLessons();
+    try {
+      window.localStorage.setItem(getUserStorageKey(academyStateKey), JSON.stringify(academyState));
+      window.localStorage.setItem(getUserStorageKey(investmentProgressKey), JSON.stringify(completedInvestmentLessons));
+      investmentProgressStatus.hidden = true;
+    } catch (error) {
+      investmentProgressStatus.textContent = `Прогресті сақтау мүмкін болмады: ${error.message}`;
+      investmentProgressStatus.hidden = false;
+    }
+  }
+
+  function showAcademyToast(text) {
+    const toast = acEl('div', { class: 'ac-toast', role: 'status' }, text);
+    document.body.append(toast);
+    window.setTimeout(() => toast.remove(), 2600);
+  }
+
+  function renderInvestmentProgress() {
+    const container = document.querySelector('#ac-stats');
+    if (!container) return;
+    const xp = academyTotalXp();
+    const levelIndex = academyLevels.reduce((found, level, index) => (xp >= level.xp ? index : found), 0);
+    const level = academyLevels[levelIndex];
+    const nextLevel = academyLevels[levelIndex + 1];
+    const levelShare = nextLevel ? (xp - level.xp) / (nextLevel.xp - level.xp) : 1;
+    const done = investmentLessons.filter((lesson) => academyLesson(lesson.id).passed).length;
+    const stars = investmentLessons.reduce((sum, lesson) => sum + academyStars(academyLesson(lesson.id).best), 0);
+    container.replaceChildren(
+      acEl('div', { class: 'ac-level' },
+        acEl('span', { class: 'ac-level-icon', 'aria-hidden': 'true' }, level.icon),
+        acEl('div', {},
+          acEl('small', {}, tl('ДЕҢГЕЙ', 'УРОВЕНЬ', 'LEVEL') + ` ${levelIndex + 1}`),
+          acEl('strong', {}, tq(level.name)))),
+      acEl('div', { class: 'ac-xp' },
+        acEl('div', { class: 'ac-xp-top' },
+          acEl('strong', {}, `${xp} XP`),
+          acEl('small', {}, nextLevel ? `${tl('Келесі деңгей', 'Следующий уровень', 'Next level')}: ${nextLevel.xp} XP` : tl('Ең жоғары деңгей', 'Максимальный уровень', 'Top level'))),
+        acEl('div', { class: 'ac-xp-track', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(levelShare * 100)), 'aria-label': 'XP' },
+          acEl('i', { style: `width:${Math.round(levelShare * 100)}%` }))),
+      acEl('div', { class: 'ac-mini-stats' },
+        acEl('div', {}, acEl('strong', {}, `${done}/${investmentLessons.length}`), acEl('small', {}, tl('модуль', 'модулей', 'modules'))),
+        acEl('div', {}, acEl('strong', {}, `${stars}/${investmentLessons.length * 3}`), acEl('small', {}, tl('жұлдыз', 'звёзд', 'stars'))),
+        acEl('div', {}, acEl('strong', {}, String(investmentLessons.length * ACADEMY_LESSON_MAX_XP)), acEl('small', {}, tl('XP барлығы', 'XP всего', 'XP total')))));
+  }
+
+  function renderInvestmentPathways() {
+    investmentPathways.replaceChildren(...investmentLessons.map((lesson, index) => {
+      const progress = academyLesson(lesson.id);
+      const locked = !academyUnlocked(index);
+      const active = academyCurrent.lessonId === lesson.id;
+      const steps = [
+        { icon: '🎬', done: progress.watched >= ACADEMY_VIDEO_REQUIRED },
+        { icon: '📖', done: progress.theory },
+        { icon: '🧠', done: progress.passed }
+      ];
+      const stars = academyStars(progress.best);
+      const button = acEl('button', {
+        type: 'button',
+        class: `investment-pathway-card ac-node${locked ? ' is-locked' : ''}${progress.passed ? ' is-done' : ''}${active ? ' is-active' : ''}`,
+        'data-lesson-id': lesson.id,
+        'aria-controls': 'investment-lesson-panel',
+        'aria-expanded': String(active),
+        disabled: locked
+      },
+      acEl('span', { class: 'ac-node-number', 'aria-hidden': 'true' }, progress.passed ? '✓' : locked ? '🔒' : String(index + 1).padStart(2, '0')),
+      acEl('span', { class: 'ac-node-body' },
+        acEl('small', {}, `${tl('МОДУЛЬ', 'МОДУЛЬ', 'MODULE')} ${index + 1}`),
+        acEl('strong', {}, lesson.title),
+        locked
+          ? acEl('span', { class: 'ac-node-hint' }, tl('Алдыңғы модуль квизінен өтіңіз', 'Пройдите квиз предыдущего модуля', 'Pass the previous module quiz'))
+          : acEl('span', { class: 'ac-node-steps' }, steps.map((step) => acEl('i', { class: step.done ? 'done' : '' }, step.icon)))),
+      acEl('span', { class: 'ac-node-meta' },
+        acEl('span', { class: 'ac-stars', 'aria-label': `${stars}/3` }, '★'.repeat(stars) + '☆'.repeat(3 - stars)),
+        acEl('small', {}, `${academyLessonXp(lesson.id)}/${ACADEMY_LESSON_MAX_XP} XP`)));
+      return button;
+    }));
+  }
+
+  function renderInvestmentLessonPlaceholder() {
+    investmentLessonPanel.querySelectorAll('video').forEach((video) => video.pause());
+    academyCurrent.lessonId = null;
+    academyCurrent.quiz = null;
+    investmentLessonPanel.replaceChildren(
+      acEl('div', { class: 'ac-placeholder' },
+        acEl('span', { class: 'ac-placeholder-icon', 'aria-hidden': 'true' }, '🎓'),
+        acEl('h3', {}, tl('Картадан модульді таңдаңыз', 'Выберите модуль на карте', 'Pick a module on the map')),
+        acEl('p', {}, tl('Әр модуль үш қадамнан тұрады: видео, теория және квиз.', 'Каждый модуль состоит из трёх шагов: видео, теория и квиз.', 'Each module has three steps: video, theory and quiz.'))));
+    investmentLessonPanel.hidden = false;
+    if (investmentPathways.childElementCount) renderInvestmentPathways();
+  }
+
+  function academyDefaultStep(id) {
+    const progress = academyLesson(id);
+    if (progress.watched < ACADEMY_VIDEO_REQUIRED) return 'video';
+    if (!progress.theory) return 'theory';
+    return 'quiz';
+  }
+
+  function openInvestmentLesson(lessonId, step) {
     const lesson = investmentLessons.find((item) => item.id === lessonId);
     if (!lesson) throw new Error(`Оқу сабағы табылмады: ${lessonId}`);
-    const lessonIndex = investmentLessons.indexOf(lesson);
-    const nextLessonIndex = investmentLessons.findIndex((item) => !completedInvestmentLessons.includes(item.id));
-    const unlockedThrough = nextLessonIndex === -1 ? investmentLessons.length - 1 : nextLessonIndex;
-    if (lessonIndex > unlockedThrough) return;
-    const panel = investmentLessonPanel;
-    panel.querySelectorAll('video').forEach((video) => video.pause());
-    panel.replaceChildren();
-    panel.hidden = false;
-
-    const header = document.createElement('div');
-    header.className = 'investment-lesson-heading';
-    const headingCopy = document.createElement('div');
-    const kicker = document.createElement('span');
-    kicker.className = 'investment-section-kicker';
-    kicker.textContent = `МОДУЛЬ ${String(investmentLessons.indexOf(lesson) + 1).padStart(2, '0')} · НЕГІЗГІ САБАҚ`;
-    const title = document.createElement('h3');
-    title.textContent = lesson.lessonTitle;
-    title.tabIndex = -1;
-    headingCopy.append(kicker, title);
-    const closeButton = document.createElement('button');
-    closeButton.type = 'button';
-    closeButton.className = 'investment-lesson-close';
-    closeButton.textContent = 'Жабу ×';
-    closeButton.addEventListener('click', () => {
-      investmentPathways.querySelectorAll('.investment-pathway-card').forEach((card) => card.setAttribute('aria-expanded', 'false'));
-      renderInvestmentLessonPlaceholder();
-    });
-    header.append(headingCopy, closeButton);
-
-    const lessonBody = document.createElement('div');
-    lessonBody.className = 'investment-lesson-body';
-    const explanation = document.createElement('p');
-    explanation.className = 'investment-lesson-explanation';
-    explanation.textContent = lesson.explanation;
-    lessonBody.append(explanation, buildInvestmentLessonVisual(lesson.visual));
-
-    const videoBlock = document.createElement('figure');
-    videoBlock.className = 'investment-lesson-video';
-    const videoCaption = document.createElement('figcaption');
-    const videoLabel = document.createElement('span');
-    videoLabel.textContent = 'ВИДЕОСАБАҚ';
-    const videoTitle = document.createElement('strong');
-    videoTitle.textContent = lesson.lessonTitle;
-    videoCaption.append(videoLabel, videoTitle);
-    const video = document.createElement('video');
-    video.controls = true;
-    video.preload = 'metadata';
-    video.playsInline = true;
-    video.src = `videos/lesson-${String(lessonIndex + 1).padStart(2, '0')}.mp4`;
-    video.setAttribute('aria-label', lesson.lessonTitle);
-    const videoError = document.createElement('p');
-    videoError.className = 'investment-lesson-video-error';
-    videoError.textContent = 'Видео жүктелмеді. Интернет байланысын тексеріп, бетті қайта ашыңыз.';
-    videoError.hidden = true;
-    video.addEventListener('error', () => { videoError.hidden = false; });
-    videoBlock.append(videoCaption, video, videoError);
-
-    const sections = document.createElement('div');
-    sections.className = 'investment-lesson-sections';
-    lesson.sections.forEach((section) => {
-      const article = document.createElement('article');
-      article.className = 'investment-lesson-section';
-      const heading = document.createElement('h4');
-      heading.textContent = section.heading;
-      const copy = document.createElement('p');
-      copy.textContent = section.text;
-      article.append(heading, copy);
-      sections.append(article);
-    });
-
-    const deepDive = document.createElement('aside');
-    deepDive.className = 'investment-lesson-deep-dive';
-    const deepDiveTitle = document.createElement('h4');
-    deepDiveTitle.textContent = lesson.deepDive.heading;
-    const deepDiveText = document.createElement('p');
-    deepDiveText.textContent = lesson.deepDive.text;
-    deepDive.append(deepDiveTitle, deepDiveText);
-
-    const outcomes = document.createElement('aside');
-    outcomes.className = 'investment-lesson-outcomes';
-    const outcomesHeading = document.createElement('h4');
-    outcomesHeading.textContent = 'Есте сақтаңыз';
-    const outcomesList = document.createElement('ul');
-    lesson.takeaways.forEach((takeaway) => {
-      const item = document.createElement('li');
-      item.textContent = takeaway;
-      outcomesList.append(item);
-    });
-    outcomes.append(outcomesHeading, outcomesList);
-
-    const termsHeading = document.createElement('h4');
-    termsHeading.textContent = 'Негізгі терминдер';
-    const terms = document.createElement('dl');
-    terms.className = 'investment-lesson-terms';
-    lesson.terms.forEach(([term, definition]) => {
-      const termName = document.createElement('dt');
-      termName.textContent = term;
-      const termDefinition = document.createElement('dd');
-      termDefinition.textContent = definition;
-      terms.append(termName, termDefinition);
-    });
-    const example = document.createElement('div');
-    example.className = 'investment-lesson-example';
-    const exampleTitle = document.createElement('strong');
-    exampleTitle.textContent = 'Өмірлік мысал';
-    const exampleText = document.createElement('p');
-    exampleText.textContent = lesson.example;
-    example.append(exampleTitle, exampleText);
-
-    const activity = document.createElement('aside');
-    activity.className = 'investment-lesson-activity';
-    const activityTitle = document.createElement('strong');
-    activityTitle.textContent = lesson.activity.heading;
-    const activityText = document.createElement('p');
-    activityText.textContent = lesson.activity.text;
-    activity.append(activityTitle, activityText);
-
-    const quiz = document.createElement('form');
-    quiz.className = 'investment-lesson-quiz';
-    const quizHeading = document.createElement('h4');
-    quizHeading.textContent = 'Өзіңді тексер';
-    const question = document.createElement('p');
-    question.textContent = lesson.question;
-    const answers = document.createElement('div');
-    answers.className = 'investment-quiz-answers';
-    lesson.answers.forEach((answer, index) => {
-      const label = document.createElement('label');
-      const radio = document.createElement('input');
-      radio.type = 'radio';
-      radio.name = `investment-quiz-${lesson.id}`;
-      radio.value = String(index);
-      radio.required = true;
-      const answerText = document.createElement('span');
-      answerText.textContent = answer;
-      label.append(radio, answerText);
-      answers.append(label);
-    });
-    const submit = document.createElement('button');
-    submit.type = 'submit';
-    submit.className = 'investment-quiz-submit';
-    submit.textContent = 'Жауапты тексеру';
-    const feedback = document.createElement('p');
-    feedback.className = 'investment-quiz-feedback';
-    feedback.setAttribute('role', 'status');
-    feedback.hidden = true;
-    const lessonNavigation = document.createElement('div');
-    lessonNavigation.className = 'investment-lesson-navigation';
-    const nextLesson = investmentLessons[investmentLessons.indexOf(lesson) + 1];
-    const nextButton = document.createElement('button');
-    nextButton.type = 'button';
-    nextButton.className = 'investment-next-lesson';
-    nextButton.textContent = nextLesson ? `Келесі сабақ: ${nextLesson.title} →` : 'Курс аяқталды';
-    nextButton.disabled = !nextLesson;
-    nextButton.hidden = !completedInvestmentLessons.includes(lesson.id);
-    if (nextLesson) {
-      nextButton.addEventListener('click', () => {
-        investmentPathways.querySelectorAll('.investment-pathway-card').forEach((card) => {
-          card.setAttribute('aria-expanded', String(card.dataset.lessonId === nextLesson.id));
-        });
-        openInvestmentLesson(nextLesson.id);
-      });
+    if (!academyUnlocked(investmentLessons.indexOf(lesson))) return;
+    if (academyCurrent.lessonId !== lessonId) {
+      academyCurrent.quiz = null;
+      academyCurrent.videoTime = 0;
     }
-    quiz.append(quizHeading, question, answers, submit, feedback, nextButton);
-    quiz.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const selected = quiz.querySelector(`input[name="investment-quiz-${lesson.id}"]:checked`);
-      if (!selected) {
-        feedback.textContent = 'Жалғастыру үшін бір жауапты таңдаңыз.';
-        feedback.className = 'investment-quiz-feedback is-error';
-        feedback.hidden = false;
-        return;
-      }
-      if (Number(selected.value) !== lesson.correctAnswer) {
-        feedback.textContent = `Қайта ойланып көр. ${lesson.explanationAnswer.replace(/^Дұрыс\.\s*/, '')}`;
-        feedback.className = 'investment-quiz-feedback is-error';
-        feedback.hidden = false;
-        return;
-      }
+    academyCurrent.lessonId = lessonId;
+    academyCurrent.step = step || academyDefaultStep(lessonId);
+    renderAcademyPlayer();
+    renderInvestmentPathways();
+    investmentLessonPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
-      feedback.textContent = lesson.explanationAnswer;
-      feedback.className = 'investment-quiz-feedback is-correct';
-      feedback.hidden = false;
-      if (!completedInvestmentLessons.includes(lesson.id)) {
-        completedInvestmentLessons.push(lesson.id);
-        let saved = true;
-        try {
-          window.localStorage.setItem(getUserStorageKey(investmentProgressKey), JSON.stringify(completedInvestmentLessons));
-          investmentProgressStatus.hidden = true;
-        } catch (error) {
-          saved = false;
-          completedInvestmentLessons = completedInvestmentLessons.filter((id) => id !== lesson.id);
-          feedback.textContent += ` Прогресті сақтау мүмкін болмады: ${error.message}`;
-          feedback.className = 'investment-quiz-feedback is-error';
-        }
+  function academyStepAllowed(lessonId, step) {
+    const progress = academyLesson(lessonId);
+    if (step === 'video') return true;
+    if (step === 'theory') return progress.watched >= ACADEMY_VIDEO_REQUIRED;
+    return progress.theory;
+  }
+
+  function renderAcademyPlayer() {
+    const lesson = investmentLessons.find((item) => item.id === academyCurrent.lessonId);
+    if (!lesson) return;
+    const panel = investmentLessonPanel;
+    const oldVideo = panel.querySelector('video');
+    if (oldVideo) {
+      academyCurrent.videoTime = oldVideo.currentTime;
+      oldVideo.pause();
+    }
+    const index = investmentLessons.indexOf(lesson);
+    const progress = academyLesson(lesson.id);
+    const stepDefs = [
+      { id: 'video', icon: '🎬', label: tl('Видео', 'Видео', 'Video'), done: progress.watched >= ACADEMY_VIDEO_REQUIRED },
+      { id: 'theory', icon: '📖', label: tl('Теория', 'Теория', 'Theory'), done: progress.theory },
+      { id: 'quiz', icon: '🧠', label: tl('Квиз', 'Квиз', 'Quiz'), done: progress.passed }
+    ];
+    const tabs = acEl('div', { class: 'ac-steps', role: 'tablist' }, stepDefs.map((step, stepIndex) => {
+      const allowed = academyStepAllowed(lesson.id, step.id);
+      return acEl('button', {
+        type: 'button',
+        role: 'tab',
+        class: `ac-step${step.id === academyCurrent.step ? ' active' : ''}${step.done ? ' done' : ''}`,
+        'aria-selected': String(step.id === academyCurrent.step),
+        disabled: !allowed,
+        onclick: () => { academyCurrent.step = step.id; renderAcademyPlayer(); }
+      },
+      acEl('span', { class: 'ac-step-icon', 'aria-hidden': 'true' }, step.done ? '✓' : allowed ? step.icon : '🔒'),
+      acEl('span', {}, acEl('small', {}, `${stepIndex + 1}-${tl('қадам', 'шаг', 'step')}`), acEl('strong', {}, step.label)));
+    }));
+
+    const header = acEl('div', { class: 'ac-player-head' },
+      acEl('div', {},
+        acEl('span', { class: 'investment-section-kicker' }, `${tl('МОДУЛЬ', 'МОДУЛЬ', 'MODULE')} ${String(index + 1).padStart(2, '0')} / ${String(investmentLessons.length).padStart(2, '0')} · ${academyLessonXp(lesson.id)}/${ACADEMY_LESSON_MAX_XP} XP`),
+        acEl('h3', { tabindex: '-1' }, lesson.lessonTitle)),
+      acEl('button', { type: 'button', class: 'investment-lesson-close', onclick: renderInvestmentLessonPlaceholder }, 'Жабу ×'));
+
+    let body;
+    if (academyCurrent.step === 'video') body = buildAcademyVideoStep(lesson, index);
+    else if (academyCurrent.step === 'theory') body = buildAcademyTheoryStep(lesson);
+    else body = buildAcademyQuizStep(lesson, index);
+
+    panel.replaceChildren(header, tabs, body);
+    panel.hidden = false;
+  }
+
+  function buildAcademyVideoStep(lesson, index) {
+    const progress = academyLesson(lesson.id);
+    const video = acEl('video', { controls: true, preload: 'metadata', playsinline: true, 'aria-label': lesson.lessonTitle });
+    video.src = `videos/lesson-${String(index + 1).padStart(2, '0')}.mp4`;
+    const videoError = acEl('p', { class: 'investment-lesson-video-error', hidden: true }, 'Видео жүктелмеді. Интернет байланысын тексеріп, бетті қайта ашыңыз.');
+    const fill = acEl('i');
+    const percentLabel = acEl('strong');
+    const hint = acEl('p', { class: 'ac-video-hint' });
+    const nextButton = acEl('button', { type: 'button', class: 'ac-primary', onclick: () => { academyCurrent.step = 'theory'; renderAcademyPlayer(); renderInvestmentPathways(); } });
+    let maxReached = 0;
+    let lastSave = 0;
+
+    const update = () => {
+      const share = video.duration ? Math.min(1, maxReached / video.duration) : progress.watched;
+      const shown = Math.max(share, progress.watched);
+      fill.style.width = `${Math.floor(shown * 100)}%`;
+      percentLabel.textContent = `${Math.floor(shown * 100)}%`;
+      const ready = shown >= ACADEMY_VIDEO_REQUIRED;
+      nextButton.disabled = !ready;
+      nextButton.textContent = ready
+        ? tl('Теорияға өту →', 'Перейти к теории →', 'Go to theory →')
+        : tl('Видеоның 85%-ын көріңіз', 'Посмотрите 85% видео', 'Watch 85% of the video');
+      hint.textContent = ready
+        ? tl('Видео қадамы орындалды! Енді теорияны оқыңыз.', 'Шаг с видео выполнен! Теперь прочитайте теорию.', 'Video step complete! Now read the theory.')
+        : tl('Алға айналдыру жабық: келесі қадам видеоның 85%-ын көргенде ашылады.', 'Перемотка вперёд закрыта: следующий шаг откроется после 85% просмотра.', 'Skipping ahead is locked: the next step opens after 85% of the video.');
+    };
+
+    const commit = (force) => {
+      if (!video.duration) return;
+      const share = Math.min(1, maxReached / video.duration);
+      if (share <= progress.watched) return;
+      const before = progress.watched;
+      const now = Date.now();
+      if (!force && now - lastSave < 4000 && !(before < ACADEMY_VIDEO_REQUIRED && share >= ACADEMY_VIDEO_REQUIRED)) return;
+      lastSave = now;
+      progress.watched = share;
+      saveAcademyState();
+      if (before < ACADEMY_VIDEO_REQUIRED && share >= ACADEMY_VIDEO_REQUIRED) {
+        showAcademyToast(`🎬 +${ACADEMY_XP.video} XP`);
         renderInvestmentProgress();
         renderInvestmentPathways();
-        const updatedCard = investmentPathways.querySelector(`[data-lesson-id="${lesson.id}"]`);
-        if (updatedCard) updatedCard.setAttribute('aria-expanded', 'true');
-        nextButton.hidden = !saved || !nextLesson;
+        investmentLessonPanel.querySelector('.ac-step[aria-selected="true"]')?.classList.add('done');
+        const theoryTab = investmentLessonPanel.querySelectorAll('.ac-step')[1];
+        if (theoryTab) {
+          theoryTab.disabled = false;
+          theoryTab.querySelector('.ac-step-icon').textContent = '📖';
+        }
+      }
+    };
+
+    video.addEventListener('loadedmetadata', () => {
+      maxReached = progress.watched * video.duration;
+      const resume = academyCurrent.videoTime || (progress.watched < 0.98 ? maxReached : 0);
+      if (resume > 0 && resume < video.duration - 1) video.currentTime = resume;
+      update();
+    });
+    video.addEventListener('timeupdate', () => {
+      if (video.seeking) return;
+      const time = video.currentTime;
+      if (time > maxReached && time - maxReached < 2.5) maxReached = time;
+      academyCurrent.videoTime = time;
+      update();
+      commit(false);
+    });
+    video.addEventListener('seeking', () => {
+      if (video.currentTime > maxReached + 1) {
+        video.currentTime = maxReached;
+        hint.classList.remove('flash');
+        void hint.offsetWidth;
+        hint.classList.add('flash');
       }
     });
+    video.addEventListener('ratechange', () => {
+      if (video.playbackRate > 2) video.playbackRate = 2;
+    });
+    video.addEventListener('pause', () => commit(true));
+    video.addEventListener('ended', () => {
+      maxReached = video.duration;
+      commit(true);
+      update();
+    });
+    video.addEventListener('error', () => { videoError.hidden = false; });
+    update();
 
-    panel.append(header, videoBlock, lessonBody, sections, deepDive, outcomes, termsHeading, terms, example, activity, quiz);
-    title.focus({ preventScroll: true });
-    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return acEl('div', { class: 'ac-step-body ac-video-step' },
+      acEl('figure', { class: 'investment-lesson-video' },
+        acEl('figcaption', {}, acEl('span', {}, 'ВИДЕОСАБАҚ'), acEl('strong', {}, lesson.lessonTitle)),
+        video, videoError),
+      acEl('div', { class: 'ac-watch' },
+        acEl('div', { class: 'ac-watch-top' },
+          acEl('span', {}, tl('Көрілді', 'Просмотрено', 'Watched')),
+          percentLabel,
+          acEl('small', {}, `${tl('Қажет', 'Нужно', 'Required')}: 85% · +${ACADEMY_XP.video} XP`)),
+        acEl('div', { class: 'ac-watch-track' }, fill, acEl('b', { style: 'left:85%' })),
+        hint),
+      acEl('div', { class: 'ac-step-actions' }, nextButton));
   }
+
+  function buildAcademyTheoryStep(lesson) {
+    const progress = academyLesson(lesson.id);
+    const explanation = acEl('p', { class: 'investment-lesson-explanation' }, lesson.explanation);
+    const lessonBody = acEl('div', { class: 'investment-lesson-body' }, explanation, buildInvestmentLessonVisual(lesson.visual));
+    const sections = acEl('div', { class: 'investment-lesson-sections' },
+      lesson.sections.map((section, sectionIndex) => acEl('article', { class: 'investment-lesson-section' },
+        acEl('span', { class: 'ac-section-number', 'aria-hidden': 'true' }, String(sectionIndex + 1)),
+        acEl('h4', {}, section.heading),
+        acEl('p', {}, section.text))));
+    const terms = acEl('dl', { class: 'investment-lesson-terms' },
+      lesson.terms.flatMap(([term, definition]) => [acEl('dt', {}, term), acEl('dd', {}, definition)]));
+    const sideColumn = acEl('div', { class: 'ac-theory-side' },
+      acEl('aside', { class: 'investment-lesson-outcomes' },
+        acEl('h4', {}, 'Есте сақтаңыз'),
+        acEl('ul', {}, lesson.takeaways.map((takeaway) => acEl('li', {}, takeaway)))),
+      acEl('div', { class: 'ac-terms-card' }, acEl('h4', {}, 'Негізгі терминдер'), terms));
+    const extras = acEl('div', { class: 'ac-theory-extras' },
+      acEl('div', { class: 'investment-lesson-example' }, acEl('strong', {}, 'Өмірлік мысал'), acEl('p', {}, lesson.example)),
+      acEl('aside', { class: 'investment-lesson-activity' }, acEl('strong', {}, lesson.activity.heading), acEl('p', {}, lesson.activity.text)),
+      acEl('aside', { class: 'investment-lesson-deep-dive' }, acEl('h4', {}, lesson.deepDive.heading), acEl('p', {}, lesson.deepDive.text)));
+    const finishButton = acEl('button', {
+      type: 'button',
+      class: 'ac-primary',
+      onclick: () => {
+        if (!progress.theory) {
+          progress.theory = true;
+          saveAcademyState();
+          showAcademyToast(`📖 +${ACADEMY_XP.theory} XP`);
+          renderInvestmentProgress();
+        }
+        academyCurrent.step = 'quiz';
+        renderAcademyPlayer();
+        renderInvestmentPathways();
+        investmentLessonPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, progress.theory
+      ? tl('Квизге өту →', 'Перейти к квизу →', 'Go to the quiz →')
+      : `${tl('Теорияны меңгердім, квизге өту', 'Теорию освоил, к квизу', 'I have read the theory, go to quiz')} · +${ACADEMY_XP.theory} XP →`);
+    return acEl('div', { class: 'ac-step-body ac-theory-step' },
+      acEl('div', { class: 'ac-theory-grid' }, acEl('div', { class: 'ac-theory-main' }, lessonBody, sections), sideColumn),
+      extras,
+      acEl('div', { class: 'ac-step-actions' }, finishButton));
+  }
+
+  function shuffleList(list) {
+    const copy = list.slice();
+    for (let index = copy.length - 1; index > 0; index -= 1) {
+      const swap = Math.floor(Math.random() * (index + 1));
+      [copy[index], copy[swap]] = [copy[swap], copy[index]];
+    }
+    return copy;
+  }
+
+  function newAcademyQuiz(lessonId) {
+    const bank = (window.FINPATH_QUIZZES && window.FINPATH_QUIZZES[lessonId]) || [];
+    return {
+      questions: shuffleList(bank).map((item) => {
+        const order = shuffleList(item.o.map((_, optionIndex) => optionIndex));
+        return { q: item.q, why: item.why, options: order.map((optionIndex) => item.o[optionIndex]), correct: order.indexOf(item.a) };
+      }),
+      index: 0,
+      results: [],
+      picked: null,
+      score: 0,
+      finished: false
+    };
+  }
+
+  function buildAcademyQuizStep(lesson, index) {
+    if (!academyCurrent.quiz) academyCurrent.quiz = newAcademyQuiz(lesson.id);
+    const quiz = academyCurrent.quiz;
+    const progress = academyLesson(lesson.id);
+    if (!quiz.questions.length) {
+      return acEl('div', { class: 'ac-step-body' }, acEl('p', {}, tl('Бұл модульге сұрақтар жүктелмеді.', 'Вопросы для этого модуля не загрузились.', 'Questions for this module did not load.')));
+    }
+    if (quiz.finished) return buildAcademyQuizResult(lesson, index, quiz, progress);
+
+    const item = quiz.questions[quiz.index];
+    const answered = quiz.picked !== null;
+    const dots = acEl('div', { class: 'ac-quiz-dots', 'aria-hidden': 'true' }, quiz.questions.map((_, dotIndex) => acEl('i', {
+      class: dotIndex < quiz.index ? (quiz.results[dotIndex] ? 'ok' : 'bad') : dotIndex === quiz.index ? 'current' : ''
+    })));
+    const options = acEl('div', { class: 'ac-quiz-options' }, item.options.map((option, optionIndex) => {
+      let state = '';
+      if (answered && optionIndex === item.correct) state = ' correct';
+      else if (answered && optionIndex === quiz.picked) state = ' wrong';
+      return acEl('button', {
+        type: 'button',
+        class: `ac-option${state}`,
+        disabled: answered,
+        onclick: () => {
+          quiz.picked = optionIndex;
+          quiz.results = quiz.results || [];
+          quiz.results[quiz.index] = optionIndex === item.correct;
+          if (optionIndex === item.correct) quiz.score += 1;
+          renderAcademyPlayer();
+        }
+      }, acEl('span', { class: 'ac-option-letter', 'aria-hidden': 'true' }, 'ABCD'[optionIndex]), acEl('span', {}, tq(option)));
+    }));
+    const last = quiz.index === quiz.questions.length - 1;
+    const feedback = answered
+      ? acEl('div', { class: `ac-feedback ${quiz.picked === item.correct ? 'ok' : 'bad'}`, role: 'status' },
+        acEl('strong', {}, quiz.picked === item.correct ? `✅ ${tl('Дұрыс!', 'Верно!', 'Correct!')} +${ACADEMY_XP.perCorrect} XP` : `❌ ${tl('Қате', 'Неверно', 'Not quite')}`),
+        acEl('p', {}, tq(item.why)),
+        acEl('button', {
+          type: 'button',
+          class: 'ac-primary',
+          onclick: () => {
+            if (last) finishAcademyQuiz(lesson);
+            else {
+              quiz.index += 1;
+              quiz.picked = null;
+            }
+            renderAcademyPlayer();
+          }
+        }, last ? tl('Нәтижені көру →', 'Посмотреть результат →', 'See the result →') : tl('Келесі сұрақ →', 'Следующий вопрос →', 'Next question →')))
+      : null;
+    return acEl('div', { class: 'ac-step-body ac-quiz-step' },
+      acEl('div', { class: 'ac-quiz-head' },
+        acEl('span', {}, `${tl('Сұрақ', 'Вопрос', 'Question')} ${quiz.index + 1} / ${quiz.questions.length}`),
+        dots,
+        acEl('small', {}, `${tl('Өту үшін', 'Для прохождения', 'To pass')}: ${ACADEMY_PASS_SCORE}/5 · ${tl('ең жақсы нәтиже', 'лучший результат', 'best')}: ${progress.best}/5`)),
+      acEl('h4', { class: 'ac-question' }, tq(item.q)),
+      options,
+      feedback);
+  }
+
+  function finishAcademyQuiz(lesson) {
+    const quiz = academyCurrent.quiz;
+    const progress = academyLesson(lesson.id);
+    const xpBefore = academyLessonXp(lesson.id);
+    quiz.finished = true;
+    quiz.firstPass = !progress.passed && quiz.score >= ACADEMY_PASS_SCORE;
+    progress.best = Math.max(progress.best, quiz.score);
+    if (quiz.score >= ACADEMY_PASS_SCORE) progress.passed = true;
+    saveAcademyState();
+    quiz.xpGained = academyLessonXp(lesson.id) - xpBefore;
+    if (quiz.xpGained > 0) showAcademyToast(`🧠 +${quiz.xpGained} XP`);
+    renderInvestmentProgress();
+    renderInvestmentPathways();
+  }
+
+  function buildAcademyQuizResult(lesson, index, quiz, progress) {
+    const passed = quiz.score >= ACADEMY_PASS_SCORE;
+    const stars = academyStars(quiz.score);
+    const nextLesson = investmentLessons[index + 1];
+    const actions = [];
+    if (passed && nextLesson) {
+      actions.push(acEl('button', { type: 'button', class: 'ac-primary', onclick: () => openInvestmentLesson(nextLesson.id) },
+        `${tl('Келесі модуль', 'Следующий модуль', 'Next module')}: `, nextLesson.title, ' →'));
+    }
+    actions.push(acEl('button', { type: 'button', class: passed ? 'ac-secondary' : 'ac-primary', onclick: () => { academyCurrent.quiz = null; renderAcademyPlayer(); } },
+      `↻ ${tl('Квизді қайта тапсыру', 'Пройти квиз заново', 'Retake the quiz')}`));
+    if (!passed) {
+      actions.push(acEl('button', { type: 'button', class: 'ac-secondary', onclick: () => { academyCurrent.step = 'theory'; renderAcademyPlayer(); } },
+        `📖 ${tl('Теорияны қайталау', 'Повторить теорию', 'Review the theory')}`));
+    }
+    const confetti = passed
+      ? acEl('div', { class: 'ac-confetti', 'aria-hidden': 'true' }, Array.from({ length: 22 }, (_, confettiIndex) => acEl('i', { style: `--i:${confettiIndex}` })))
+      : null;
+    let message;
+    if (passed && !nextLesson) message = tl('Құттықтаймыз! Жалпы инвестиция курсын толық аяқтадыңыз.', 'Поздравляем! Вы полностью завершили курс общих инвестиций.', 'Congratulations! You have completed the whole investing course.');
+    else if (quiz.firstPass) message = tl('Модуль аяқталды! Келесі модуль ашылды.', 'Модуль пройден! Следующий модуль открыт.', 'Module complete! The next module is unlocked.');
+    else if (passed) message = tl('Жақсы нәтиже! XP жинау үшін 5/5 алып көріңіз.', 'Хороший результат! Попробуйте набрать 5/5 ради бонуса XP.', 'Nice! Try for 5/5 to earn the bonus XP.');
+    else message = tl(`Өту үшін кемінде ${ACADEMY_PASS_SCORE} дұрыс жауап керек. Теорияны қайталап, қайта тапсырыңыз.`, `Для прохождения нужно минимум ${ACADEMY_PASS_SCORE} верных ответа. Повторите теорию и попробуйте снова.`, `You need at least ${ACADEMY_PASS_SCORE} correct answers. Review the theory and try again.`);
+
+    return acEl('div', { class: `ac-step-body ac-result${passed ? ' passed' : ' failed'}` },
+      confetti,
+      acEl('div', { class: 'ac-result-score' },
+        acEl('span', { class: 'ac-result-stars', 'aria-label': `${stars}/3` }, '★'.repeat(stars) + '☆'.repeat(3 - stars)),
+        acEl('strong', {}, `${quiz.score} / ${quiz.questions.length}`),
+        acEl('small', {}, quiz.xpGained > 0 ? `+${quiz.xpGained} XP` : `${tl('Ең жақсы', 'Лучший', 'Best')}: ${progress.best}/5`)),
+      acEl('h4', {}, passed ? `🎉 ${tl('Квиз тапсырылды!', 'Квиз пройден!', 'Quiz passed!')}` : `💪 ${tl('Тағы бір рет көріңіз', 'Попробуйте ещё раз', 'Give it another go')}`),
+      acEl('p', {}, message),
+      acEl('div', { class: 'ac-step-actions' }, actions));
+  }
+
+  new MutationObserver(() => {
+    if (!localProfile) return;
+    renderInvestmentProgress();
+    if (investmentPathways.childElementCount) renderInvestmentPathways();
+    if (academyCurrent.lessonId) renderAcademyPlayer();
+    else if (investmentLessonPanel.querySelector('.ac-placeholder')) renderInvestmentLessonPlaceholder();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   function initializeInvestmentScenarioSimulation() {
     const startButton = document.querySelector('#investment-simulation-start');
@@ -4198,7 +4464,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
   document.querySelector('#investment-start-learning').addEventListener('click', openNextInvestmentLesson);
-  document.querySelector('#investment-resume-learning').addEventListener('click', openNextInvestmentLesson);
 
   let currentAssistantTab = 'home';
   const assistantViews = {

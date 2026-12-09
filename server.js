@@ -10,7 +10,8 @@ const publicFiles = new Map([
   ['/index.html', 'text/html; charset=utf-8'],
   ['/styles.css', 'text/css; charset=utf-8'],
   ['/script.js', 'text/javascript; charset=utf-8'],
-  ['/budget-game.js', 'text/javascript; charset=utf-8']
+  ['/budget-game.js', 'text/javascript; charset=utf-8'],
+  ['/academy-quizzes.js', 'text/javascript; charset=utf-8']
 ]);
 const upstreamTimeoutMs = 10000;
 const marketCacheTtlMs = 60 * 60 * 1000;

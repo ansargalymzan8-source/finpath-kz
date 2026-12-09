@@ -720,70 +720,28 @@
 
           <div class="general-investment-content" id="general-investment-content" hidden>
             <button class="academy-back-button" id="academy-back-to-overview" type="button"><span aria-hidden="true">←</span> Академияға қайту</button>
-          <header class="investment-welcome-hero">
+          <header class="investment-welcome-hero ac-hero">
             <div class="investment-welcome-copy">
               <span class="investment-eyebrow">ЖАЛПЫ ИНВЕСТИЦИЯ · БАСТАПҚЫ ДЕҢГЕЙ</span>
               <h1>Инвестицияны<br /><span>жүйелі үйреніңіз</span></h1>
-              <p>Қаржылық мақсаттан бастап активтерді таңдауға, тәуекелді бағалауға және саналы шешім қабылдауға дейінгі негізгі ұғымдарды ретімен үйреніңіз.</p>
+              <p>7 модуль. Әр модульде алдымен видеосабақ, содан кейін теория, соңында квиз. Әр қадам үшін XP жинап, деңгейіңді көтер.</p>
+              <div class="ac-flow" aria-hidden="true"><span>🎬 <b>Видео</b></span><i>→</i><span>📖 <b>Теория</b></span><i>→</i><span>🧠 <b>Квиз</b></span></div>
               <div class="investment-hero-actions">
-                <button class="investment-primary-button" id="investment-start-learning" type="button">Бірінші сабақты бастау <span aria-hidden="true">→</span></button>
-                <span class="investment-course-meta">7 қысқа сабақ <span aria-hidden="true">•</span> Өзіңізге ыңғайлы қарқынмен</span>
+                <button class="investment-primary-button" id="investment-start-learning" type="button">Оқуды жалғастыру <span aria-hidden="true">→</span></button>
               </div>
             </div>
-            <div class="investment-course-map" aria-label="Әр сабақтың оқу құрылымы">
-              <span class="investment-course-map-label">ӘР САБАҚТА</span>
-              <div><span>01</span><p><strong>Түсініңіз</strong><small>Қарапайым теория және терминдер</small></p></div>
-              <div><span>02</span><p><strong>Мысал көріңіз</strong><small>Күнделікті өмірмен байланыстыру</small></p></div>
-              <div><span>03</span><p><strong>Біліміңізді тексеріңіз</strong><small>Қысқа тест және түсіндірме</small></p></div>
-            </div>
+            <div class="ac-stats" id="ac-stats" aria-live="polite"></div>
           </header>
+          <p class="investment-progress-status" id="investment-progress-status" role="status" hidden></p>
 
-          <section class="investment-progress-card" aria-label="Оқу барысы">
-            <div class="investment-progress-intro">
-              <span class="investment-section-kicker">СІЗДІҢ КУРСЫҢЫЗ</span>
-              <h2>Оқу барысы</h2>
-              <p>Сабақ тестінен өткен сайын курс прогресі осы құрылғыда сақталады.</p>
-            </div>
-            <div class="investment-progress-meter">
-              <div class="investment-progress-numbers"><strong id="investment-progress-percent">0%</strong><span id="investment-progress-count">0 / 7 сабақ</span></div>
-              <div class="investment-progress-track" role="progressbar" aria-label="Инвестиция курсының орындалуы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="investment-progress-fill"></span></div>
-              <button class="investment-progress-link" id="investment-resume-learning" type="button">Келесі сабақты ашу <span aria-hidden="true">→</span></button>
-            </div>
-            <p class="investment-progress-status" id="investment-progress-status" role="status" hidden></p>
-          </section>
-
-          <section class="investment-notebook" aria-labelledby="investment-notebook-title">
-            <div class="investment-notebook-heading">
-              <div>
-                <span class="investment-section-kicker">ЖЕКЕ ОҚУ ДӘПТЕРІ</span>
-                <h2 id="investment-notebook-title">Мақсаттарыңыз бен ойларыңызды жазыңыз</h2>
-                <p>Жоспарыңызды және сабақтан түйгеніңізді өз сөзіңізбен белгілеңіз. Жазбалар осы құрылғыда сақталады.</p>
-              </div>
-              <span class="investment-notebook-icon" aria-hidden="true">✎</span>
-            </div>
-            <div class="investment-notebook-fields">
-              <label>
-                <span>Менің қаржылық мақсатым</span>
-                <textarea id="investment-notebook-goal" rows="3" maxlength="1200" placeholder="Мысалы: қандай мақсатқа, шамамен қашанға дейін ақша жинағым келеді?"></textarea>
-              </label>
-              <label>
-                <span>Сабақтан түйгенім және сұрақтарым</span>
-                <textarea id="investment-notebook-reflection" rows="5" maxlength="5000" placeholder="Қандай ой есте қалды? Нені әлі зерттеуім керек?"></textarea>
-              </label>
-            </div>
-            <div class="investment-notebook-footer">
-              <p id="investment-notebook-status" role="status" aria-live="polite">Жазбаларыңыз әлі сақталған жоқ.</p>
-              <button type="button" id="investment-notebook-save">Жазбаларды сақтау</button>
-            </div>
-          </section>
-
-          <section class="investment-pathways-section" id="investment-pathways-section" aria-labelledby="investment-pathways-title">
+          <section class="investment-pathways-section ac-course" id="investment-pathways-section" aria-labelledby="investment-pathways-title">
             <div class="investment-section-heading">
-              <div><span class="investment-section-kicker">ОҚУ ЖОСПАРЫ</span><h2 id="investment-pathways-title">Сабақтар ретімен</h2><p class="investment-section-description">Алғашқы сабақтан бастаңыз. Келесі модуль тек алдыңғы сабақтың тестіне дұрыс жауап берген соң ашылады.</p></div>
-              <span class="investment-pathway-count">7 модуль</span>
+              <div><span class="investment-section-kicker">КУРС КАРТАСЫ</span><h2 id="investment-pathways-title">7 модуль ретімен</h2><p class="investment-section-description">Келесі модуль алдыңғы модуль квизінен кемінде 4/5 алғанда ашылады. Әр модульден 140 XP жинауға болады.</p></div>
             </div>
-            <div class="investment-pathways-grid" id="investment-pathways"></div>
-            <section class="investment-lesson-panel" id="investment-lesson-panel" aria-live="polite"></section>
+            <div class="ac-layout">
+              <div class="ac-map" id="investment-pathways"></div>
+              <section class="investment-lesson-panel ac-player" id="investment-lesson-panel" aria-live="polite"></section>
+            </div>
           </section>
 
           <section class="investment-simulations-section" aria-labelledby="investment-simulations-title">
@@ -915,6 +873,31 @@
               <section class="investment-scenario-results" id="investment-simulation-results" aria-live="polite" hidden></section>
             </section>
             <p class="investment-disclaimer">График пен иллюстрациялар оқу мақсатында берілген. Нақты актив бағасы немесе инвестициялық ұсыныс емес.</p>
+          </section>
+
+          <section class="investment-notebook" aria-labelledby="investment-notebook-title">
+            <div class="investment-notebook-heading">
+              <div>
+                <span class="investment-section-kicker">ЖЕКЕ ОҚУ ДӘПТЕРІ · ҚОСЫМША</span>
+                <h2 id="investment-notebook-title">Мақсаттарыңыз бен ойларыңызды жазыңыз</h2>
+                <p>Жоспарыңызды және сабақтан түйгеніңізді өз сөзіңізбен белгілеңіз. Жазбалар осы құрылғыда сақталады.</p>
+              </div>
+              <span class="investment-notebook-icon" aria-hidden="true">✎</span>
+            </div>
+            <div class="investment-notebook-fields">
+              <label>
+                <span>Менің қаржылық мақсатым</span>
+                <textarea id="investment-notebook-goal" rows="3" maxlength="1200" placeholder="Мысалы: қандай мақсатқа, шамамен қашанға дейін ақша жинағым келеді?"></textarea>
+              </label>
+              <label>
+                <span>Сабақтан түйгенім және сұрақтарым</span>
+                <textarea id="investment-notebook-reflection" rows="5" maxlength="5000" placeholder="Қандай ой есте қалды? Нені әлі зерттеуім керек?"></textarea>
+              </label>
+            </div>
+            <div class="investment-notebook-footer">
+              <p id="investment-notebook-status" role="status" aria-live="polite">Жазбаларыңыз әлі сақталған жоқ.</p>
+              <button type="button" id="investment-notebook-save">Жазбаларды сақтау</button>
+            </div>
           </section>
           </div>
 
@@ -1373,6 +1356,7 @@
       </form>
     </dialog>
 
+    <script src="academy-quizzes.js"></script>
     <script src="script.js"></script>
     <script src="budget-game.js"></script>
   </body>
