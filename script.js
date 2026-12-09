@@ -2770,112 +2770,62 @@ document.addEventListener('DOMContentLoaded', () => {
     renderNews();
   }
 
-  function renderNews() {
-    const heldAssets = new Set(portfolioPositions.map((position) => normalizePortfolioAsset(position.asset)));
-    const homeNews = document.querySelector('#home-news-list');
-    const officialNews = document.querySelector('#official-news-list');
-    const latestNewsDate = companyNews.reduce((latest, story) => story.date > latest ? story.date : latest, companyNews[0].date);
-    document.querySelector('#news-updated-label').textContent = `Соңғы дерек: ${formatDate(new Date(`${latestNewsDate}T00:00:00`))}`;
+  // ---------- Жаңалықтар: data/news.json (GitHub Actions күн сайын жинайды) ----------
+  let liveNews = null;
+  let liveNewsTopic = 'all';
 
-    function createNewsCard(story) {
-      const card = document.createElement('article');
-      card.className = 'real-news-card';
-      const image = document.createElement('img');
-      image.className = story.imageType === 'logo' ? 'real-news-image real-news-image-logo' : 'real-news-image';
-      image.src = story.image;
-      image.alt = story.imageAlt;
-      image.loading = 'lazy';
-      image.referrerPolicy = 'no-referrer';
-      image.addEventListener('error', () => {
-        image.remove();
-        const fallback = document.createElement('div');
-        fallback.className = `news-visual-fallback news-visual-${story.asset}`;
-        const mark = document.createElement('span');
-        mark.textContent = story.ticker?.replace(/[^A-Z0-9]/g, '').slice(0, 3) || story.company.slice(0, 1);
-        const label = document.createElement('small');
-        label.textContent = story.company;
-        fallback.append(mark, label);
-        card.prepend(fallback);
-      }, { once: true });
-
-      const content = document.createElement('div');
-      content.className = 'real-news-content';
-      const meta = document.createElement('div');
-      meta.className = 'real-news-meta';
-      const [year, month, day] = story.date.split('-').map(Number);
-      const isHeldAsset = heldAssets.has(normalizePortfolioAsset(story.asset));
-      const language = uiPreferences.language;
-      const dateLabel = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-      meta.textContent = `${story.company} · ${dateLabel}${isHeldAsset ? ` · ${localizePhrase('Портфеліңізде бар', language)}` : ''}`;
-      const title = document.createElement('h3');
-      title.textContent = localizePhrase(story.headline, language);
-      const summary = document.createElement('p');
-      summary.textContent = localizePhrase(story.summary, language);
-      const impact = document.createElement('div');
-      impact.className = 'news-impact';
-      const impactHeading = document.createElement('strong');
-      impactHeading.textContent = localizePhrase('Инвестор үшін маңызы', language);
-      const impactText = document.createElement('span');
-      impactText.textContent = localizePhrase(story.impact, language);
-      impact.append(impactHeading, impactText);
-      const source = document.createElement('a');
-      source.className = 'real-news-source';
-      source.href = story.url;
-      source.target = '_blank';
-      source.rel = 'noopener noreferrer';
-      source.textContent = `${localizePhrase('Дереккөз:', language)} ${story.source} ↗`;
-      content.append(meta, title, summary, impact, source);
-      card.append(image, content);
-      return card;
+  async function loadLiveNews() {
+    if (liveNews) return liveNews;
+    try {
+      const response = await fetch(`data/news.json?t=${Math.floor(Date.now() / 600000)}`);
+      if (response.ok) liveNews = await response.json();
+    } catch {
+      liveNews = null;
     }
+    return liveNews;
+  }
 
-    if (homeNews) {
-      if (!homeNews.dataset.navigationBound) {
-        homeNews.addEventListener('click', (event) => {
-          const button = event.target.closest('[data-open-page]');
-          if (!button) return;
-          const tab = assistantTabByPage[button.dataset.openPage];
-          if (tab) activateAssistantTab(tab);
-        });
-        homeNews.dataset.navigationBound = 'true';
-      }
-      const matchingStories = companyNews
-        .filter((story) => heldAssets.has(story.asset))
-        .sort((first, second) => second.date.localeCompare(first.date));
-      homeNews.replaceChildren(...matchingStories.map(createNewsCard));
-      if (matchingStories.length === 0) {
-        const empty = document.createElement('p');
-        empty.className = 'real-news-empty';
-        const heldNames = [...heldAssets]
-          .filter((asset) => portfolioAssets[asset])
-          .map((asset) => portfolioAssets[asset]);
-        empty.textContent = heldNames.length
-          ? `${heldNames.join(', ')} бойынша жаңа ресми жарияланым бұл шолуда жоқ. Барлық жаңалықтарды ашып, басқа компанияларды да тексеріңіз.`
-          : 'Портфеліңізде компания акциясы жоқ. Компания қоссаңыз, оған қатысты жаңалықтар осы жерде көрсетіледі.';
-        homeNews.append(empty);
-        const openNews = document.createElement('button');
-        openNews.type = 'button';
-        openNews.className = 'dashboard-link';
-        openNews.dataset.openPage = 'news';
-        openNews.textContent = 'Барлық жаңалықтарды ашу →';
-        homeNews.append(openNews);
-      }
+  function createLiveNewsCard(item) {
+    const card = acEl('article', { class: `live-news-card is-${item.topic}` },
+      acEl('div', { class: 'live-news-meta' },
+        acEl('span', { class: 'live-news-tag' }, item.topic === 'fraud' ? 'Алаяқтық' : 'Инвестиция'),
+        acEl('span', {}, `${item.source} · ${formatDate(new Date(item.date))}`)),
+      acEl('h3', {}, item.title),
+      item.summary ? acEl('p', {}, item.summary) : null);
+    if (/^https?:\/\//.test(item.link)) {
+      card.append(acEl('a', { href: item.link, target: '_blank', rel: 'noopener noreferrer', class: 'live-news-link' }, 'Толық оқу ↗'));
     }
+    return card;
+  }
 
-    if (officialNews) {
-      const filters = Array.from(document.querySelectorAll('[data-news-filter]'));
-      const showStories = (filter) => {
-        const stories = companyNews
-          .filter((story) => filter === 'all' || story.asset === filter)
-          .sort((first, second) => second.date.localeCompare(first.date));
-        officialNews.replaceChildren(...stories.map(createNewsCard));
-        if (filters.length) filters.forEach((button) => button.classList.toggle('active', button.dataset.newsFilter === filter));
-      };
-      showStories('all');
-      filters.forEach((button) => {
-        button.onclick = () => showStories(button.dataset.newsFilter);
+  function drawLiveNews() {
+    const items = (liveNews && Array.isArray(liveNews.items)) ? liveNews.items : [];
+    const language = uiPreferences.language;
+    // Таңдалған тілдегі жаңалықтар алдымен, қалған тілдер астында.
+    const pool = [...items.filter((item) => item.lang === language), ...items.filter((item) => item.lang !== language)];
+    const updated = liveNews ? `Жаңартылды: ${formatDate(new Date(liveNews.updatedAt))}` : 'Жаңалықтар жүктелмеді';
+    const updatedLabel = document.querySelector('#live-news-updated');
+    if (updatedLabel) updatedLabel.textContent = updated;
+    const homeLabel = document.querySelector('#news-updated-label');
+    if (homeLabel) homeLabel.textContent = updated;
+
+    const list = document.querySelector('#official-news-list');
+    if (list) {
+      const shown = pool.filter((item) => liveNewsTopic === 'all' || item.topic === liveNewsTopic).slice(0, 40);
+      list.replaceChildren(...(shown.length ? shown.map(createLiveNewsCard)
+        : [acEl('p', { class: 'real-news-empty' }, liveNewsTopic === 'fraud' ? 'Соңғы күндері алаяқтық туралы жаңалық болмады. Төмендегі белгілерді есте сақтаңыз.' : 'Жаңалықтар әзірге жоқ.')]));
+      document.querySelector('#fraud-tips').hidden = liveNewsTopic !== 'fraud';
+      document.querySelectorAll('[data-news-topic]').forEach((button) => {
+        button.classList.toggle('active', button.dataset.newsTopic === liveNewsTopic);
+        button.onclick = () => { liveNewsTopic = button.dataset.newsTopic; drawLiveNews(); };
       });
     }
+    const home = document.querySelector('#home-news-list');
+    if (home) home.replaceChildren(...pool.filter((item) => item.topic === 'invest').slice(0, 4).map(createLiveNewsCard));
+  }
+
+  function renderNews() {
+    loadLiveNews().then(drawLiveNews);
   }
 
   function renderPortfolio() {
@@ -4409,6 +4359,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderInvestmentProgress();
     if (investmentPathways.childElementCount) renderInvestmentPathways();
     if (academyCurrent.lessonId) renderAcademyPlayer();
+    if (liveNews) drawLiveNews();
     if (!document.querySelector('.profile-page').hidden) renderProfile();
     else if (investmentLessonPanel.querySelector('.ac-placeholder')) renderInvestmentLessonPlaceholder();
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });

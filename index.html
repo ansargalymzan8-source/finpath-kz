@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" />
-    <link rel="stylesheet" href="styles.css?v=20261210d" />
+    <link rel="stylesheet" href="styles.css?v=20261210e" />
   </head>
   <body>
     <section class="welcome-screen" id="welcome-screen" aria-label="FinPath KZ кіріспесі">
@@ -521,42 +521,33 @@
 
         <section class="page-view news-page" data-view="news" hidden>
           <header class="portfolio-hero news-hero">
-            <div class="hero-tag">FINPATH · NEWS</div>
             <h1 data-i18n="page.news">Нарық жаңалықтары</h1>
-            <p>Әлемдегі ірі компаниялар туралы жаңалықтар мен оларды түсінуге арналған қысқаша мәлімет.</p>
+            <p>Инвестиция, нарық және қаржылық алаяқтық туралы соңғы жаңалықтар. Күн сайын автоматты жаңарады.</p>
           </header>
 
-          <div class="news-panel official-news-panel">
-            <div class="news-tag">FINPATH · MARKET BRIEFING · 11.11.2026</div>
-            <div class="news-header">
-              <div><h2 data-i18n="news.readClearly">Нарықты қысқа әрі түсінікті оқыңыз</h2><p class="news-header-lead" data-i18n="news.lead">Компанияға қатысты ақпаратты, дереккөзді және инвестор үшін ықтимал маңызын тексеріңіз.</p></div>
-              <span class="news-live-badge"><i></i> 10 компания · 11.11.2026</span>
+          <div class="live-news-panel">
+            <div class="live-news-toolbar">
+              <div class="news-filter-bar" role="group" aria-label="Жаңалықтарды сүзу">
+                <button type="button" class="news-filter active" data-news-topic="all">Барлығы</button>
+                <button type="button" class="news-filter" data-news-topic="invest">Инвестиция мен нарық</button>
+                <button type="button" class="news-filter" data-news-topic="fraud">Алаяқтық</button>
+              </div>
+              <span class="live-news-updated" id="live-news-updated">Жүктелуде...</span>
             </div>
-            <div class="news-insight-strip">
-              <article><span class="news-insight-icon">01</span><div><strong>Компания не айтты?</strong><p>Ресми дереккөздегі негізгі факт.</p></div></article>
-              <article><span class="news-insight-icon">02</span><div><strong>Неге маңызды?</strong><p>Өнім, табыс немесе сұранысқа ықпалы.</p></div></article>
-              <article><span class="news-insight-icon">03</span><div><strong>Инвестор не істейді?</strong><p>Асықпай тексеретін келесі қадам.</p></div></article>
-            </div>
-            <div class="news-filter-bar" role="group" aria-label="Жаңалықтарды сүзу">
-              <button type="button" class="news-filter active" data-news-filter="all">Барлығы</button>
-              <button type="button" class="news-filter" data-news-filter="apple">Apple</button>
-              <button type="button" class="news-filter" data-news-filter="microsoft">Microsoft</button>
-              <button type="button" class="news-filter" data-news-filter="nvidia">NVIDIA</button>
-              <button type="button" class="news-filter" data-news-filter="amazon">Amazon</button>
-              <button type="button" class="news-filter" data-news-filter="alphabet">Alphabet</button>
-              <button type="button" class="news-filter" data-news-filter="meta">Meta</button>
-              <button type="button" class="news-filter" data-news-filter="tesla">Tesla</button>
-              <button type="button" class="news-filter" data-news-filter="broadcom">Broadcom</button>
-              <button type="button" class="news-filter" data-news-filter="walmart">Walmart</button>
-              <button type="button" class="news-filter" data-news-filter="berkshire">Berkshire</button>
-            </div>
-            <div class="real-news-list" id="official-news-list" aria-live="polite"></div>
-            <div class="news-next-step"><strong>Оқығаннан кейін тексеріңіз</strong><span>Компания жаңалығы баға міндетті түрде өседі деген белгі емес.</span><button class="news-action-button" type="button" data-open-page="research">Активті зерттеуге өту →</button></div>
+            <aside class="fraud-tips" id="fraud-tips" hidden>
+              <h2>Алаяқтықтың 4 белгісі</h2>
+              <ul>
+                <li><strong>Кепілді жоғары табыс</strong> уәде етеді: «айына 30%», «тәуекелсіз».</li>
+                <li><strong>Асықтырады:</strong> «тек бүгін», «орын аз қалды».</li>
+                <li><strong>Код немесе құпиясөз</strong> сұрайды: SMS-код, CVV, PIN.</li>
+                <li><strong>Достарыңды әкел</strong> деп бонус береді: бұл қаржы пирамидасының белгісі.</li>
+              </ul>
+              <p>Күмәнді ұсыныс болса, банкке өзіңіз ресми нөмір арқылы хабарласыңыз.</p>
+            </aside>
+            <div class="live-news-list" id="official-news-list" aria-live="polite"></div>
           </div>
 
-          <footer class="research-footer">
-            Қысқаша шолулар 2026 жылғы 11 қарашада жарияланған материалдарға негізделген. Толық мәтінді әр жаңалықтағы дереккөзден оқыңыз; сарапшы пікірі немесе бір күндік баға қозғалысы болашақ кіріске кепіл емес.
-          </footer>
+          <footer class="research-footer">Жаңалықтар ақпарат құралдарының ашық RSS арналарынан алынады: тақырыбы мен қысқа үзіндісі ғана көрсетіледі. Толық мәтінін дереккөздің өз сайтынан оқыңыз.</footer>
         </section>
 
         <section class="page-view academy-page" data-view="academy" hidden>
@@ -1256,12 +1247,12 @@
       </form>
     </dialog>
 
-    <script src="icons.js?v=20261210d"></script>
-    <script src="cloud.js?v=20261210d"></script>
-    <script src="academy-quizzes.js?v=20261210d"></script>
-    <script src="script.js?v=20261210d"></script>
-    <script src="budget-game.js?v=20261210d"></script>
-    <script src="daily-course.js?v=20261210d"></script>
-    <script src="certificate.js?v=20261210d"></script>
+    <script src="icons.js?v=20261210e"></script>
+    <script src="cloud.js?v=20261210e"></script>
+    <script src="academy-quizzes.js?v=20261210e"></script>
+    <script src="script.js?v=20261210e"></script>
+    <script src="budget-game.js?v=20261210e"></script>
+    <script src="daily-course.js?v=20261210e"></script>
+    <script src="certificate.js?v=20261210e"></script>
   </body>
 </html>

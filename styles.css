@@ -13846,3 +13846,121 @@ body.role-adult :is(.not-adult, .pf-section:has(#pf-class), #student-messages, #
 .research-controls {
   grid-template-columns: minmax(220px, 340px);
 }
+
+/* ===================== Жаңалықтар (автоматты) ===================== */
+.live-news-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.live-news-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.live-news-updated {
+  color: var(--fp-muted);
+  font-size: .9rem;
+}
+
+.live-news-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.live-news-card {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--fp-line);
+  border-top: 4px solid var(--fp-green);
+  border-radius: var(--fp-radius);
+  background: var(--fp-surface);
+}
+
+.live-news-card.is-fraud {
+  border-top-color: var(--fp-red);
+}
+
+.live-news-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  color: var(--fp-muted);
+  font-size: .82rem;
+}
+
+.live-news-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--fp-surface-2);
+  color: var(--fp-green-strong);
+  font-weight: 700;
+}
+
+.is-fraud .live-news-tag {
+  background: rgba(200, 70, 58, .12);
+  color: var(--fp-red);
+}
+
+.main-panel .live-news-card h3 {
+  margin: 0;
+  color: var(--fp-ink);
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.live-news-card p {
+  margin: 0;
+  color: var(--fp-muted);
+  line-height: 1.5;
+}
+
+.live-news-link {
+  justify-self: start;
+  margin-top: 4px;
+  color: var(--fp-green-strong);
+  font-weight: 600;
+}
+
+.fraud-tips {
+  padding: 18px 20px;
+  border: 1px solid var(--fp-line);
+  border-left: 6px solid var(--fp-red);
+  border-radius: var(--fp-radius);
+  background: var(--fp-surface);
+}
+
+.main-panel .fraud-tips h2 {
+  margin: 0 0 10px;
+  color: var(--fp-ink);
+  font-size: 1.15rem;
+}
+
+.fraud-tips ul {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding-left: 20px;
+  color: var(--fp-text);
+}
+
+.fraud-tips p {
+  margin: 0;
+  color: var(--fp-muted);
+}
+
+html[data-theme="dark"] .main-panel :is(.live-news-card, .fraud-tips) {
+  border-color: var(--fp-line);
+  background: var(--fp-surface);
+}
+
+html[data-theme="dark"] .main-panel .live-news-card { border-top-color: var(--fp-green); }
+html[data-theme="dark"] .main-panel .live-news-card.is-fraud { border-top-color: var(--fp-red); }
+html[data-theme="dark"] .main-panel .fraud-tips { border-left-color: var(--fp-red); }

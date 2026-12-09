@@ -11,6 +11,7 @@ const publicFiles = new Map([
   ['/styles.css', 'text/css; charset=utf-8'],
   ['/script.js', 'text/javascript; charset=utf-8'],
   ['/data/prices.json', 'application/json; charset=utf-8'],
+  ['/data/news.json', 'application/json; charset=utf-8'],
   ['/data/market/tesla.json', 'application/json; charset=utf-8'],
   ['/data/market/apple.json', 'application/json; charset=utf-8'],
   ['/data/market/nvidia.json', 'application/json; charset=utf-8'],
