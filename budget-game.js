@@ -11,6 +11,7 @@
   const tr = (value) => (value && typeof value === 'object' ? value[lang()] : value);
   const money = (value) => `${new Intl.NumberFormat('ru-RU').format(Math.round(value))} ₸`;
   const BEST_KEY = 'finpath-budget-game-best';
+  const ic = (name, size = 20) => window.FinPathIcons.icon(name, { size });
 
   const UI = {
     kicker: L('ҚАРЖЫЛЫҚ САУАТТЫЛЫҚ · ОЙЫН', 'ФИНАНСОВАЯ ГРАМОТНОСТЬ · ИГРА', 'FINANCIAL LITERACY · GAME'),
@@ -99,13 +100,13 @@
   };
 
   const CATEGORIES = [
-    { id: 'housing', icon: '🏠', color: '#7c8cf8', group: 'needs', name: L('Тұрғын үй', 'Жильё', 'Housing') },
-    { id: 'food', icon: '🍎', color: '#35c48a', group: 'needs', name: L('Тамақ', 'Еда', 'Food') },
-    { id: 'transport', icon: '🚌', color: '#f2b544', group: 'needs', name: L('Жол', 'Проезд', 'Transport') },
-    { id: 'phone', icon: '📱', color: '#4cb7e8', group: 'needs', name: L('Байланыс', 'Связь', 'Phone') },
-    { id: 'fun', icon: '🎉', color: '#f0719b', group: 'wants', name: L('Ойын-сауық', 'Развлечения', 'Fun') },
-    { id: 'reserve', icon: '🛟', color: '#a782f2', group: 'savings', name: L('Резерв', 'Резерв', 'Reserve'), hint: L('күтпеген шығынға', 'на непредвиденное', 'for surprises') },
-    { id: 'savings', icon: '🐷', color: '#18a66d', group: 'savings', name: L('Жинақ', 'Накопления', 'Savings'), hint: L('өзіңе төле', 'заплати себе', 'pay yourself') }
+    { id: 'housing', icon: 'home', color: '#7c8cf8', group: 'needs', name: L('Тұрғын үй', 'Жильё', 'Housing') },
+    { id: 'food', icon: 'food', color: '#35c48a', group: 'needs', name: L('Тамақ', 'Еда', 'Food') },
+    { id: 'transport', icon: 'bus', color: '#f2b544', group: 'needs', name: L('Жол', 'Проезд', 'Transport') },
+    { id: 'phone', icon: 'phone', color: '#4cb7e8', group: 'needs', name: L('Байланыс', 'Связь', 'Phone') },
+    { id: 'fun', icon: 'ticket', color: '#f0719b', group: 'wants', name: L('Ойын-сауық', 'Развлечения', 'Fun') },
+    { id: 'reserve', icon: 'shield', color: '#a782f2', group: 'savings', name: L('Резерв', 'Резерв', 'Reserve'), hint: L('күтпеген шығынға', 'на непредвиденное', 'for surprises') },
+    { id: 'savings', icon: 'piggy', color: '#18a66d', group: 'savings', name: L('Жинақ', 'Накопления', 'Savings'), hint: L('өзіңе төле', 'заплати себе', 'pay yourself') }
   ];
   const SOURCE_NAMES = {
     reserve: L('резерв', 'резерв', 'reserve'),
@@ -115,21 +116,21 @@
 
   const ROLES = [
     {
-      id: 'pupil', icon: '🎒', scale: 0.2, step: 500, income: 30000,
+      id: 'pupil', icon: 'backpack', scale: 0.2, step: 500, income: 30000,
       name: L('Мектеп оқушысы', 'Школьник', 'School student'),
       about: L('Ата-анаң ай сайын қалта ақша береді. Тамақ үйде, бірақ мектепте тамақтану, жол мен байланыс — өзіңнен.', 'Родители дают карманные деньги на месяц. Дома кормят, но обеды в школе, проезд и связь — на тебе.', 'Your parents give you monthly pocket money. Meals at home are covered, but school lunches, transport and phone are on you.'),
       incomeNote: L('қалта ақша', 'карманные деньги', 'pocket money'),
       fixed: { housing: 0 }, min: { food: 9000, transport: 3000, phone: 2500 }
     },
     {
-      id: 'student', icon: '🎓', scale: 0.45, step: 1000, income: 150000,
+      id: 'student', icon: 'graduation', scale: 0.45, step: 1000, income: 150000,
       name: L('Студент', 'Студент', 'University student'),
       about: L('Шәкіртақы мен кешкі жартылай жұмыс. Жатақханада тұрасың, тамақ пен жолды өзің төлейсің.', 'Стипендия и подработка по вечерам. Живёшь в общежитии, еду и проезд оплачиваешь сам.', 'A scholarship plus an evening part-time job. You live in a dorm and pay for food and transport yourself.'),
       incomeNote: L('шәкіртақы + жұмыс', 'стипендия + подработка', 'scholarship + job'),
       fixed: { housing: 30000 }, min: { food: 45000, transport: 7000, phone: 4000 }
     },
     {
-      id: 'worker', icon: '💼', scale: 1, step: 1000, income: 380000,
+      id: 'worker', icon: 'briefcase', scale: 1, step: 1000, income: 380000,
       name: L('Жас маман', 'Молодой специалист', 'Young professional'),
       about: L('Алғашқы жұмыс, салықтан кейінгі жалақы. Пәтер жалдайсың, коммуналдық төлемдер де өзіңде.', 'Первая работа, зарплата после налогов. Снимаешь квартиру и сам платишь коммунальные услуги.', 'Your first job, take-home pay after tax. You rent a flat and pay the utilities yourself.'),
       incomeNote: L('жалақы', 'зарплата', 'salary'),
@@ -140,7 +141,7 @@
   // Сомалар «Жас маман» үшін; басқа кейіпкерлерге scale арқылы азайтылады.
   const EVENTS = [
     {
-      id: 'phone-broken', icon: '📱',
+      id: 'phone-broken', icon: 'phone',
       title: L('Телефон экраны сынды', 'Разбился экран телефона', 'Your phone screen cracked'),
       text: L('Телефон қолыңнан түсіп кетті, экранының жартысы жарылды.', 'Телефон выскользнул из рук, половина экрана в трещинах.', 'The phone slipped out of your hand and half the screen is cracked.'),
       choices: [
@@ -153,7 +154,7 @@
       ]
     },
     {
-      id: 'birthday', icon: '🎂',
+      id: 'birthday', icon: 'cake',
       title: L('Досыңның туған күні', 'День рождения друга', "Your friend's birthday"),
       text: L('Жақын досың сенбіде туған күнін тойлайды.', 'Лучший друг празднует день рождения в субботу.', 'Your best friend is celebrating on Saturday.'),
       choices: [
@@ -166,7 +167,7 @@
       ]
     },
     {
-      id: 'sale', icon: '🏷️',
+      id: 'sale', icon: 'tag',
       title: L('Үлкен жеңілдік: кроссовка 40% арзан', 'Большая скидка: кроссовки на 40% дешевле', 'Big sale: sneakers 40% off'),
       text: L('Сүйікті дүкенде «тек бүгін» деген жеңілдік басталды.', 'В любимом магазине началась распродажа «только сегодня».', 'Your favourite shop has a "today only" sale.'),
       choices: [
@@ -177,7 +178,7 @@
       ]
     },
     {
-      id: 'scam', icon: '💬',
+      id: 'scam', icon: 'message',
       title: L('Күдікті SMS', 'Подозрительное SMS', 'A suspicious text'),
       text: L('«Банк: картаңыз бұғатталды. Ашу үшін SMS-кодты осы нөмірге жіберіңіз».', '«Банк: ваша карта заблокирована. Для разблокировки отправьте SMS-код на этот номер».', '"Bank: your card is blocked. Send the SMS code to this number to unlock it."'),
       choices: [
@@ -188,7 +189,7 @@
       ]
     },
     {
-      id: 'sick', icon: '🤒',
+      id: 'sick', icon: 'thermometer',
       title: L('Ауырып қалдың', 'Ты заболел', 'You got sick'),
       text: L('Тұмау тиді, басың ауырып, қызуың көтерілді.', 'Простуда: болит голова и поднялась температура.', 'You caught a cold, with a headache and a fever.'),
       choices: [
@@ -199,7 +200,7 @@
       ]
     },
     {
-      id: 'side-job', icon: '💡',
+      id: 'side-job', icon: 'bulb',
       title: L('Қосымша табыс мүмкіндігі', 'Возможность подработать', 'A chance to earn extra'),
       text: L('Демалыс күндері бір шағын жұмыс ұсынылды: біреуге сабақ түсіндіру немесе шағын тапсырыс.', 'На выходных предложили небольшую работу: помочь с уроками или выполнить заказ.', 'Someone offers a small weekend job: tutoring or a quick gig.'),
       choices: [
@@ -210,7 +211,7 @@
       ]
     },
     {
-      id: 'late', icon: '🚕',
+      id: 'late', icon: 'car',
       title: L('Кешігіп барасың', 'Ты опаздываешь', "You're running late"),
       text: L('Автобус кетіп қалды, сабаққа немесе жұмысқа кешігесің.', 'Автобус ушёл, ты опаздываешь на учёбу или работу.', 'You missed the bus and will be late.'),
       choices: [
@@ -221,7 +222,7 @@
       ]
     },
     {
-      id: 'loan-ad', icon: '💸', roles: ['student', 'worker'],
+      id: 'loan-ad', icon: 'banknote', roles: ['student', 'worker'],
       title: L('«Бірінші несие 0%!»', '«Первый займ под 0%!»', '"First loan at 0%!"'),
       text: L('Телефонға жарнама келді: «5 минутта картаңызға ақша. Анықтама керек емес».', 'Пришла реклама: «Деньги на карту за 5 минут. Без справок».', 'An ad pops up: "Money on your card in 5 minutes. No paperwork."'),
       choices: [
@@ -232,7 +233,7 @@
       ]
     },
     {
-      id: 'lend', icon: '🤝', roles: ['pupil'],
+      id: 'lend', icon: 'handshake', roles: ['pupil'],
       title: L('Досың қарыз сұрайды', 'Друг просит в долг', 'A friend asks to borrow money'),
       text: L('Сыныптасың: «Келесі аптада қайтарамын, қарызға бере тұршы» дейді.', 'Одноклассник: «Одолжи, верну на следующей неделе».', 'A classmate says: "Lend me some, I\'ll pay you back next week."'),
       choices: [
@@ -243,7 +244,7 @@
       ]
     },
     {
-      id: 'gift-money', icon: '👵',
+      id: 'gift-money', icon: 'gift',
       title: L('Әжең ақша берді', 'Бабушка дала денег', 'Grandma gave you money'),
       text: L('Әжең қонаққа келіп: «Өзіңе бірдеңе ал» деп ақша берді.', 'Бабушка пришла в гости и дала денег: «Купи себе что-нибудь».', 'Grandma visits and gives you money: "Buy yourself something."'),
       choices: [
@@ -254,7 +255,7 @@
       ]
     },
     {
-      id: 'subscription', icon: '📺',
+      id: 'subscription', icon: 'tv',
       title: L('Жазылым автоматты төленді', 'Подписка списалась автоматически', 'A subscription renewed automatically'),
       text: L('Тегін сынақ мерзімі бітті, картадан стриминг жазылымы ұсталды.', 'Бесплатный период закончился, с карты списали плату за стриминг.', 'The free trial ended and a streaming fee was charged.'),
       choices: [
@@ -265,7 +266,7 @@
       ]
     },
     {
-      id: 'cafe', icon: '🍔',
+      id: 'cafe', icon: 'coffee',
       title: L('Достар кафеге шақырды', 'Друзья зовут в кафе', 'Friends invite you to a cafe'),
       text: L('Сабақтан кейін бәрі фастфудқа барғысы келеді.', 'После занятий все хотят пойти в фастфуд.', 'After class everyone wants fast food.'),
       choices: [
@@ -278,7 +279,7 @@
       ]
     },
     {
-      id: 'utilities', icon: '🧾', roles: ['student', 'worker'],
+      id: 'utilities', icon: 'receipt', roles: ['student', 'worker'],
       title: L('Коммуналдық төлем көтерілді', 'Выросли коммунальные платежи', 'Utility bills went up'),
       text: L('Осы айдағы жылу мен жарық төлемі күткеннен қымбат болды.', 'Счёт за отопление и свет в этом месяце оказался выше ожидаемого.', 'This month the heating and electricity bill is higher than expected.'),
       choices: [
@@ -287,7 +288,7 @@
       ]
     },
     {
-      id: 'school-trip', icon: '🚌', roles: ['pupil'],
+      id: 'school-trip', icon: 'map', roles: ['pupil'],
       title: L('Сынып экскурсияға барады', 'Класс едет на экскурсию', 'Your class is going on a trip'),
       text: L('Сенбіде бүкіл сынып музейге және табиғатқа барады.', 'В субботу весь класс едет в музей и на природу.', 'On Saturday the whole class is going to a museum and the countryside.'),
       choices: [
@@ -298,7 +299,7 @@
       ]
     },
     {
-      id: 'game-skin', icon: '🎮', roles: ['pupil', 'student'],
+      id: 'game-skin', icon: 'gamepad', roles: ['pupil', 'student'],
       title: L('Ойынға жаңа скин шықты', 'В игре вышел новый скин', 'A new in-game skin dropped'),
       text: L('Сүйікті ойыныңда шектеулі уақытқа ғана сатылатын скин пайда болды.', 'В любимой игре появился скин, который продаётся ограниченное время.', 'Your favourite game has a limited-time skin.'),
       choices: [
@@ -309,7 +310,7 @@
       ]
     },
     {
-      id: 'course', icon: '📚',
+      id: 'course', icon: 'book',
       title: L('Онлайн курсқа жеңілдік', 'Скидка на онлайн-курс', 'A discount on an online course'),
       text: L('Ағылшын тілі немесе бағдарламалау курсына жарты бағамен жазылуға болады.', 'Можно записаться на курс английского или программирования за полцены.', 'You can join an English or coding course at half price.'),
       choices: [
@@ -320,7 +321,7 @@
       ]
     },
     {
-      id: 'cashback', icon: '💳',
+      id: 'cashback', icon: 'card',
       title: L('Кэшбэк түсті', 'Пришёл кэшбэк', 'Cashback arrived'),
       text: L('Өткен айдағы сатып алуларың үшін картаңа кэшбэк қайтарылды.', 'За покупки прошлого месяца на карту вернулся кэшбэк.', 'Cashback from last month\'s purchases landed on your card.'),
       choices: [
@@ -403,8 +404,7 @@
 
   function header() {
     return h('header', { class: 'bg-hero' },
-      h('div', { class: 'bg-hero-sky', 'aria-hidden': 'true' },
-        ['🪙', '💸', '🪙', '✨', '🪙', '💰'].map((icon, index) => h('span', { class: `bg-float bg-float-${index + 1}` }, icon))),
+      h('div', { class: 'bg-hero-mark', 'aria-hidden': 'true' }, ic('wallet', 120)),
       h('div', { class: 'bg-hero-copy' },
         h('span', { class: 'bg-kicker' }, tr(UI.kicker)),
         h('h1', {}, tr(UI.title)),
@@ -420,7 +420,7 @@
       'aria-pressed': String(role.id === state.roleId),
       onclick: () => { state.roleId = role.id; render(); }
     },
-    h('span', { class: 'bg-role-avatar', 'aria-hidden': 'true' }, role.icon),
+    h('span', { class: 'bg-role-avatar', 'aria-hidden': 'true' }, ic(role.icon, 28)),
     h('strong', {}, tr(role.name)),
     h('span', { class: 'bg-role-income' }, money(role.income), h('small', {}, ` · ${tr(role.incomeNote)}`)),
     h('p', {}, tr(role.about))));
@@ -512,7 +512,7 @@
           oninput: (event) => { state.alloc[category.id] = Number(event.target.value); updatePlan(); }
         });
       return h('div', { class: `bg-alloc-row${below ? ' below' : ''}`, 'data-cat': category.id },
-        h('span', { class: 'bg-alloc-icon', style: `--bg-color:${category.color}`, 'aria-hidden': 'true' }, category.icon),
+        h('span', { class: 'bg-alloc-icon', style: `--bg-color:${category.color}`, 'aria-hidden': 'true' }, ic(category.icon, 22)),
         h('div', { class: 'bg-alloc-main' },
           h('div', { class: 'bg-alloc-label' },
             h('strong', {}, tr(category.name)),
@@ -533,10 +533,10 @@
         h('section', { class: 'bg-panel' },
           h('div', { class: 'bg-panel-heading' },
             h('div', {}, h('h2', {}, tr(UI.planTitle)), h('p', {}, tr(UI.planLead))),
-            h('span', { class: 'bg-role-chip' }, `${role.icon} ${tr(role.name)} · ${money(role.income)}`)),
+            h('span', { class: 'bg-role-chip' }, ic(role.icon, 16), `${tr(role.name)}, ${money(role.income)}`)),
           h('div', { class: 'bg-alloc-list' }, rows),
           h('div', { class: 'bg-plan-tools' },
-            h('button', { type: 'button', class: 'bg-ghost', onclick: () => { fillByRule(); render(); } }, `⚖️ ${tr(UI.autofill)}`),
+            h('button', { type: 'button', class: 'bg-ghost', onclick: () => { fillByRule(); render(); } }, ic('scale', 18), tr(UI.autofill)),
             h('button', { type: 'button', class: 'bg-ghost', onclick: () => { EDITABLE.forEach((id) => { state.alloc[id] = 0; }); render(); } }, tr(UI.reset)))),
         h('aside', { class: 'bg-panel bg-summary' },
           h('div', { class: 'bg-donut' }, donut(role),
@@ -707,14 +707,14 @@
   function hud() {
     const month = state.month;
     const chip = (icon, label, value, extra = '') => h('div', { class: `bg-hud-chip ${extra}` },
-      h('span', { 'aria-hidden': 'true' }, icon), h('small', {}, tr(label)), h('strong', {}, value));
-    const moodIcon = month.mood >= 70 ? '😄' : month.mood >= 45 ? '🙂' : month.mood >= 25 ? '😕' : '😣';
+      h('span', { 'aria-hidden': 'true' }, ic(icon, 22)), h('small', {}, tr(label)), h('strong', {}, value));
+    const moodIcon = month.mood >= 70 ? 'smile' : month.mood >= 45 ? 'neutral' : month.mood >= 25 ? 'frown' : 'sad';
     return h('div', { class: 'bg-hud' },
-      chip('👛', UI.wallet, money(month.env.cash)),
-      chip('🐷', UI.savings, money(month.env.savings)),
-      chip('📉', UI.debt, money(month.debt), month.debt > 0 ? 'danger' : ''),
+      chip('wallet', UI.wallet, money(month.env.cash)),
+      chip('piggy', UI.savings, money(month.env.savings)),
+      chip('trendDown', UI.debt, money(month.debt), month.debt > 0 ? 'danger' : ''),
       h('div', { class: 'bg-hud-chip bg-hud-mood' },
-        h('span', { 'aria-hidden': 'true' }, moodIcon), h('small', {}, tr(UI.mood)),
+        h('span', { 'aria-hidden': 'true' }, ic(moodIcon, 22)), h('small', {}, tr(UI.mood)),
         h('div', { class: 'bg-mood-track', role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(month.mood), 'aria-label': tr(UI.mood) },
           h('i', { style: `width:${month.mood}%` }))));
   }
@@ -726,7 +726,7 @@
       h('div', { class: 'bg-road-line' }, h('i', { style: `width:${progress * 100}%` })),
       [0, 1, 2, 3].map((week) => h('span', { class: `bg-road-stop${week < month.week ? ' done' : week === month.week ? ' active' : ''}`, style: `left:${week * 33.333}%` },
         h('b', {}, String(week + 1)), h('small', {}, lang() === 'en' ? `${tr(UI.week)} ${week + 1}` : `${week + 1}${tr(UI.weekOf)}`))),
-      h('span', { class: 'bg-road-runner', style: `left:${progress * 100}%` }, roleOf().icon));
+      h('span', { class: 'bg-road-runner', style: `left:${progress * 100}%` }, ic(roleOf().icon, 18)));
   }
 
   function envelopes() {
@@ -738,7 +738,7 @@
         const left = month.env[category.id] || 0;
         const share = planned > 0 ? Math.max(0, Math.min(1, left / planned)) : 0;
         return h('div', { class: 'bg-envelope' },
-          h('span', { 'aria-hidden': 'true' }, category.icon),
+          h('span', { 'aria-hidden': 'true', style: `color:${category.color}` }, ic(category.icon, 20)),
           h('div', {},
             h('div', { class: 'bg-envelope-top' }, h('small', {}, tr(category.name)), h('strong', {}, money(left))),
             h('div', { class: 'bg-envelope-track' }, h('i', { style: `width:${share * 100}%;background:${category.color}` }))));
@@ -748,11 +748,11 @@
   function usedList(used) {
     if (!used.length) return null;
     return h('ul', { class: 'bg-used' }, used.map((item) => {
-      if (item.source === 'debt') return h('li', { class: 'danger' }, `📉 ${tr(UI.debtAdded)}: ${money(item.amount)}`);
+      if (item.source === 'debt') return h('li', { class: 'danger' }, ic('trendDown', 16), `${tr(UI.debtAdded)}: ${money(item.amount)}`);
       const category = CATEGORIES.find((entry) => entry.id === item.source);
       const name = category ? tr(category.name) : tr(SOURCE_NAMES[item.source]);
       const warn = item.source === 'savings' ? ' warn' : '';
-      return h('li', { class: warn.trim() }, `${category ? category.icon : '👛'} ${name}: −${money(item.amount)}`);
+      return h('li', { class: warn.trim() }, ic(category ? category.icon : 'wallet', 16), `${name}: −${money(item.amount)}`);
     }));
   }
 
@@ -764,20 +764,20 @@
 
     if (month.phase === 'week') {
       stage = h('article', { class: 'bg-card bg-week-card' },
-        h('span', { class: 'bg-card-icon', 'aria-hidden': 'true' }, '🗓️'),
+        h('span', { class: 'bg-card-icon', 'aria-hidden': 'true' }, ic('calendar', 34)),
         h('h3', {}, lang() === 'en' ? `${tr(UI.week)[0].toUpperCase()}${tr(UI.week).slice(1)} ${month.week + 1}` : `${month.week + 1}${tr(UI.weekOf)}`),
         h('p', {}, tr(UI.weekLog)),
         h('ul', { class: 'bg-week-log' }, month.weekLog.map((item) => {
           const category = CATEGORIES.find((entry) => entry.id === item.id);
           return h('li', { class: item.short > 0 ? 'short' : '' },
-            h('span', {}, `${category.icon} ${tr(category.name)}`),
+            h('span', {}, ic(category.icon, 16), tr(category.name)),
             h('strong', {}, `−${money(item.amount)}`),
-            item.short > 0 ? h('small', {}, `⚠️ ${tr(UI.shortfall)} ${money(item.short)} → ${item.used.map((used) => (used.source === 'debt' ? tr(UI.debt) : tr(SOURCE_NAMES[used.source]))).join(', ')}`) : null);
+            item.short > 0 ? h('small', {}, ic('alert', 14), ` ${tr(UI.shortfall)} ${money(item.short)} → ${item.used.map((used) => (used.source === 'debt' ? tr(UI.debt) : tr(SOURCE_NAMES[used.source]))).join(', ')}`) : null);
         })),
         h('button', { type: 'button', class: 'bg-primary', onclick: () => { month.phase = 'event'; render(); } }, tr(UI.next)));
     } else if (month.phase === 'event') {
       stage = h('article', { class: 'bg-card bg-event-card', 'aria-live': 'polite' },
-        h('span', { class: 'bg-card-icon', 'aria-hidden': 'true' }, event.icon),
+        h('span', { class: 'bg-card-icon', 'aria-hidden': 'true' }, ic(event.icon, 34)),
         h('span', { class: 'bg-card-count' }, `${month.index + 1} / ${month.events.length}`),
         h('h3', {}, tr(event.title)),
         h('p', {}, tr(event.text)),
@@ -793,7 +793,7 @@
       const bad = outcome.choice.smart === false;
       const last = month.index + 1 >= month.events.length;
       stage = h('article', { class: `bg-card bg-outcome-card${good ? ' good' : bad ? ' bad' : ''}`, 'aria-live': 'polite' },
-        h('span', { class: 'bg-card-icon', 'aria-hidden': 'true' }, good ? '✅' : bad ? '⚠️' : '💭'),
+        h('span', { class: 'bg-card-icon', 'aria-hidden': 'true' }, ic(good ? 'checkCircle' : bad ? 'alert' : 'thought', 34)),
         h('h3', {}, tr(outcome.choice.label)),
         h('p', {}, tr(outcome.choice.note)),
         outcome.used.length ? h('div', { class: 'bg-outcome-block' }, h('small', {}, tr(UI.paidFrom)), usedList(outcome.used)) : null,
@@ -825,11 +825,11 @@
   }
 
   function resultTitle(score) {
-    if (score >= 85) return { icon: '🏆', text: L('Қаржы шебері', 'Мастер финансов', 'Money master') };
-    if (score >= 70) return { icon: '🌟', text: L('Сенімді жоспаршы', 'Уверенный планировщик', 'Confident planner') };
-    if (score >= 50) return { icon: '👍', text: L('Жаман емес, бірақ әлі де өсуге болады', 'Неплохо, но есть куда расти', 'Not bad, with room to grow') };
-    if (score >= 30) return { icon: '😮‍💨', text: L('Ай әрең жетті', 'Еле дотянул до конца месяца', 'Barely made it through the month') };
-    return { icon: '🕳️', text: L('Қарыз тұзағына түстің', 'Ты попал в долговую ловушку', 'You fell into a debt trap') };
+    if (score >= 85) return { icon: 'trophy', text: L('Қаржы шебері', 'Мастер финансов', 'Money master') };
+    if (score >= 70) return { icon: 'star', text: L('Сенімді жоспаршы', 'Уверенный планировщик', 'Confident planner') };
+    if (score >= 50) return { icon: 'thumbsUp', text: L('Жаман емес, бірақ әлі де өсуге болады', 'Неплохо, но есть куда расти', 'Not bad, with room to grow') };
+    if (score >= 30) return { icon: 'tired', text: L('Ай әрең жетті', 'Еле дотянул до конца месяца', 'Barely made it through the month') };
+    return { icon: 'pit', text: L('Қарыз тұзағына түстің', 'Ты попал в долговую ловушку', 'You fell into a debt trap') };
   }
 
   function lessons(result) {
@@ -870,7 +870,7 @@
         const planned = state.alloc[category.id] || 0;
         const actual = month.spent[category.id] || 0;
         return h('div', { class: `bg-compare-row${actual > planned ? ' over' : ''}` },
-          h('span', {}, `${category.icon} ${tr(category.name)}`),
+          h('span', {}, ic(category.icon, 16), tr(category.name)),
           h('div', { class: 'bg-compare-bars' },
             h('i', { class: 'plan', style: `width:${(planned / maxValue) * 100}%` }),
             h('i', { class: 'fact', style: `width:${(actual / maxValue) * 100}%;background:${category.color}` })),
@@ -888,9 +888,9 @@
         h('div', { class: 'bg-score' }, ring, h('div', {}, h('strong', {}, String(result.score)), h('small', {}, tr(UI.score)))),
         h('div', { class: 'bg-result-copy' },
           h('span', { class: 'bg-kicker' }, tr(UI.resultKicker)),
-          h('h2', {}, `${title.icon} ${tr(title.text)}`),
-          month.newRecord ? h('span', { class: 'bg-record' }, `✨ ${tr(UI.newRecord)}`) : null,
-          h('p', {}, `${role.icon} ${tr(role.name)} · ${tr(UI.income)}: ${money(role.income)}`))),
+          h('h2', {}, ic(title.icon, 30), tr(title.text)),
+          month.newRecord ? h('span', { class: 'bg-record' }, ic('sparkle', 14), tr(UI.newRecord)) : null,
+          h('p', {}, `${tr(role.name)}. ${tr(UI.income)}: ${money(role.income)}`))),
       h('div', { class: 'bg-stats' },
         h('div', {}, h('small', {}, tr(UI.leftTotal)), h('strong', { class: result.leftTotal > 0 ? 'pos' : '' }, money(result.leftTotal))),
         h('div', {}, h('small', {}, tr(UI.savedMoney)), h('strong', {}, money(month.env.savings))),
@@ -908,7 +908,7 @@
       h('div', { class: 'bg-result-actions' },
         h('div', { class: 'bg-code-show' }, h('small', {}, tr(UI.gameCode)), h('strong', {}, String(state.seed)), h('span', {}, tr(UI.gameCodeHint))),
         h('button', { type: 'button', class: 'bg-ghost', onclick: () => { state.screen = 'intro'; state.month = null; render(); } }, tr(UI.otherRole)),
-        h('button', { type: 'button', class: 'bg-primary', onclick: () => { state.codeInput = ''; startPlanning(); } }, `↻ ${tr(UI.playAgain)}`)));
+        h('button', { type: 'button', class: 'bg-primary', onclick: () => { state.codeInput = ''; startPlanning(); } }, ic('refresh', 18), tr(UI.playAgain))));
   }
 
   function render() {

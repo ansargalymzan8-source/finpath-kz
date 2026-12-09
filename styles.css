@@ -10971,130 +10971,6 @@ html[data-theme="dark"] .main-panel :is(
   .budget-game { border-radius: 22px; }
 }
 
-/* ===================== Атмосфера: жалпы визуал ===================== */
-.app-shell::before {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background:
-    radial-gradient(38rem 30rem at 12% 8%, rgba(52, 211, 153, .16), transparent 70%),
-    radial-gradient(34rem 28rem at 92% 22%, rgba(56, 189, 248, .12), transparent 70%),
-    radial-gradient(40rem 30rem at 60% 105%, rgba(250, 204, 21, .1), transparent 70%);
-  content: "";
-  pointer-events: none;
-  animation: fx-aurora 26s ease-in-out infinite alternate;
-}
-
-html[data-theme="dark"] .app-shell::before {
-  background:
-    radial-gradient(38rem 30rem at 12% 8%, rgba(16, 185, 129, .16), transparent 70%),
-    radial-gradient(34rem 28rem at 92% 22%, rgba(14, 165, 233, .12), transparent 70%),
-    radial-gradient(40rem 30rem at 60% 105%, rgba(234, 179, 8, .08), transparent 70%);
-}
-
-@keyframes fx-aurora {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(-3%, 2%, 0) scale(1.06); }
-  100% { transform: translate3d(2%, -2%, 0) scale(1.02); }
-}
-
-.app-shell > .main-panel {
-  position: relative;
-  z-index: 1;
-}
-
-.hero-tag {
-  background-image: linear-gradient(100deg, currentColor 40%, #ffffff 50%, currentColor 60%);
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: fx-sheen 6s ease-in-out infinite;
-}
-
-.hero-tag { -webkit-text-fill-color: transparent; }
-
-@keyframes fx-sheen {
-  0%, 60% { background-position: 100% 0; }
-  100% { background-position: -50% 0; }
-}
-
-.academy-course-card {
-  transition: transform .3s cubic-bezier(.2, .8, .25, 1), box-shadow .3s ease;
-}
-
-.academy-course-card:not(.academy-trading-card):hover {
-  transform: translateY(-6px);
-  box-shadow: 0 28px 60px rgba(20, 70, 50, .14);
-}
-
-.academy-game-card::after {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #f6c453, #f09a3e);
-  color: #3a2200;
-  content: "NEW";
-  font-size: .68rem;
-  font-weight: 900;
-  letter-spacing: .12em;
-  animation: fx-pulse 2.4s ease-in-out infinite;
-}
-
-@keyframes fx-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(246, 196, 83, .5); }
-  50% { box-shadow: 0 0 0 8px rgba(246, 196, 83, 0); }
-}
-
-@supports (animation-timeline: view()) {
-  .academy-course-card,
-  .investment-simulation-card,
-  .dashboard-section,
-  .portfolio-panel,
-  .research-card,
-  .monte-carlo-card {
-    animation: fx-reveal linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 35%;
-  }
-}
-
-@keyframes fx-reveal {
-  from { opacity: 0; transform: translateY(28px) scale(.985); }
-  to { opacity: 1; transform: none; }
-}
-
-html[data-theme="dark"] .academy-game-card {
-  border-color: rgba(246, 196, 83, .25);
-  background: linear-gradient(155deg, #2a2213 0%, #1d1a12 100%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .app-shell::before,
-  .hero-tag,
-  .academy-game-card::after,
-  .bg-float,
-  .bg-road-runner,
-  .bg-screen,
-  .bg-card,
-  .bg-card-icon,
-  .bg-score-arc,
-  .bg-confetti i,
-  .bg-compare-bars i,
-  .bg-record {
-    animation: none !important;
-  }
-  .academy-course-card,
-  .investment-simulation-card,
-  .dashboard-section,
-  .portfolio-panel,
-  .research-card,
-  .monte-carlo-card {
-    animation: none !important;
-  }
-}
-
 /* ===================== Сабақ видеосы ===================== */
 .investment-lesson-video {
   display: grid;
@@ -11687,4 +11563,625 @@ html[data-theme="dark"] .ac-section-number { background: #1b3a30; color: #7fe6b3
   }
 
   .ac-map .ac-node { scroll-snap-align: start; }
+}
+
+/* =====================================================================
+   FinPath дизайн жүйесі: «тор көз дәптер» және сия
+   Түстер, қаріп және ортақ ережелер осы жерде. Төмендегі ережелер
+   бұрынғы стильдердің үстінен жазылады.
+   ===================================================================== */
+:root {
+  --fp-paper: #f6f8f6;
+  --fp-surface: #ffffff;
+  --fp-surface-2: #eef3f0;
+  --fp-ink: #17324d;
+  --fp-text: #1d2b33;
+  --fp-muted: #5d6f78;
+  --fp-line: #dfe7e3;
+  --fp-grid: rgba(23, 50, 77, .055);
+  --fp-green: #0e8a64;
+  --fp-green-strong: #0b7454;
+  --fp-marker: #f5c542;
+  --fp-red: #c8463a;
+  --fp-focus: #2f6fd6;
+  --fp-radius-sm: 8px;
+  --fp-radius: 14px;
+  --fp-radius-lg: 22px;
+  --fp-font-body: 'Golos Text', 'Segoe UI', system-ui, sans-serif;
+  --fp-font-display: 'Unbounded', 'Golos Text', 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --fp-paper: #0f1a1f;
+  --fp-surface: #15232a;
+  --fp-surface-2: #1b2c34;
+  --fp-ink: #e7eef2;
+  --fp-text: #dce6ea;
+  --fp-muted: #93a7b0;
+  --fp-line: #263a44;
+  --fp-grid: rgba(231, 238, 242, .035);
+  --fp-green: #3cc795;
+  --fp-green-strong: #5ad6a8;
+  --fp-marker: #f2c94c;
+  --fp-red: #ef7a6d;
+  --fp-focus: #7fb0ff;
+  color-scheme: dark;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--fp-font-body);
+}
+
+body {
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.main-panel h1,
+.main-panel h2,
+.welcome-screen h1,
+.welcome-screen h2,
+.brand-name {
+  font-family: var(--fp-font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.main-panel h1 {
+  line-height: 1.08;
+}
+
+.main-panel h3,
+.main-panel h4 {
+  letter-spacing: -0.005em;
+}
+
+/* Дәптер торы: фонның өзі — платформаның белгісі */
+.app-shell {
+  background-color: var(--fp-paper);
+  background-image:
+    linear-gradient(var(--fp-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--fp-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--fp-text);
+}
+
+html[data-theme="dark"] .app-shell {
+  background-color: var(--fp-paper);
+}
+
+.main-panel {
+  background-image: none;
+}
+
+/* Шаблон сияқты көрінетін белгілер */
+.hero-tag,
+.news-tag {
+  display: none !important;
+}
+
+.welcome-kicker,
+.portfolio-kicker,
+.academy-course-label,
+.academy-course-kicker,
+.investment-eyebrow,
+.investment-section-kicker,
+.investment-simulation-tag,
+.monte-carlo-kicker,
+.learning-kicker,
+.goal-card-kicker,
+.bg-kicker {
+  display: block;
+  font-size: .86rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: lowercase;
+}
+
+.welcome-kicker::first-letter,
+.portfolio-kicker::first-letter,
+.academy-course-label::first-letter,
+.academy-course-kicker::first-letter,
+.investment-eyebrow::first-letter,
+.investment-section-kicker::first-letter,
+.investment-simulation-tag::first-letter,
+.monte-carlo-kicker::first-letter,
+.learning-kicker::first-letter,
+.goal-card-kicker::first-letter,
+.bg-kicker::first-letter {
+  text-transform: uppercase;
+}
+
+.academy-course-label {
+  display: none;
+}
+
+/* Фокус — пернетақтамен жүретіндерге анық көрінеді */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--fp-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Басты бет ---------- */
+.dash-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr);
+  align-items: end;
+  gap: 28px;
+  margin-bottom: 22px;
+  padding: 34px 0 6px;
+}
+
+.dash-hero h1 {
+  margin: 0 0 12px;
+  color: var(--fp-ink);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+
+.dash-hero p {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--fp-muted);
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+
+.dash-next {
+  display: grid;
+  gap: 10px;
+  padding: 22px;
+  border: 1px solid var(--fp-line);
+  border-left: 6px solid var(--fp-marker);
+  border-radius: var(--fp-radius);
+  background: var(--fp-surface);
+}
+
+.dash-next-label {
+  color: var(--fp-muted);
+  font-size: .88rem;
+}
+
+.dash-next strong {
+  color: var(--fp-ink);
+  font-family: var(--fp-font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.dash-next-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--fp-surface-2);
+}
+
+.dash-next-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--fp-green);
+}
+
+.dash-next-button {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: var(--fp-radius-sm);
+  background: var(--fp-ink);
+  color: var(--fp-paper);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dash-next-button:hover {
+  background: var(--fp-green-strong);
+}
+
+.dash-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 26px;
+  border: 1px solid var(--fp-line);
+  border-radius: var(--fp-radius);
+  background: var(--fp-surface);
+}
+
+.dash-tile {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 4px;
+  padding: 20px 22px;
+}
+
+.dash-tile + .dash-tile {
+  border-left: 1px solid var(--fp-line);
+}
+
+.dash-tile h2 {
+  margin: 0 0 6px;
+  color: var(--fp-muted);
+  font-family: var(--fp-font-body);
+  font-size: .92rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.dash-tile strong {
+  color: var(--fp-ink);
+  font-family: var(--fp-font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.dash-tile > span {
+  color: var(--fp-muted);
+  font-size: .88rem;
+}
+
+.dash-tile-link {
+  justify-self: start;
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fp-green-strong);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.dash-tile-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.dashboard-page .dashboard-section-heading h2,
+.dashboard-page .dashboard-onboarding h2 {
+  color: var(--fp-ink);
+}
+
+@media (max-width: 980px) {
+  .dash-hero { grid-template-columns: 1fr; padding-top: 12px; }
+  .dash-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dash-tile:nth-child(3) { border-left: 0; }
+  .dash-tile:nth-child(n + 3) { border-top: 1px solid var(--fp-line); }
+}
+
+@media (max-width: 520px) {
+  .dash-tile { padding: 16px; }
+  .dash-tile strong { font-size: 1.3rem; }
+}
+
+.goal-target-line strong {
+  white-space: nowrap;
+}
+
+/* ---------- Академия: жабық бағыт ---------- */
+.academy-locked-content {
+  filter: none;
+  opacity: .5;
+}
+
+.academy-lock-overlay {
+  inset: auto 20px 20px;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--fp-line);
+  border-radius: var(--fp-radius);
+  background: var(--fp-surface);
+  text-align: left;
+}
+
+.academy-lock-overlay > span:last-child {
+  display: none;
+}
+
+.academy-lock-icon {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.academy-lock-overlay strong {
+  color: var(--fp-ink);
+  font-size: .98rem;
+}
+
+.academy-game-card .academy-enter-button {
+  background: var(--fp-ink);
+  box-shadow: none;
+}
+
+.academy-game-card .academy-enter-button:hover {
+  background: var(--fp-green-strong);
+}
+
+.academy-course-card:hover {
+  transform: none;
+}
+
+html[data-theme="dark"] .main-panel .academy-game-card {
+  border-color: var(--fp-line);
+  background: var(--fp-surface);
+}
+
+html[data-theme="dark"] .main-panel .academy-lock-overlay {
+  border-color: var(--fp-line);
+  background: var(--fp-surface-2);
+}
+
+html[data-theme="dark"] .academy-game-card .academy-enter-button {
+  background: var(--fp-green);
+  color: #08231a;
+}
+
+/* ---------- Қараңғы режимде ақ болып қалған жерлер ---------- */
+html[data-theme="dark"] .real-news-empty {
+  background: var(--fp-surface-2);
+  color: var(--fp-muted);
+}
+
+html[data-theme="dark"] .market-summary > div {
+  border-color: var(--fp-line);
+  background: var(--fp-surface-2);
+}
+
+/* ---------- Ойын: эмодзисіз нұсқа ---------- */
+.fp-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: -0.2em;
+}
+
+.bg-hero-mark {
+  position: absolute;
+  right: clamp(16px, 5vw, 60px);
+  bottom: -18px;
+  color: rgba(246, 196, 83, .22);
+  pointer-events: none;
+}
+
+.bg-role-avatar,
+.bg-alloc-icon,
+.bg-card-icon {
+  color: #e9fff4;
+}
+
+.bg-alloc-icon {
+  color: var(--bg-color);
+}
+
+.bg-role-chip,
+.bg-record,
+.bg-ghost,
+.bg-primary,
+.bg-used li,
+.bg-week-log li span,
+.bg-compare-row > span,
+.bg-result-copy h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bg-week-log li small .fp-icon {
+  vertical-align: -0.15em;
+}
+
+.bg-hud-chip > span {
+  color: var(--bg-accent);
+}
+
+.bg-hud-chip.danger > span {
+  color: #ff9c9c;
+}
+
+.bg-result-copy h2 .fp-icon {
+  color: var(--bg-gold);
+}
+
+.ac-level-icon,
+.ac-step-icon,
+.ac-node-number,
+.ac-placeholder-icon {
+  display: grid;
+  place-items: center;
+}
+
+.ac-placeholder-icon {
+  color: var(--fp-green);
+}
+
+.ac-level-icon {
+  color: #ffd66b;
+}
+
+.ac-node-steps i {
+  color: var(--fp-ink);
+  filter: none;
+}
+
+.ac-node-steps i.done {
+  color: var(--fp-green-strong);
+}
+
+.ac-feedback strong,
+.ac-secondary,
+.ac-primary,
+.ac-flow span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ac-flow i {
+  width: 18px;
+  height: 1px;
+  background: rgba(255, 255, 255, .5);
+}
+
+.investment-notebook-icon,
+.academy-lock-icon {
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Түн/күн ауысуы: сия сияқты жайылатын шеңбер ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: fp-theme-reveal .6s cubic-bezier(.4, 0, .2, 1) both;
+}
+
+@keyframes fp-theme-reveal {
+  from { clip-path: circle(0 at var(--fp-reveal-x, 90%) var(--fp-reveal-y, 3%)); }
+  to { clip-path: circle(var(--fp-reveal-r, 150%) at var(--fp-reveal-x, 90%) var(--fp-reveal-y, 3%)); }
+}
+
+html.fp-theme-fallback *,
+html.fp-theme-fallback *::before,
+html.fp-theme-fallback *::after {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease, fill .35s ease, stroke .35s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) { animation: none; }
+}
+
+.goal-art-caption {
+  display: none;
+}
+
+/* Кең қаріпке бейімдеу */
+.main-panel h1 {
+  font-size: clamp(2rem, 4.2vw, 3.3rem);
+  overflow-wrap: break-word;
+}
+
+.main-panel h2 {
+  overflow-wrap: break-word;
+}
+
+.academy-course-card h2 {
+  font-size: clamp(1.45rem, 2.1vw, 1.95rem);
+  line-height: 1.15;
+}
+
+.academy-market-tags span {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: .82rem;
+}
+
+.dash-hero {
+  padding-top: 18px;
+}
+
+/* Қараңғы режим: тор мен тегіс фон, ескі жасыл дақтарсыз */
+html[data-theme="dark"] .app-shell {
+  background-color: var(--fp-paper);
+  background-image:
+    linear-gradient(var(--fp-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--fp-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+html[data-theme="dark"] .main-panel {
+  background: none;
+}
+
+html[data-theme="dark"] .main-panel .dash-next,
+html[data-theme="dark"] .main-panel .dash-tiles {
+  border-color: var(--fp-line);
+  background: var(--fp-surface);
+}
+
+html[data-theme="dark"] .main-panel .dash-next {
+  border-left: 6px solid var(--fp-marker);
+}
+
+html[data-theme="dark"] .main-panel .dash-tile + .dash-tile {
+  border-color: var(--fp-line);
+}
+
+html[data-theme="dark"] .dash-next-button {
+  background: var(--fp-marker);
+  color: #1d1600;
+}
+
+/* Беттердің жоғарғы блоктары: бірдей шегініс пен түс */
+.goals-hero,
+.news-hero,
+.broker-hero {
+  display: block;
+  margin: 8px 0 22px;
+  padding: clamp(26px, 4vw, 42px);
+  border-radius: var(--fp-radius-lg);
+  color: #fff;
+}
+
+.goals-hero h1,
+.news-hero h1 {
+  margin: 0 0 10px;
+  color: #fff;
+}
+
+.goals-hero p,
+.news-hero p {
+  max-width: 60ch;
+  margin: 0;
+  color: rgba(255, 255, 255, .8);
+}
+
+.finpath-ai-hero {
+  background: linear-gradient(115deg, #17324d 0%, #1d4a5c 60%, #0e8a64 130%);
+}
+
+.goal-navigator {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+
+/* Мақсаттар беті: қараңғы режимде ақ қалған бөліктер */
+html[data-theme="dark"] .goal-progress-bar {
+  background: var(--fp-surface-2);
+}
+
+html[data-theme="dark"] .goals-progress-chart {
+  border-radius: var(--fp-radius);
+  background: var(--fp-surface-2);
+}
+
+html[data-theme="dark"] .goals-action-item {
+  border-color: var(--fp-line);
+  background: var(--fp-surface-2);
+}
+
+html[data-theme="dark"] .goals-action-item strong {
+  color: var(--fp-ink);
+}
+
+html[data-theme="dark"] .goals-action-item p {
+  color: var(--fp-muted);
+}
+
+html[data-theme="dark"] .goal-art {
+  background: var(--fp-surface-2);
 }

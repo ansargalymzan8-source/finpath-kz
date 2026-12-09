@@ -16,6 +16,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const registrationError = document.querySelector('#registration-error');
   const localAccountsKey = 'finpath-local-accounts-v1';
   const localSessionKey = 'finpath-local-session-v1';
+  const loginGuardKey = 'finpath-login-guard-v1';
+  const PASSWORD_ITERATIONS = 600000;
+  const LEGACY_PASSWORD_ITERATIONS = 150000;
+  const SESSION_TTL_MS = 14 * 24 * 60 * 60 * 1000;
+  const LOGIN_FREE_ATTEMPTS = 5;
   const uiPreferencesKey = 'finpath-ui-preferences-v1';
   const siteLanguageSelect = document.querySelector('#site-language');
   const welcomeLanguageSelect = document.querySelector('#welcome-language');
@@ -1013,6 +1018,19 @@ document.addEventListener('DOMContentLoaded', () => {
     'Сабақ аяқталған': ['Урок пройден', 'Lesson completed'],
     'Сабақ жабық': ['Урок закрыт', 'Lesson locked'],
     'Жабу ×': ['Закрыть ×', 'Close ×'],
+    'Теңгедегі бағам керек': ['Нужен курс тенге', 'Tenge rate needed'],
+    'Тым көп сәтсіз әрекет болды. Біраз уақыттан кейін қайталаңыз.': ['Слишком много неудачных попыток. Повторите чуть позже.', 'Too many failed attempts. Please try again a little later.'],
+    'Логин немесе құпиясөз қате. Аккаунт тек ол ашылған браузерде сақталады.': ['Неверный логин или пароль. Аккаунт хранится только в том браузере, где его создали.', 'Wrong username or password. An account is stored only in the browser where it was created.'],
+    'Оқуды жалғастырыңыз, бюджет ойынын ойнаңыз немесе алғашқы мақсатыңызды қойыңыз.': ['Продолжите обучение, сыграйте в бюджетную игру или поставьте первую цель.', 'Continue learning, play the budget game or set your first goal.'],
+    'Қысқаша шолу': ['Краткий обзор', 'Overview'],
+    'Бюджет ойыны': ['Бюджетная игра', 'Budget game'],
+    'Ең жақсы нәтиже': ['Лучший результат', 'Best score'],
+    'Мақсаттарға бөлінген салым': ['Вложено в цели', 'Allocated to goals'],
+    'Академияны ашу': ['Открыть академию', 'Open the academy'],
+    'Портфельді ашу': ['Открыть портфель', 'Open the portfolio'],
+    'Мақсаттарды ашу': ['Открыть цели', 'Open goals'],
+    'Портфельге өту': ['Перейти в портфель', 'Go to the portfolio'],
+    'Сатып алу құны': ['Стоимость покупки', 'Purchase cost'],
     'Оқуды жалғастыру': ['Продолжить обучение', 'Continue learning'],
     'КУРС КАРТАСЫ': ['КАРТА КУРСА', 'COURSE MAP'],
     '7 модуль ретімен': ['7 модулей по порядку', '7 modules in order'],
@@ -1345,9 +1363,32 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   localizationObserver.observe(document.body, { childList: true, subtree: true });
   themeToggle.addEventListener('click', () => {
-    uiPreferences.theme = uiPreferences.theme === 'dark' ? 'light' : 'dark';
-    applyUiPreferences();
-    saveUiPreferences();
+    const switchTheme = () => {
+      uiPreferences.theme = uiPreferences.theme === 'dark' ? 'light' : 'dark';
+      applyUiPreferences();
+      saveUiPreferences();
+    };
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      switchTheme();
+      return;
+    }
+    if (typeof document.startViewTransition === 'function') {
+      // Жаңа тақырып батырманың орнынан шеңбер болып жайылады.
+      const box = themeToggle.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      const rootStyle = document.documentElement.style;
+      rootStyle.setProperty('--fp-reveal-x', `${x}px`);
+      rootStyle.setProperty('--fp-reveal-y', `${y}px`);
+      rootStyle.setProperty('--fp-reveal-r', `${radius}px`);
+      document.startViewTransition(switchTheme);
+      return;
+    }
+    document.documentElement.classList.add('fp-theme-fallback');
+    switchTheme();
+    window.setTimeout(() => document.documentElement.classList.remove('fp-theme-fallback'), 400);
   });
   const researchForm = document.querySelector('#research-form');
   const assetSelect = document.querySelector('#asset-select');
@@ -2126,7 +2167,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return Uint8Array.from(hex.match(/.{2}/g), (byte) => Number.parseInt(byte, 16));
   }
 
-  async function hashLocalPassword(password, salt) {
+  async function hashLocalPassword(password, salt, iterations = PASSWORD_ITERATIONS) {
     if (!window.crypto?.subtle) {
       throw new Error('Құпиясөзді осы браузерде қауіпсіз өңдеу мүмкін болмады. Сайтты HTTPS арқылы ашыңыз.');
     }
@@ -2134,7 +2175,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const hash = await window.crypto.subtle.deriveBits({
       name: 'PBKDF2',
       salt,
-      iterations: 150000,
+      iterations,
       hash: 'SHA-256'
     }, key, 256);
     return new Uint8Array(hash);
@@ -2154,24 +2195,76 @@ document.addEventListener('DOMContentLoaded', () => {
       interest,
       plan: plan.trim(),
       salt: bytesToHex(salt),
+      iterations: PASSWORD_ITERATIONS,
       passwordHash: bytesToHex(passwordHash)
     };
     accounts.push(account);
     window.localStorage.setItem(localAccountsKey, JSON.stringify(accounts));
-    window.localStorage.setItem(localSessionKey, normalizedUsername);
+    startLocalSession(normalizedUsername);
     return account;
+  }
+
+  function startLocalSession(username) {
+    window.localStorage.setItem(localSessionKey, JSON.stringify({ username, expires: Date.now() + SESSION_TTL_MS }));
+  }
+
+  function readLoginGuard() {
+    try {
+      const guard = JSON.parse(window.localStorage.getItem(loginGuardKey) || '{}');
+      return guard && typeof guard === 'object' ? guard : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function recordLoginFailure(username) {
+    const guard = readLoginGuard();
+    const entry = guard[username] || { fails: 0, lockedUntil: 0 };
+    entry.fails += 1;
+    if (entry.fails >= LOGIN_FREE_ATTEMPTS) {
+      // 5-ші қатеден кейін күту уақыты екі есеге өседі: 30 с, 60 с ... 15 минутқа дейін.
+      const delay = Math.min(30000 * 2 ** (entry.fails - LOGIN_FREE_ATTEMPTS), 15 * 60 * 1000);
+      entry.lockedUntil = Date.now() + delay;
+    }
+    guard[username] = entry;
+    window.localStorage.setItem(loginGuardKey, JSON.stringify(guard));
+  }
+
+  function constantTimeEqual(left, right) {
+    if (left.length !== right.length) return false;
+    let difference = 0;
+    for (let index = 0; index < left.length; index += 1) difference |= left[index] ^ right[index];
+    return difference === 0;
   }
 
   async function loginLocalAccount(username, password) {
     const normalizedUsername = username.trim().toLowerCase();
-    const account = getLocalAccounts().find((item) => item.username === normalizedUsername);
-    if (!account) throw new Error('Аккаунт табылмады. Бұл аккаунт басқа браузерде немесе құрылғыда ашылған болуы мүмкін.');
-    const passwordHash = await hashLocalPassword(password, hexToBytes(account.salt));
-    const expectedHash = hexToBytes(account.passwordHash);
-    if (passwordHash.length !== expectedHash.length || passwordHash.some((byte, index) => byte !== expectedHash[index])) {
-      throw new Error('Құпиясөз қате.');
+    const guard = readLoginGuard()[normalizedUsername];
+    if (guard && guard.lockedUntil > Date.now()) {
+      throw new Error('Тым көп сәтсіз әрекет болды. Біраз уақыттан кейін қайталаңыз.');
     }
-    window.localStorage.setItem(localSessionKey, normalizedUsername);
+    const accounts = getLocalAccounts();
+    const account = accounts.find((item) => item.username === normalizedUsername);
+    const iterations = Number.isInteger(account?.iterations) ? account.iterations : LEGACY_PASSWORD_ITERATIONS;
+    // Аккаунт жоқ болса да хэш есептеледі: жауап уақыты логиннің бар-жоғын білдірмейді.
+    const salt = account ? hexToBytes(account.salt) : new Uint8Array(16);
+    const passwordHash = await hashLocalPassword(password, salt, iterations);
+    if (!account || !constantTimeEqual(passwordHash, hexToBytes(account.passwordHash))) {
+      recordLoginFailure(normalizedUsername);
+      throw new Error('Логин немесе құпиясөз қате. Аккаунт тек ол ашылған браузерде сақталады.');
+    }
+    const cleanGuard = readLoginGuard();
+    delete cleanGuard[normalizedUsername];
+    window.localStorage.setItem(loginGuardKey, JSON.stringify(cleanGuard));
+    if (iterations < PASSWORD_ITERATIONS) {
+      // Ескі аккаунттың хэшін жаңа, күштірек параметрмен қайта жазамыз.
+      const newSalt = window.crypto.getRandomValues(new Uint8Array(16));
+      account.salt = bytesToHex(newSalt);
+      account.passwordHash = bytesToHex(await hashLocalPassword(password, newSalt, PASSWORD_ITERATIONS));
+      account.iterations = PASSWORD_ITERATIONS;
+      window.localStorage.setItem(localAccountsKey, JSON.stringify(accounts));
+    }
+    startLocalSession(normalizedUsername);
     return account;
   }
 
@@ -2183,10 +2276,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function restoreSession() {
     try {
-      const username = window.localStorage.getItem(localSessionKey);
-      if (!username) return;
+      const storedSession = window.localStorage.getItem(localSessionKey);
+      if (!storedSession) return;
+      let username = storedSession;
+      if (storedSession.startsWith('{')) {
+        const session = JSON.parse(storedSession);
+        if (!session || typeof session.username !== 'string' || !(session.expires > Date.now())) {
+          window.localStorage.removeItem(localSessionKey);
+          return;
+        }
+        username = session.username;
+      }
       const account = getLocalAccounts().find((item) => item.username === username);
       if (account) {
+        startLocalSession(account.username);
         showAuthenticatedUser(account);
         return;
       }
@@ -2395,7 +2498,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const percentage = hasTarget ? Math.min((amount / goalDefinition.target) * 100, 100) : 0;
       const card = document.createElement('article');
       card.className = 'goal-navigator-card';
-      card.innerHTML = `<div class="goal-art">${goalDefinition.visual}<span class="goal-art-caption">FINPATH · ${goalDefinition.title.toUpperCase()}</span></div><div class="goal-card-heading"><div><span class="goal-card-kicker">МАҚСАТ ҚОРЫ</span><h2>${goalDefinition.title}</h2></div><span class="goal-percent">${hasTarget ? `${percentage.toFixed(1)}%` : '—'}</span></div><p class="goal-description">${goalDefinition.description}</p><div class="goal-target-line"><span>Салым ретінде енгізілгені</span><strong>${hasFxRate ? formatMoney(amount) : 'USD/KZT бағамы енгізілмеген'}</strong></div><label class="goal-target-input"><span>Мақсат сомасы, ₸</span><input type="number" min="1" step="1" data-goal-target="${goalDefinition.key}" value="${Number.isFinite(goalDefinition.target) ? goalDefinition.target : ''}" placeholder="Өз соманы енгізіңіз" aria-label="${goalDefinition.title} мақсатының сомасы"></label><div class="goal-progress-bar" role="progressbar" aria-label="${goalDefinition.title} мақсатының орындалуы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(percentage)}"><div class="goal-progress-fill" style="width:${percentage}%"></div></div><div class="goal-target-row"><span>${hasTarget ? `Мақсат: ${formatMoney(goalDefinition.target)}` : goalDefinition.target ? 'USD/KZT бағамы енгізілмеген' : 'Мақсат сомасы енгізілмеген'}</span><strong>${hasTarget ? `Қалды: ${formatMoney(Math.max(0, goalDefinition.target - amount))}` : '—'}</strong></div><button class="recalculate-button goal-action" type="button" data-add-goal="${goalDefinition.key}">${goalDefinition.action} →</button>`;
+      card.innerHTML = `<div class="goal-art">${goalDefinition.visual}<span class="goal-art-caption">FINPATH · ${goalDefinition.title.toUpperCase()}</span></div><div class="goal-card-heading"><div><span class="goal-card-kicker">МАҚСАТ ҚОРЫ</span><h2>${goalDefinition.title}</h2></div><span class="goal-percent">${hasTarget ? `${percentage.toFixed(1)}%` : '—'}</span></div><p class="goal-description">${goalDefinition.description}</p><div class="goal-target-line"><span>Салым ретінде енгізілгені</span><strong>${hasFxRate || !amount ? formatMoney(amount) : '—'}</strong></div><label class="goal-target-input"><span>Мақсат сомасы, ₸</span><input type="number" min="1" step="1" data-goal-target="${goalDefinition.key}" value="${Number.isFinite(goalDefinition.target) ? goalDefinition.target : ''}" placeholder="Өз соманы енгізіңіз" aria-label="${goalDefinition.title} мақсатының сомасы"></label><div class="goal-progress-bar" role="progressbar" aria-label="${goalDefinition.title} мақсатының орындалуы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(percentage)}"><div class="goal-progress-fill" style="width:${percentage}%"></div></div><div class="goal-target-row"><span>${hasTarget ? `Мақсат: ${formatMoney(goalDefinition.target)}` : goalDefinition.target ? 'Теңгедегі бағам керек' : 'Мақсат сомасы енгізілмеген'}</span><strong>${hasTarget ? `Қалды: ${formatMoney(Math.max(0, goalDefinition.target - amount))}` : '—'}</strong></div><button class="recalculate-button goal-action" type="button" data-add-goal="${goalDefinition.key}">${goalDefinition.action} →</button>`;
       navigator.append(card);
     });
 
@@ -2466,23 +2569,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const totalCapital = holdingsValue;
     const netChange = holdingsValue - invested;
 
-    document.querySelector('#dashboard-capital').textContent = hasFxRate ? formatMoney(totalCapital) : '—';
+    const holdingsUsd = portfolioPositions.reduce((sum, position) => sum + position.quantity * position.marketPriceUsd, 0);
+    document.querySelector('#dashboard-capital').textContent = !portfolioPositions.length ? formatMoney(0) : hasFxRate ? formatMoney(totalCapital) : formatUsd(holdingsUsd);
+    document.querySelector('#dash-holdings-section').hidden = !portfolioPositions.length;
+    document.querySelector('#dash-market-section').hidden = !portfolioPositions.length;
+    renderDashboardLearning();
     document.querySelector('#dashboard-position-count').textContent = String(portfolioPositions.length);
     document.querySelector('#dashboard-position-assets').textContent = portfolioPositions.length
-      ? [...new Set(portfolioPositions.map((position) => portfolioAssets[position.asset]))].join(' · ')
+      ? [...new Set(portfolioPositions.map((position) => portfolioAssets[position.asset]))].join(', ')
       : 'Әзірге актив жоқ';
     document.querySelector('#dashboard-onboarding').hidden = portfolioPositions.length > 0;
     document.querySelector('#dashboard-market-value').textContent = hasFxRate
-      ? `${formatMoney(holdingsValue)} · ${formatUsd(portfolioPositions.reduce((sum, position) => sum + position.quantity * position.marketPriceUsd, 0))}`
-      : 'USD/KZT бағамы енгізілмеген';
+      ? `${formatMoney(holdingsValue)} (${formatUsd(holdingsUsd)})`
+      : formatUsd(holdingsUsd);
     document.querySelector('#dashboard-market-invested').textContent = hasFxRate
-      ? `${formatMoney(invested)} · ${formatUsd(portfolioPositions.reduce((sum, position) => sum + position.quantity * position.priceUsd, 0))}`
-      : 'USD/KZT бағамы енгізілмеген';
+      ? `${formatMoney(invested)} (${formatUsd(portfolioPositions.reduce((sum, position) => sum + position.quantity * position.priceUsd, 0))})`
+      : formatUsd(portfolioPositions.reduce((sum, position) => sum + position.quantity * position.priceUsd, 0));
     const changeElement = document.querySelector('#dashboard-market-change');
     const changeUsd = portfolioPositions.reduce((sum, position) => sum + position.quantity * (position.marketPriceUsd - position.priceUsd), 0);
     changeElement.textContent = hasFxRate
-      ? `${netChange > 0 ? '+' : ''}${formatMoney(netChange)} · ${changeUsd > 0 ? '+' : ''}${formatUsd(changeUsd)}`
-      : 'USD/KZT бағамы енгізілмеген';
+      ? `${netChange > 0 ? '+' : ''}${formatMoney(netChange)} (${changeUsd > 0 ? '+' : ''}${formatUsd(changeUsd)})`
+      : `${changeUsd > 0 ? '+' : ''}${formatUsd(changeUsd)}`;
     changeElement.classList.toggle('market-positive', netChange >= 0);
     changeElement.classList.toggle('market-negative', netChange < 0);
 
@@ -2551,7 +2658,7 @@ document.addEventListener('DOMContentLoaded', () => {
       .filter((position) => Object.hasOwn(goalTargets, position.goal))
       .reduce((sum, position) => sum + getPositionInvested(position), 0);
     document.querySelector('#dashboard-goal-contributions').textContent =
-      Number.isFinite(usdKztRate) && usdKztRate > 0 ? formatMoney(goalContributions) : 'USD/KZT бағамы енгізілмеген';
+      !goalContributions || (Number.isFinite(usdKztRate) && usdKztRate > 0) ? formatMoney(goalContributions) : '—';
 
     renderNews();
   }
@@ -3587,14 +3694,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const ACADEMY_XP = { video: 40, theory: 20, perCorrect: 10, perfect: 30 };
   const ACADEMY_LESSON_MAX_XP = ACADEMY_XP.video + ACADEMY_XP.theory + ACADEMY_XP.perCorrect * 5 + ACADEMY_XP.perfect;
   const academyLevels = [
-    { xp: 0, icon: '🌱', name: ['Жаңадан бастаушы', 'Новичок', 'Beginner'] },
-    { xp: 150, icon: '🪙', name: ['Жинақшы', 'Накопитель', 'Saver'] },
-    { xp: 350, icon: '📊', name: ['Талдаушы', 'Аналитик', 'Analyst'] },
-    { xp: 600, icon: '🧭', name: ['Стратег', 'Стратег', 'Strategist'] },
-    { xp: 850, icon: '🏆', name: ['Инвестор', 'Инвестор', 'Investor'] }
+    { xp: 0, icon: 'sprout', name: ['Жаңадан бастаушы', 'Новичок', 'Beginner'] },
+    { xp: 150, icon: 'coins', name: ['Жинақшы', 'Накопитель', 'Saver'] },
+    { xp: 350, icon: 'barChart', name: ['Талдаушы', 'Аналитик', 'Analyst'] },
+    { xp: 600, icon: 'compass', name: ['Стратег', 'Стратег', 'Strategist'] },
+    { xp: 850, icon: 'trophy', name: ['Инвестор', 'Инвестор', 'Investor'] }
   ];
   let academyState = { lessons: {} };
   const academyCurrent = { lessonId: null, step: 'video', quiz: null, videoTime: 0 };
+  const acIcon = (name, size = 18) => window.FinPathIcons.icon(name, { size });
   const tl = (kk, ru, en) => ({ kk, ru, en })[uiPreferences.language] || kk;
   const tq = (triple) => triple[{ kk: 0, ru: 1, en: 2 }[uiPreferences.language] ?? 0];
 
@@ -3689,7 +3797,55 @@ document.addEventListener('DOMContentLoaded', () => {
     window.setTimeout(() => toast.remove(), 2600);
   }
 
+  function renderDashboardLearning() {
+    const next = document.querySelector('#dash-next');
+    if (!next || !localProfile) return;
+    const xp = academyTotalXp();
+    const done = investmentLessons.filter((lesson) => academyLesson(lesson.id).passed).length;
+    document.querySelector('#dash-xp').textContent = `${xp} XP`;
+    document.querySelector('#dash-modules').textContent = `${done} / ${investmentLessons.length} ${tl('модуль аяқталды', 'модулей пройдено', 'modules done')}`;
+    let best = null;
+    try {
+      best = JSON.parse(window.localStorage.getItem('finpath-budget-game-best') || 'null');
+    } catch {
+      best = null;
+    }
+    document.querySelector('#dash-game-best').textContent = best && Number.isFinite(best.score) ? `${best.score} / 100` : '—';
+
+    const lesson = investmentLessons.find((item) => !academyLesson(item.id).passed);
+    const steps = { video: tl('видеодан', 'с видео', 'with the video'), theory: tl('теориядан', 'с теории', 'with the theory'), quiz: tl('квизден', 'с квиза', 'with the quiz') };
+    if (!lesson) {
+      next.replaceChildren(
+        acEl('span', { class: 'dash-next-label' }, tl('Курс аяқталды', 'Курс пройден', 'Course complete')),
+        acEl('strong', {}, tl('Жалпы инвестиция курсын толық өттіңіз', 'Вы прошли весь курс по инвестициям', 'You finished the whole investing course')),
+        acEl('button', { type: 'button', class: 'dash-next-button', 'data-open-game': '' }, tl('Бюджет ойынын ойнау', 'Сыграть в бюджетную игру', 'Play the budget game')));
+    } else {
+      const index = investmentLessons.indexOf(lesson);
+      const share = academyLessonXp(lesson.id) / ACADEMY_LESSON_MAX_XP;
+      next.replaceChildren(
+        acEl('span', { class: 'dash-next-label' }, `${tl('Келесі сабақ', 'Следующий урок', 'Next lesson')}: ${index + 1} / ${investmentLessons.length}`),
+        acEl('strong', {}, lesson.title),
+        acEl('div', { class: 'dash-next-track', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(share * 100)), 'aria-label': lesson.title }, acEl('i', { style: `width:${Math.round(share * 100)}%` })),
+        acEl('button', { type: 'button', class: 'dash-next-button', 'data-continue-lesson': lesson.id }, `${tl('Жалғастыру', 'Продолжить', 'Continue')} ${steps[academyDefaultStep(lesson.id)]}`));
+    }
+  }
+
+  document.addEventListener('click', (event) => {
+    const gameButton = event.target.closest('[data-open-game]');
+    if (gameButton) {
+      activateTopLevelPage('academy');
+      document.querySelector('#academy-open-budget-game').click();
+      return;
+    }
+    const lessonButton = event.target.closest('[data-continue-lesson]');
+    if (lessonButton) {
+      activateTopLevelPage('academy');
+      document.querySelector('#academy-open-general-investment').click();
+    }
+  });
+
   function renderInvestmentProgress() {
+    renderDashboardLearning();
     const container = document.querySelector('#ac-stats');
     if (!container) return;
     const xp = academyTotalXp();
@@ -3701,7 +3857,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const stars = investmentLessons.reduce((sum, lesson) => sum + academyStars(academyLesson(lesson.id).best), 0);
     container.replaceChildren(
       acEl('div', { class: 'ac-level' },
-        acEl('span', { class: 'ac-level-icon', 'aria-hidden': 'true' }, level.icon),
+        acEl('span', { class: 'ac-level-icon', 'aria-hidden': 'true' }, acIcon(level.icon, 26)),
         acEl('div', {},
           acEl('small', {}, tl('ДЕҢГЕЙ', 'УРОВЕНЬ', 'LEVEL') + ` ${levelIndex + 1}`),
           acEl('strong', {}, tq(level.name)))),
@@ -3723,9 +3879,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const locked = !academyUnlocked(index);
       const active = academyCurrent.lessonId === lesson.id;
       const steps = [
-        { icon: '🎬', done: progress.watched >= ACADEMY_VIDEO_REQUIRED },
-        { icon: '📖', done: progress.theory },
-        { icon: '🧠', done: progress.passed }
+        { icon: 'play', done: progress.watched >= ACADEMY_VIDEO_REQUIRED },
+        { icon: 'bookOpen', done: progress.theory },
+        { icon: 'quiz', done: progress.passed }
       ];
       const stars = academyStars(progress.best);
       const button = acEl('button', {
@@ -3736,13 +3892,13 @@ document.addEventListener('DOMContentLoaded', () => {
         'aria-expanded': String(active),
         disabled: locked
       },
-      acEl('span', { class: 'ac-node-number', 'aria-hidden': 'true' }, progress.passed ? '✓' : locked ? '🔒' : String(index + 1).padStart(2, '0')),
+      acEl('span', { class: 'ac-node-number', 'aria-hidden': 'true' }, progress.passed ? acIcon('check', 20) : locked ? acIcon('lock', 18) : String(index + 1).padStart(2, '0')),
       acEl('span', { class: 'ac-node-body' },
         acEl('small', {}, `${tl('МОДУЛЬ', 'МОДУЛЬ', 'MODULE')} ${index + 1}`),
         acEl('strong', {}, lesson.title),
         locked
           ? acEl('span', { class: 'ac-node-hint' }, tl('Алдыңғы модуль квизінен өтіңіз', 'Пройдите квиз предыдущего модуля', 'Pass the previous module quiz'))
-          : acEl('span', { class: 'ac-node-steps' }, steps.map((step) => acEl('i', { class: step.done ? 'done' : '' }, step.icon)))),
+          : acEl('span', { class: 'ac-node-steps' }, steps.map((step) => acEl('i', { class: step.done ? 'done' : '' }, acIcon(step.icon, 14))))),
       acEl('span', { class: 'ac-node-meta' },
         acEl('span', { class: 'ac-stars', 'aria-label': `${stars}/3` }, '★'.repeat(stars) + '☆'.repeat(3 - stars)),
         acEl('small', {}, `${academyLessonXp(lesson.id)}/${ACADEMY_LESSON_MAX_XP} XP`)));
@@ -3756,7 +3912,7 @@ document.addEventListener('DOMContentLoaded', () => {
     academyCurrent.quiz = null;
     investmentLessonPanel.replaceChildren(
       acEl('div', { class: 'ac-placeholder' },
-        acEl('span', { class: 'ac-placeholder-icon', 'aria-hidden': 'true' }, '🎓'),
+        acEl('span', { class: 'ac-placeholder-icon', 'aria-hidden': 'true' }, acIcon('graduation', 44)),
         acEl('h3', {}, tl('Картадан модульді таңдаңыз', 'Выберите модуль на карте', 'Pick a module on the map')),
         acEl('p', {}, tl('Әр модуль үш қадамнан тұрады: видео, теория және квиз.', 'Каждый модуль состоит из трёх шагов: видео, теория и квиз.', 'Each module has three steps: video, theory and quiz.'))));
     investmentLessonPanel.hidden = false;
@@ -3804,9 +3960,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const index = investmentLessons.indexOf(lesson);
     const progress = academyLesson(lesson.id);
     const stepDefs = [
-      { id: 'video', icon: '🎬', label: tl('Видео', 'Видео', 'Video'), done: progress.watched >= ACADEMY_VIDEO_REQUIRED },
-      { id: 'theory', icon: '📖', label: tl('Теория', 'Теория', 'Theory'), done: progress.theory },
-      { id: 'quiz', icon: '🧠', label: tl('Квиз', 'Квиз', 'Quiz'), done: progress.passed }
+      { id: 'video', icon: 'play', label: tl('Видео', 'Видео', 'Video'), done: progress.watched >= ACADEMY_VIDEO_REQUIRED },
+      { id: 'theory', icon: 'bookOpen', label: tl('Теория', 'Теория', 'Theory'), done: progress.theory },
+      { id: 'quiz', icon: 'quiz', label: tl('Квиз', 'Квиз', 'Quiz'), done: progress.passed }
     ];
     const tabs = acEl('div', { class: 'ac-steps', role: 'tablist' }, stepDefs.map((step, stepIndex) => {
       const allowed = academyStepAllowed(lesson.id, step.id);
@@ -3818,7 +3974,7 @@ document.addEventListener('DOMContentLoaded', () => {
         disabled: !allowed,
         onclick: () => { academyCurrent.step = step.id; renderAcademyPlayer(); }
       },
-      acEl('span', { class: 'ac-step-icon', 'aria-hidden': 'true' }, step.done ? '✓' : allowed ? step.icon : '🔒'),
+      acEl('span', { class: 'ac-step-icon', 'aria-hidden': 'true' }, acIcon(step.done ? 'check' : allowed ? step.icon : 'lock', 18)),
       acEl('span', {}, acEl('small', {}, `${stepIndex + 1}-${tl('қадам', 'шаг', 'step')}`), acEl('strong', {}, step.label)));
     }));
 
@@ -3875,14 +4031,14 @@ document.addEventListener('DOMContentLoaded', () => {
       progress.watched = share;
       saveAcademyState();
       if (before < ACADEMY_VIDEO_REQUIRED && share >= ACADEMY_VIDEO_REQUIRED) {
-        showAcademyToast(`🎬 +${ACADEMY_XP.video} XP`);
+        showAcademyToast(`+${ACADEMY_XP.video} XP`);
         renderInvestmentProgress();
         renderInvestmentPathways();
         investmentLessonPanel.querySelector('.ac-step[aria-selected="true"]')?.classList.add('done');
         const theoryTab = investmentLessonPanel.querySelectorAll('.ac-step')[1];
         if (theoryTab) {
           theoryTab.disabled = false;
-          theoryTab.querySelector('.ac-step-icon').textContent = '📖';
+          theoryTab.querySelector('.ac-step-icon').replaceChildren(acIcon('bookOpen', 18));
         }
       }
     };
@@ -3962,7 +4118,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!progress.theory) {
           progress.theory = true;
           saveAcademyState();
-          showAcademyToast(`📖 +${ACADEMY_XP.theory} XP`);
+          showAcademyToast(`+${ACADEMY_XP.theory} XP`);
           renderInvestmentProgress();
         }
         academyCurrent.step = 'quiz';
@@ -4037,7 +4193,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const last = quiz.index === quiz.questions.length - 1;
     const feedback = answered
       ? acEl('div', { class: `ac-feedback ${quiz.picked === item.correct ? 'ok' : 'bad'}`, role: 'status' },
-        acEl('strong', {}, quiz.picked === item.correct ? `✅ ${tl('Дұрыс!', 'Верно!', 'Correct!')} +${ACADEMY_XP.perCorrect} XP` : `❌ ${tl('Қате', 'Неверно', 'Not quite')}`),
+        acEl('strong', {}, acIcon(quiz.picked === item.correct ? 'checkCircle' : 'xCircle', 20), quiz.picked === item.correct ? `${tl('Дұрыс', 'Верно', 'Correct')}, +${ACADEMY_XP.perCorrect} XP` : tl('Қате', 'Неверно', 'Not quite')),
         acEl('p', {}, tq(item.why)),
         acEl('button', {
           type: 'button',
@@ -4072,7 +4228,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (quiz.score >= ACADEMY_PASS_SCORE) progress.passed = true;
     saveAcademyState();
     quiz.xpGained = academyLessonXp(lesson.id) - xpBefore;
-    if (quiz.xpGained > 0) showAcademyToast(`🧠 +${quiz.xpGained} XP`);
+    if (quiz.xpGained > 0) showAcademyToast(`+${quiz.xpGained} XP`);
     renderInvestmentProgress();
     renderInvestmentPathways();
   }
@@ -4087,10 +4243,10 @@ document.addEventListener('DOMContentLoaded', () => {
         `${tl('Келесі модуль', 'Следующий модуль', 'Next module')}: `, nextLesson.title, ' →'));
     }
     actions.push(acEl('button', { type: 'button', class: passed ? 'ac-secondary' : 'ac-primary', onclick: () => { academyCurrent.quiz = null; renderAcademyPlayer(); } },
-      `↻ ${tl('Квизді қайта тапсыру', 'Пройти квиз заново', 'Retake the quiz')}`));
+      acIcon('refresh'), tl('Квизді қайта тапсыру', 'Пройти квиз заново', 'Retake the quiz')));
     if (!passed) {
       actions.push(acEl('button', { type: 'button', class: 'ac-secondary', onclick: () => { academyCurrent.step = 'theory'; renderAcademyPlayer(); } },
-        `📖 ${tl('Теорияны қайталау', 'Повторить теорию', 'Review the theory')}`));
+        acIcon('bookOpen'), tl('Теорияны қайталау', 'Повторить теорию', 'Review the theory')));
     }
     const confetti = passed
       ? acEl('div', { class: 'ac-confetti', 'aria-hidden': 'true' }, Array.from({ length: 22 }, (_, confettiIndex) => acEl('i', { style: `--i:${confettiIndex}` })))
@@ -4107,7 +4263,7 @@ document.addEventListener('DOMContentLoaded', () => {
         acEl('span', { class: 'ac-result-stars', 'aria-label': `${stars}/3` }, '★'.repeat(stars) + '☆'.repeat(3 - stars)),
         acEl('strong', {}, `${quiz.score} / ${quiz.questions.length}`),
         acEl('small', {}, quiz.xpGained > 0 ? `+${quiz.xpGained} XP` : `${tl('Ең жақсы', 'Лучший', 'Best')}: ${progress.best}/5`)),
-      acEl('h4', {}, passed ? `🎉 ${tl('Квиз тапсырылды!', 'Квиз пройден!', 'Quiz passed!')}` : `💪 ${tl('Тағы бір рет көріңіз', 'Попробуйте ещё раз', 'Give it another go')}`),
+      acEl('h4', {}, passed ? tl('Квиз тапсырылды', 'Квиз пройден', 'Quiz passed') : tl('Тағы бір рет көріңіз', 'Попробуйте ещё раз', 'Give it another go')),
       acEl('p', {}, message),
       acEl('div', { class: 'ac-step-actions' }, actions));
   }

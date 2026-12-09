@@ -11,14 +11,25 @@ const publicFiles = new Map([
   ['/styles.css', 'text/css; charset=utf-8'],
   ['/script.js', 'text/javascript; charset=utf-8'],
   ['/budget-game.js', 'text/javascript; charset=utf-8'],
-  ['/academy-quizzes.js', 'text/javascript; charset=utf-8']
+  ['/academy-quizzes.js', 'text/javascript; charset=utf-8'],
+  ['/icons.js', 'text/javascript; charset=utf-8']
 ]);
 const upstreamTimeoutMs = 10000;
 const marketCacheTtlMs = 60 * 60 * 1000;
 const marketCache = new Map();
 
+// Әр жауапқа қосылатын қауіпсіздік тақырыптары.
+const securityHeaders = {
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; frame-src https://*.tradingview.com https://*.tradingview-widget.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+  'Cross-Origin-Opener-Policy': 'same-origin'
+};
+
 function send(response, status, body, contentType = 'text/plain; charset=utf-8', cacheControl = 'no-store') {
-  response.writeHead(status, { 'Content-Type': contentType, 'Cache-Control': cacheControl });
+  response.writeHead(status, { ...securityHeaders, 'Content-Type': contentType, 'Cache-Control': cacheControl });
   response.end(body);
 }
 
@@ -62,7 +73,7 @@ function sendVideo(request, response, filePath) {
     }
     const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range || '');
     if (!range || (range[1] === '' && range[2] === '')) {
-      response.writeHead(200, { 'Content-Type': 'video/mp4', 'Content-Length': stats.size, 'Accept-Ranges': 'bytes' });
+      response.writeHead(200, { ...securityHeaders, 'Content-Type': 'video/mp4', 'Content-Length': stats.size, 'Accept-Ranges': 'bytes' });
       fs.createReadStream(filePath).pipe(response);
       return;
     }
@@ -70,11 +81,12 @@ function sendVideo(request, response, filePath) {
     let end = range[1] === '' || range[2] === '' ? stats.size - 1 : Math.min(Number(range[2]), stats.size - 1);
     start = Math.max(0, start);
     if (start > end || start >= stats.size) {
-      response.writeHead(416, { 'Content-Range': `bytes */${stats.size}` });
+      response.writeHead(416, { ...securityHeaders, 'Content-Range': `bytes */${stats.size}` });
       response.end();
       return;
     }
     response.writeHead(206, {
+      ...securityHeaders,
       'Content-Type': 'video/mp4',
       'Content-Length': end - start + 1,
       'Content-Range': `bytes ${start}-${end}/${stats.size}`,
@@ -85,6 +97,11 @@ function sendVideo(request, response, filePath) {
 }
 
 const server = http.createServer((request, response) => {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    response.writeHead(405, { ...securityHeaders, Allow: 'GET, HEAD', 'Content-Type': 'text/plain; charset=utf-8' });
+    response.end('Method not allowed');
+    return;
+  }
   const requestUrl = new URL(request.url, `http://${request.headers.host}`);
   if (requestUrl.pathname === '/api/market') {
     handleMarket(request, response, requestUrl);

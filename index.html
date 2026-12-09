@@ -3,7 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; frame-src https://*.tradingview.com https://*.tradingview-widget.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="color-scheme" content="light dark" />
     <title>FinPath KZ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -174,117 +180,70 @@
         </nav>
 
         <section class="page-view dashboard-page active" data-view="home">
-          <header class="hero dashboard-hero">
-            <div class="dashboard-hero-copy">
-              <div class="hero-tag">FINPATH · ЖЕКЕ ПАНЕЛЬ</div>
+          <header class="dash-hero">
+            <div class="dash-hero-copy">
               <h1 id="dashboard-greeting">Қош келдіңіз!</h1>
-              <p>Капитал → инвестиция → мақсат</p>
+              <p>Оқуды жалғастырыңыз, бюджет ойынын ойнаңыз немесе алғашқы мақсатыңызды қойыңыз.</p>
             </div>
-            <div class="dashboard-hero-art" aria-hidden="true">
-              <div class="hero-art-glow"></div>
-              <svg viewBox="0 0 380 220" role="presentation">
-                <defs>
-                  <linearGradient id="hero-card-fill" x1="0" x2="1" y1="0" y2="1">
-                    <stop offset="0" stop-color="#ffffff" stop-opacity=".2" />
-                    <stop offset="1" stop-color="#baf3d4" stop-opacity=".07" />
-                  </linearGradient>
-                  <linearGradient id="hero-line-fill" x1="0" x2="1">
-                    <stop offset="0" stop-color="#a5f2c9" />
-                    <stop offset="1" stop-color="#f1ffd7" />
-                  </linearGradient>
-                </defs>
-                <rect x="55" y="28" width="278" height="158" rx="22" fill="url(#hero-card-fill)" stroke="#d6ffea" stroke-opacity=".22" />
-                <path d="M80 145h225M80 112h225M80 79h225" stroke="#d6ffea" stroke-opacity=".13" stroke-dasharray="4 7" />
-                <rect x="91" y="121" width="18" height="42" rx="6" fill="#98e9bd" fill-opacity=".38" />
-                <rect x="129" y="106" width="18" height="57" rx="6" fill="#98e9bd" fill-opacity=".48" />
-                <rect x="167" y="116" width="18" height="47" rx="6" fill="#98e9bd" fill-opacity=".4" />
-                <rect x="205" y="87" width="18" height="76" rx="6" fill="#98e9bd" fill-opacity=".56" />
-                <rect x="243" y="72" width="18" height="91" rx="6" fill="#98e9bd" fill-opacity=".65" />
-                <path d="m83 128 43-21 37 12 39-31 33 6 55-40" fill="none" stroke="url(#hero-line-fill)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="290" cy="54" r="6" fill="#eaffd4" />
-                <rect x="18" y="62" width="106" height="42" rx="13" fill="#f4fff8" />
-                <circle cx="38" cy="83" r="9" fill="#daf6e5" />
-                <path d="m34 85 4-5 4 2 4-5" fill="none" stroke="#128959" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M59 79h48M59 87h32" stroke="#c3d8cb" stroke-width="4" stroke-linecap="round" />
-                <circle cx="308" cy="164" r="29" fill="#d7f5e4" fill-opacity=".96" />
-                <circle cx="308" cy="164" r="20" fill="none" stroke="#18895c" stroke-opacity=".55" stroke-width="2" />
-                <path d="M308 151v26m-8-18c0-3 3-5 8-5s8 2 8 5-3 5-8 5-8 2-8 5 3 5 8 5 8-2 8-5" fill="none" stroke="#137a51" stroke-width="2.4" stroke-linecap="round" />
-                <path d="m27 159 5-9 5 9m-5-9v19" fill="none" stroke="#d9ffeb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="342" cy="74" r="3" fill="#d9ffeb" />
-                <circle cx="45" cy="132" r="2" fill="#d9ffeb" />
-              </svg>
-              <span class="hero-art-label">ҚАРЖЫЛЫҚ ӨСУ БАҒЫТЫ</span>
-            </div>
+            <article class="dash-next" id="dash-next" aria-live="polite"></article>
           </header>
 
-          <section class="dashboard-capital-row" aria-label="Жеке капитал">
-            <article class="capital-card">
-              <div class="capital-card-copy">
-                <span class="dashboard-eyebrow">ПОРТФЕЛЬДЕГІ АКТИВТЕР ҚҰНЫ</span>
-                <strong id="dashboard-capital">0 ₸</strong>
-                <span>Соңғы енгізілген бағалар бойынша құны</span>
-              </div>
-              <div class="capital-card-icon" aria-hidden="true">₸</div>
+          <section class="dash-tiles" aria-label="Қысқаша шолу">
+            <article class="dash-tile">
+              <h2>Академия</h2>
+              <strong id="dash-xp">0 XP</strong>
+              <span id="dash-modules">0 / 7</span>
+              <button type="button" class="dash-tile-link" data-open-page="academy">Академияны ашу</button>
             </article>
-            <article class="dashboard-position-count">
-              <span class="dashboard-eyebrow">САТЫП АЛЫНҒАН АКТИВТЕР</span>
-              <strong id="dashboard-position-count">0</strong>
+            <article class="dash-tile">
+              <h2>Бюджет ойыны</h2>
+              <strong id="dash-game-best">—</strong>
+              <span>Ең жақсы нәтиже</span>
+              <button type="button" class="dash-tile-link" data-open-game>Ойнау</button>
+            </article>
+            <article class="dash-tile">
+              <h2>Портфель</h2>
+              <strong id="dashboard-capital">0 ₸</strong>
               <span id="dashboard-position-assets">Әзірге актив жоқ</span>
+              <span class="sr-only" id="dashboard-position-count">0</span>
+              <button type="button" class="dash-tile-link" data-open-page="portfolio">Портфельді ашу</button>
+            </article>
+            <article class="dash-tile">
+              <h2>Мақсаттар</h2>
+              <strong id="dashboard-goal-contributions">0 ₸</strong>
+              <span>Мақсаттарға бөлінген салым</span>
+              <button type="button" class="dash-tile-link" data-open-page="goals">Мақсаттарды ашу</button>
             </article>
           </section>
 
           <section class="dashboard-onboarding" id="dashboard-onboarding" aria-labelledby="dashboard-onboarding-title" hidden>
             <div class="dashboard-onboarding-heading">
-              <span class="dashboard-eyebrow">АЛҒАШҚЫ ҚАДАМ · ТЕГІН ОҚУ ҚҰРАЛЫ</span>
               <h2 id="dashboard-onboarding-title">Бірінші нәтижеге дейінгі жол</h2>
               <p>Бұл — оқу симуляторы: нақты ақша салынбайды және брокерге тапсырыс жіберілмейді.</p>
             </div>
             <div class="dashboard-onboarding-steps">
-              <article><span>01</span><div><strong>Негізін үйреніңіз</strong><p>Қарапайым сабақтан бастап, инвестиция ұғымдарын түсініңіз.</p><button type="button" data-open-page="academy">Академияны ашу →</button></div></article>
-              <article><span>02</span><div><strong>Оқу портфелін құрыңыз</strong><p>Актив пен соманы енгізіп, өзгерісті бақылаңыз.</p><button type="button" data-open-page="portfolio" data-scroll-target="portfolio-form">Портфельге өту →</button></div></article>
-              <article><span>03</span><div><strong>Мақсат қойыңыз</strong><p>Жинақ мақсатын таңдап, прогресті портфельмен салыстырыңыз.</p><button type="button" data-open-page="goals">Мақсаттарды көру →</button></div></article>
+              <article><span>01</span><div><strong>Негізін үйреніңіз</strong><p>Қарапайым сабақтан бастап, инвестиция ұғымдарын түсініңіз.</p><button type="button" data-open-page="academy">Академияны ашу</button></div></article>
+              <article><span>02</span><div><strong>Оқу портфелін құрыңыз</strong><p>Актив пен соманы енгізіп, өзгерісті бақылаңыз.</p><button type="button" data-open-page="portfolio" data-scroll-target="portfolio-form">Портфельге өту</button></div></article>
+              <article><span>03</span><div><strong>Мақсат қойыңыз</strong><p>Жинақ мақсатын таңдап, прогресті портфельмен салыстырыңыз.</p><button type="button" data-open-page="goals">Мақсаттарды ашу</button></div></article>
             </div>
           </section>
 
-          <section class="dashboard-section">
+          <section class="dashboard-section" id="dash-holdings-section" hidden>
             <div class="dashboard-section-heading">
-              <div>
-                <span class="dashboard-eyebrow">СЕНІҢ АКТИВТЕРІҢ</span>
-                <h2>Портфель</h2>
-              </div>
-              <button class="dashboard-link" type="button" data-open-page="portfolio">Портфельді ашу <span aria-hidden="true">→</span></button>
+              <h2>Портфель</h2>
+              <button class="dashboard-link" type="button" data-open-page="portfolio">Портфельді ашу</button>
             </div>
             <div class="dashboard-holdings" id="dashboard-holdings"></div>
           </section>
 
-          <section class="dashboard-section">
+          <section class="dashboard-market" id="dash-market-section" hidden>
             <div class="dashboard-section-heading">
-              <div>
-                <span class="dashboard-eyebrow">ЖОСПАРҒА ЖЕТУ</span>
-                <h2>Мақсаттар</h2>
-              </div>
-              <button class="dashboard-link" type="button" data-open-page="goals">Мақсаттарды ашу <span aria-hidden="true">→</span></button>
-            </div>
-            <div class="dashboard-goals">
-              <article class="dashboard-goal-card">
-                <div class="dashboard-goal-topline"><span>Сіздің портфеліңіз</span><span>Мақсаттар</span></div>
-                <div class="dashboard-goal-amount"><strong id="dashboard-goal-contributions">0 ₸</strong><span>мақсаттарға бөлінген салым</span></div>
-                <div class="dashboard-goal-bottom"><span>Мақсат сомаларын өзіңіз енгізіңіз</span><span>Мақсаттар бөлімінде</span></div>
-              </article>
-            </div>
-          </section>
-
-          <section class="dashboard-market">
-            <div class="dashboard-section-heading">
-              <div>
-                <span class="dashboard-eyebrow">РЕСМИ ДЕРЕККӨЗДЕР · ЖАРИЯЛАНҒАН КҮНІ КӨРСЕТІЛГЕН</span>
-                <h2>Портфеліңдегі компания жаңалықтары</h2>
-              </div>
+              <h2>Портфеліңдегі компания жаңалықтары</h2>
               <span class="demo-badge" id="news-updated-label">Соңғы дерек: 11.11.2026</span>
             </div>
             <div class="market-summary">
               <div><span>Позициялардың құны</span><strong id="dashboard-market-value">—</strong></div>
-              <div><span>Сатып алу құны · енгізілген</span><strong id="dashboard-market-invested">—</strong></div>
+              <div><span>Сатып алу құны</span><strong id="dashboard-market-invested">—</strong></div>
               <div><span>Өзгеріс</span><strong id="dashboard-market-change">—</strong></div>
             </div>
             <div class="real-news-list dashboard-news-list" id="home-news-list" aria-live="polite"></div>
@@ -709,7 +668,7 @@
                   </div>
                 </div>
                 <div class="academy-lock-overlay" aria-label="Трейдинг академиясы жалпы инвестиция курсын аяқтағаннан кейін ашылады">
-                  <span class="academy-lock-icon" aria-hidden="true">⌑</span>
+                  <span class="academy-lock-icon" aria-hidden="true"><svg class="fp-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><path d="M12 14.5v2"/></svg></span>
                   <strong>Алдымен Жалпы инвестиция</strong>
                   <span>Бұл бағыт базалық оқу аяқталғаннан кейін қолжетімді болады.</span>
                 </div>
@@ -725,7 +684,7 @@
               <span class="investment-eyebrow">ЖАЛПЫ ИНВЕСТИЦИЯ · БАСТАПҚЫ ДЕҢГЕЙ</span>
               <h1>Инвестицияны<br /><span>жүйелі үйреніңіз</span></h1>
               <p>7 модуль. Әр модульде алдымен видеосабақ, содан кейін теория, соңында квиз. Әр қадам үшін XP жинап, деңгейіңді көтер.</p>
-              <div class="ac-flow" aria-hidden="true"><span>🎬 <b>Видео</b></span><i>→</i><span>📖 <b>Теория</b></span><i>→</i><span>🧠 <b>Квиз</b></span></div>
+              <div class="ac-flow" aria-hidden="true"><span><svg class="fp-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m10 9 5 3-5 3z"/></svg><b>Видео</b></span><i></i><span><svg class="fp-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><b>Теория</b></span><i></i><span><svg class="fp-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg><b>Квиз</b></span></div>
               <div class="investment-hero-actions">
                 <button class="investment-primary-button" id="investment-start-learning" type="button">Оқуды жалғастыру <span aria-hidden="true">→</span></button>
               </div>
@@ -882,7 +841,7 @@
                 <h2 id="investment-notebook-title">Мақсаттарыңыз бен ойларыңызды жазыңыз</h2>
                 <p>Жоспарыңызды және сабақтан түйгеніңізді өз сөзіңізбен белгілеңіз. Жазбалар осы құрылғыда сақталады.</p>
               </div>
-              <span class="investment-notebook-icon" aria-hidden="true">✎</span>
+              <span class="investment-notebook-icon" aria-hidden="true"><svg class="fp-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="m14 7 3 3"/></svg></span>
             </div>
             <div class="investment-notebook-fields">
               <label>
@@ -1356,6 +1315,7 @@
       </form>
     </dialog>
 
+    <script src="icons.js"></script>
     <script src="academy-quizzes.js"></script>
     <script src="script.js"></script>
     <script src="budget-game.js"></script>
