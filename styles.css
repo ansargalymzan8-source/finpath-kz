@@ -3335,7 +3335,7 @@ button {
 
 .analysis-footnote {
   margin: 14px 0 0 !important;
-  color: #778980 !important;
+  color: var(--fp-muted) !important;
   font-size: 0.79rem;
   line-height: 1.55;
 }
@@ -12360,4 +12360,142 @@ html[data-theme="dark"] .portfolio-fx-card input {
 
 .learning-form {
   align-items: end;
+}
+
+/* =====================================================================
+   Контраст: WCAG AA (мәтін 4.5:1) талабына жетпеген жерлер.
+   Тізім автоматты аудит арқылы табылды.
+   ===================================================================== */
+:root {
+  --fp-muted: #56676f;
+  --fp-gold-text: #9a6512;
+}
+
+html[data-theme="dark"] {
+  --fp-gold-text: #f2c94c;
+}
+
+/* Көмекші (сұр) мәтін */
+.main-panel :is(
+  .ac-node-hint, .ac-step small, .ac-node-body small, .ac-node-meta small,
+  .investment-disclaimer, .investment-section-description,
+  .learning-chart-heading span, .learning-results span, .learning-steps p,
+  .fisher-timeline-heading span, .fisher-results span, .fisher-legend span,
+  .fisher-year-column small, .fisher-example span, .fisher-example-result span,
+  .portfolio-summary-card small, .portfolio-storage-note, .portfolio-empty p,
+  .compound-chart-heading span, .compound-chart-legend span, .compound-result-card span,
+  .compound-guide small, .compound-breakdown-heading span,
+  .investment-scenario-metric small, .investment-scenario-metric span,
+  .investment-scenario-chart-heading p, .investment-scenario-result-heading p,
+  .investment-scenario-step-card p, .investment-scenario-legend span,
+  .research-footer, .analysis-footnote, .calculator-guide-flow small,
+  .chart-caption span, .live-chart-heading span,
+  .goals-action-item p, .goals-activity-heading p, .goal-target-row span, .goal-target-line span,
+  .dashboard-onboarding-steps p, .news-impact span,
+  .investment-simulation-example span, .investment-lesson-terms dd,
+  .investment-lesson-example p, .investment-lesson-activity p
+) {
+  color: var(--fp-muted);
+}
+
+/* Жасыл мәтін: ақ фонда күңгірттеу жасыл */
+.main-panel :is(
+  .investment-section-kicker, .portfolio-kicker, .goal-card-kicker, .monte-carlo-kicker,
+  .compound-guide-grid b, .learning-steps span, .dashboard-onboarding-steps span,
+  .investment-scenario-step-number, .news-insight-icon, .news-live-badge,
+  .fisher-learning-results strong, .compound-growth-positive,
+  .investment-simulation-card > button, .real-news-source, .real-news-meta
+) {
+  color: var(--fp-green-strong);
+}
+
+.main-panel .ac-hero .investment-eyebrow {
+  color: #8ff0c0;
+}
+
+.main-panel .ac-stars {
+  color: var(--fp-gold-text);
+}
+
+.main-panel .ac-primary:disabled {
+  color: #34463d;
+}
+
+/* Қараңғы режим: ақшыл қалған блоктар мен қараңғы мәтін */
+html[data-theme="dark"] .main-panel :is(
+  .investment-lesson-outcomes, .investment-lesson-activity, .investment-lesson-example,
+  .investment-lesson-deep-dive, .investment-scenario-disclaimer, .finpath-ai-status,
+  .investment-scenario-step-number, .investment-simulation-card > button,
+  .investment-simulation-example, .ac-terms-card
+) {
+  border-color: var(--fp-line);
+  background: var(--fp-surface-2);
+  color: var(--fp-text);
+}
+
+html[data-theme="dark"] .main-panel :is(
+  .investment-lesson-outcomes h4, .investment-lesson-outcomes li,
+  .investment-lesson-example strong, .investment-lesson-activity strong,
+  .investment-lesson-deep-dive h4, .investment-scenario-step legend,
+  .investment-scenario-step-card h5, .ac-terms-card h4, .investment-lesson-terms dt
+) {
+  color: var(--fp-ink);
+}
+
+html[data-theme="dark"] .main-panel :is(.investment-scenario-disclaimer, .finpath-ai-status) {
+  color: var(--fp-muted);
+}
+
+html[data-theme="dark"] .account-status {
+  color: var(--fp-muted);
+}
+
+html[data-theme="dark"] .main-panel .ac-primary:disabled {
+  background: var(--fp-surface-2);
+  color: var(--fp-muted);
+}
+
+html body .main-panel :is(.analysis-footnote, .chart-size-controls span) {
+  color: var(--fp-muted);
+}
+
+html body .main-panel :is(.fisher-learning-results strong, .dashboard-onboarding-steps button, .investment-scenario-step legend span) {
+  color: var(--fp-green-strong);
+}
+
+.main-panel .chart-size-controls #chart-size-value {
+  color: var(--fp-muted);
+}
+
+html body .main-panel .compound-result-total strong {
+  color: var(--fp-green-strong);
+}
+
+.welcome-primary {
+  background: var(--fp-green-strong);
+}
+
+html[data-theme="dark"] .welcome-primary {
+  background: #0b7454;
+}
+
+.ac-theory-step .investment-lesson-sections {
+  grid-template-columns: 1fr;
+}
+
+.ac-theory-step .investment-lesson-section p {
+  max-width: 70ch;
+}
+
+.ac-theory-extras {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.ac-theory-extras > .investment-lesson-deep-dive {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 760px) {
+  .ac-theory-extras { grid-template-columns: 1fr; }
 }
