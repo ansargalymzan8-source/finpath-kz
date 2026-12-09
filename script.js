@@ -2160,6 +2160,8 @@ document.addEventListener('DOMContentLoaded', () => {
     loadGoalTargets();
     loadPortfolio();
     renderPortfolio();
+    if (livePrices) applyLivePrices();
+    else loadLivePrices();
     showSavedUsdKztRate();
     loadInvestmentProgress();
     loadAcademyState();
@@ -2363,6 +2365,65 @@ document.addEventListener('DOMContentLoaded', () => {
       : 'Теңгедегі есептер үшін USD/KZT бағамын қолмен енгізіңіз.';
   }
 
+  // ---------- Нақты бағалар (data/prices.json, GitHub Actions күн сайын жаңартады) ----------
+  let livePrices = null;
+
+  function livePriceUsd(asset) {
+    if (!livePrices) return null;
+    if (asset === 'deposit') return livePrices.usdKzt > 0 ? 1 / livePrices.usdKzt : null;
+    const item = livePrices.assets && livePrices.assets[asset];
+    return item && item.priceUsd > 0 ? item.priceUsd : null;
+  }
+
+  function updateLivePriceHint() {
+    const hint = document.querySelector('#portfolio-live-price');
+    if (!hint) return;
+    const asset = document.querySelector('#portfolio-asset').value;
+    const price = livePriceUsd(asset);
+    if (!price) {
+      hint.textContent = livePrices ? 'Бұл активтің бағасы әзірге жоқ.' : 'Бағалар жүктелуде...';
+    } else if (asset === 'deposit') {
+      hint.textContent = 'Депозит теңгемен сақталады: құны салған сомаңызға тең.';
+    } else {
+      hint.textContent = `Қазіргі баға: ${formatUsd(price)} (${livePrices.assets[asset].date}). Сома осы бағамен ${portfolioAssetUnits[asset].unit} санына айналады, ал құны баға өзгерген сайын өзгереді.`;
+    }
+  }
+
+  function applyLivePrices() {
+    if (!livePrices || !localProfile) return;
+    if (livePrices.usdKzt > 0) {
+      usdKztRate = livePrices.usdKzt;
+      const input = document.querySelector('#portfolio-fx-rate');
+      input.value = usdKztRate.toFixed(2);
+      input.readOnly = true;
+      document.querySelector('#portfolio-fx-status').textContent = `Ұлттық банктің ресми бағамы (${livePrices.usdKztDate}).`;
+    }
+    let changed = false;
+    portfolioPositions.forEach((position) => {
+      const price = livePriceUsd(position.asset);
+      if (price && position.marketPriceUsd !== price) {
+        position.marketPriceUsd = price;
+        changed = true;
+      }
+    });
+    if (changed) savePortfolio();
+    renderPortfolio();
+    renderGoals();
+    renderDashboard();
+    updateLivePriceHint();
+  }
+
+  async function loadLivePrices() {
+    try {
+      const response = await fetch(`data/prices.json?t=${Math.floor(Date.now() / 600000)}`, { cache: 'no-store' });
+      if (!response.ok) return;
+      livePrices = await response.json();
+    } catch {
+      return;
+    }
+    applyLivePrices();
+  }
+
   function loadPortfolio() {
     try {
       usdKztRate = null;
@@ -2537,7 +2598,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const navigator = document.querySelector('#goal-navigator');
     const totals = new Map(goalDefinitions.map(({ key }) => [key, 0]));
     portfolioPositions.forEach((position) => {
-      if (totals.has(position.goal)) totals.set(position.goal, totals.get(position.goal) + getPositionInvested(position));
+      if (totals.has(position.goal)) totals.set(position.goal, totals.get(position.goal) + getPositionMarketValue(position));
     });
     navigator.replaceChildren();
     goalDefinitions.forEach((goalDefinition) => {
@@ -2546,7 +2607,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const percentage = hasTarget ? Math.min((amount / goalDefinition.target) * 100, 100) : 0;
       const card = document.createElement('article');
       card.className = 'goal-navigator-card';
-      card.innerHTML = `<div class="goal-art">${goalDefinition.visual}<span class="goal-art-caption">FINPATH · ${goalDefinition.title.toUpperCase()}</span></div><div class="goal-card-heading"><div><span class="goal-card-kicker">МАҚСАТ ҚОРЫ</span><h2>${goalDefinition.title}</h2></div><span class="goal-percent">${hasTarget ? `${percentage.toFixed(1)}%` : '—'}</span></div><p class="goal-description">${goalDefinition.description}</p><div class="goal-target-line"><span>Салым ретінде енгізілгені</span><strong>${hasFxRate || !amount ? formatMoney(amount) : '—'}</strong></div><label class="goal-target-input"><span>Мақсат сомасы, ₸</span><input type="number" min="1" step="1" data-goal-target="${goalDefinition.key}" value="${Number.isFinite(goalDefinition.target) ? goalDefinition.target : ''}" placeholder="Өз соманы енгізіңіз" aria-label="${goalDefinition.title} мақсатының сомасы"></label><div class="goal-progress-bar" role="progressbar" aria-label="${goalDefinition.title} мақсатының орындалуы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(percentage)}"><div class="goal-progress-fill" style="width:${percentage}%"></div></div><div class="goal-target-row"><span>${hasTarget ? `Мақсат: ${formatMoney(goalDefinition.target)}` : goalDefinition.target ? 'Теңгедегі бағам керек' : 'Мақсат сомасы енгізілмеген'}</span><strong>${hasTarget ? `Қалды: ${formatMoney(Math.max(0, goalDefinition.target - amount))}` : '—'}</strong></div><button class="recalculate-button goal-action" type="button" data-add-goal="${goalDefinition.key}">${goalDefinition.action} →</button>`;
+      card.innerHTML = `<div class="goal-art">${goalDefinition.visual}<span class="goal-art-caption">FINPATH · ${goalDefinition.title.toUpperCase()}</span></div><div class="goal-card-heading"><div><span class="goal-card-kicker">МАҚСАТ ҚОРЫ</span><h2>${goalDefinition.title}</h2></div><span class="goal-percent">${hasTarget ? `${percentage.toFixed(1)}%` : '—'}</span></div><p class="goal-description">${goalDefinition.description}</p><div class="goal-target-line"><span>Қазіргі құны</span><strong>${hasFxRate || !amount ? formatMoney(amount) : '—'}</strong></div><label class="goal-target-input"><span>Мақсат сомасы, ₸</span><input type="number" min="1" step="1" data-goal-target="${goalDefinition.key}" value="${Number.isFinite(goalDefinition.target) ? goalDefinition.target : ''}" placeholder="Өз соманы енгізіңіз" aria-label="${goalDefinition.title} мақсатының сомасы"></label><div class="goal-progress-bar" role="progressbar" aria-label="${goalDefinition.title} мақсатының орындалуы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(percentage)}"><div class="goal-progress-fill" style="width:${percentage}%"></div></div><div class="goal-target-row"><span>${hasTarget ? `Мақсат: ${formatMoney(goalDefinition.target)}` : goalDefinition.target ? 'Теңгедегі бағам керек' : 'Мақсат сомасы енгізілмеген'}</span><strong>${hasTarget ? `Қалды: ${formatMoney(Math.max(0, goalDefinition.target - amount))}` : '—'}</strong></div><button class="recalculate-button goal-action" type="button" data-add-goal="${goalDefinition.key}">${goalDefinition.action} →</button>`;
       navigator.append(card);
     });
 
@@ -5181,9 +5242,14 @@ document.addEventListener('DOMContentLoaded', () => {
       event.preventDefault();
       if (!portfolioForm.reportValidity()) return;
 
-      const quantity = Number(document.querySelector('#portfolio-quantity').value);
-      const marketPrice = Number(document.querySelector('#portfolio-market-price').value);
       const asset = document.querySelector('#portfolio-asset').value;
+      const amount = Number(document.querySelector('#portfolio-amount').value);
+      const marketPrice = livePriceUsd(asset);
+      if (!marketPrice || !(usdKztRate > 0)) {
+        setPortfolioStatus('Бағалар әлі жүктелмеді. Біраз күтіп, қайталаңыз.', true);
+        return;
+      }
+      const quantity = amount / usdKztRate / marketPrice;
       const goal = document.querySelector('#portfolio-goal').value;
       const customGoalInput = document.querySelector('#portfolio-custom-goal');
       const customGoal = customGoalInput.value.trim();
@@ -5194,8 +5260,19 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      const id = typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
-      portfolioPositions.unshift({ id, asset, quantity, priceUsd: marketPrice, marketPriceUsd: marketPrice, goal, customGoal, createdAt: Date.now() });
+      // Сол актив сол мақсатқа бұрын алынған болса, үстіне қосамыз (орташа сатып алу бағасымен).
+      const existing = portfolioPositions.find((position) => position.asset === asset && position.goal === goal && (position.customGoal || '') === customGoal);
+      if (existing) {
+        const cost = existing.quantity * existing.priceUsd + quantity * marketPrice;
+        existing.quantity += quantity;
+        existing.priceUsd = cost / existing.quantity;
+        existing.marketPriceUsd = marketPrice;
+      } else {
+        const id = typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+        portfolioPositions.unshift({ id, asset, quantity, priceUsd: marketPrice, marketPriceUsd: marketPrice, goal, customGoal, createdAt: Date.now() });
+      }
+      document.querySelector('#portfolio-amount').value = '';
+      window.setTimeout(() => setPortfolioStatus(`${formatMoney(amount)} салынды: ${formatQuantity(quantity)} ${portfolioAssetUnits[asset].unit}${existing ? ' бұрынғысына қосылды' : ''}.`), 0);
       savePortfolio();
       renderPortfolio();
     });
@@ -5254,13 +5331,8 @@ document.addEventListener('DOMContentLoaded', () => {
     updateCustomGoalField();
     document.querySelector('#portfolio-asset').addEventListener('change', (event) => {
       const asset = event.target.value;
-      const unit = portfolioAssetUnits[asset];
-      document.querySelector('#portfolio-quantity-label').textContent = `Осы сомаға алынатын ${unit.unit} саны`;
-      const currency = getAssetCurrencyLabel(asset);
-      document.querySelector('#portfolio-market-price-label').textContent = `Соңғы нарық бағасы, ${currency} / ${unit.priceUnit}`;
-      document.querySelector('#portfolio-market-price').value = '';
-      document.querySelector('#portfolio-quantity').value = '';
-      setPortfolioStatus(`${portfolioAssets[asset]} үшін соңғы көрген баға мен сатып алған саныңызды енгізіңіз.`);
+      updateLivePriceHint();
+      setPortfolioStatus(`${portfolioAssets[asset]}: қанша теңге салатыныңызды жазыңыз.`);
     });
   }
 

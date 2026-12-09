@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" />
-    <link rel="stylesheet" href="styles.css?v=20261209k" />
+    <link rel="stylesheet" href="styles.css?v=20261210a" />
   </head>
   <body>
     <section class="welcome-screen" id="welcome-screen" aria-label="FinPath KZ кіріспесі">
@@ -339,14 +339,10 @@
                   </select>
                 </label>
                 <label class="research-field">
-                  <span id="portfolio-market-price-label">Соңғы нарық бағасы, USD / акция</span>
-                  <input id="portfolio-market-price" name="marketPrice" type="number" min="0.01" max="1000000000" step="0.01" value="" placeholder="Бағаны енгізіңіз" required />
+                  <span>Салатын сома, ₸</span>
+                  <input id="portfolio-amount" name="amount" type="number" min="100" max="1000000000" step="any" value="" placeholder="Мысалы, 50000" required />
                 </label>
-                <label class="research-field">
-                  <span id="portfolio-quantity-label">Сатып алынған акция саны</span>
-                  <input id="portfolio-quantity" name="quantity" type="number" min="0.000001" max="1000000000" step="any" value="" placeholder="Санын енгізіңіз" required />
-                </label>
-                <p class="portfolio-form-note">Баға мен саны автоматты жүктелмейді: брокер қосылмаған. Сатып алған акция саны мен соңғы көрген бағаны өзіңіз енгізіңіз.</p>
+                <p class="portfolio-form-note" id="portfolio-live-price" aria-live="polite">Бағалар жүктелуде...</p>
                 <label class="research-field">
                   <span>Мақсат</span>
                   <select id="portfolio-goal" name="goal">
@@ -1338,12 +1334,12 @@
       </form>
     </dialog>
 
-    <script src="icons.js?v=20261209k"></script>
-    <script src="cloud.js?v=20261209k"></script>
-    <script src="academy-quizzes.js?v=20261209k"></script>
-    <script src="script.js?v=20261209k"></script>
-    <script src="budget-game.js?v=20261209k"></script>
-    <script src="daily-course.js?v=20261209k"></script>
-    <script src="certificate.js?v=20261209k"></script>
+    <script src="icons.js?v=20261210a"></script>
+    <script src="cloud.js?v=20261210a"></script>
+    <script src="academy-quizzes.js?v=20261210a"></script>
+    <script src="script.js?v=20261210a"></script>
+    <script src="budget-game.js?v=20261210a"></script>
+    <script src="daily-course.js?v=20261210a"></script>
+    <script src="certificate.js?v=20261210a"></script>
   </body>
 </html>
