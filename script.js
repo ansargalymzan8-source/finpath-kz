@@ -1684,7 +1684,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let portfolioPositions = [];
   let usdKztRate = null;
   let localProfile = null;
-  const finpathAiMessages = [];
   let loadedUserStorageKey = null;
   let completedInvestmentLessons = [];
   let pendingPageScrollTarget = null;
@@ -4777,7 +4776,7 @@ document.addEventListener('DOMContentLoaded', () => {
       activateAssistantTab(currentAssistantTab);
       return;
     }
-    if (!['academy', 'ai', 'profile'].includes(page)) throw new Error(`Бөлім табылмады: ${page}`);
+    if (!['academy', 'profile'].includes(page)) throw new Error(`Бөлім табылмады: ${page}`);
     navItems.forEach((item) => item.classList.toggle('active', item.dataset.page === page));
     assistantTabsContainer.hidden = true;
     pageViews.forEach((view) => {
@@ -4785,7 +4784,6 @@ document.addEventListener('DOMContentLoaded', () => {
       view.hidden = !isTarget;
       view.classList.toggle('active', isTarget);
     });
-    if (page === 'ai') renderFinpathAiMessages();
     if (page === 'profile') renderProfile();
     finishPageNavigation();
   }
@@ -5084,141 +5082,6 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (error) {
       document.querySelector('#pf-delete-status').textContent = `Өшіру мүмкін болмады: ${error.message}`;
     }
-  });
-
-  function localFinpathAiAnswer(question) {
-    const lower = question.toLowerCase();
-    const locale = uiPreferences.language;
-    const monthlyPatterns = {
-      kk: /ай\s*сайын\s*([\d\s]+(?:[.,]\d+)?)/i,
-      ru: /(?:ежемесячно|каждый\s+месяц)\s*([\d\s]+(?:[.,]\d+)?)/i,
-      en: /(?:monthly|each\s+month|per\s+month)\s*([\d\s]+(?:[.,]\d+)?)/i
-    };
-    const yearsPatterns = {
-      kk: /(\d{1,2})\s*жыл/,
-      ru: /(\d{1,2})\s*(?:лет|год|года)/,
-      en: /(\d{1,2})\s*years?/
-    };
-    const monthlyMatch = question.match(monthlyPatterns[locale])
-      || (locale === 'en' ? question.match(/([\d\s]+(?:[.,]\d+)?)\s*(?:per month|each month|monthly)/i) : null);
-    const yearsMatch = lower.match(yearsPatterns[locale]);
-    const asksForCalculation = {
-      kk: /қанша|жина|бол|өс|есеп/.test(lower),
-      ru: /сколько|накоп|будет|рассч/.test(lower),
-      en: /how much|save|will be|calculate/.test(lower)
-    }[locale];
-    if (monthlyMatch && yearsMatch && asksForCalculation) {
-      const monthlyText = monthlyMatch[1].trim().replace(/\s/g, '');
-      const monthly = Number(/,\d{3}$/.test(monthlyText) ? monthlyText.replace(/,/g, '') : monthlyText.replace(',', '.'));
-      const years = Number(yearsMatch[1]);
-      if (Number.isFinite(monthly) && monthly > 0 && years > 0 && years <= 50) {
-        const scenarios = [0, 0.08, 0.12].map((annualRate) => {
-          const monthlyRate = (1 + annualRate) ** (1 / 12) - 1;
-          let balance = 0;
-          for (let month = 0; month < years * 12; month += 1) {
-            balance *= 1 + monthlyRate;
-            balance += monthly;
-          }
-          const label = {
-            kk: 'сценарийі',
-            ru: 'сценарий',
-            en: 'scenario'
-          }[locale];
-          return `• ${Math.round(annualRate * 100)}% ${label}: ${formatMoney(balance)}`;
-        });
-        const opening = {
-          kk: `Ай сайын ${formatMoney(monthly)} салып, ${years} жыл жинаудың оқу есебі:`,
-          ru: `Учебный расчёт накоплений по ${formatMoney(monthly)} в месяц в течение ${years} лет:`,
-          en: `Illustrative savings calculation for ${formatMoney(monthly)} per month over ${years} years:`
-        }[locale];
-        return `${opening}\n${scenarios.join('\n')}\n\n${translations[locale]['ai.assumption']}\n${translations[locale]['ai.method']}\n${translations[locale]['ai.noMarketData']}`;
-      }
-    }
-    if (/күрделі пайыз|сложн\w*\s+процент|compound interest/.test(lower)) {
-      return {
-        kk: 'Күрделі пайызда бұрын есептелген өсім де келесі кезеңде өсім есептелетін сомаға қосылады. Ай сайынғы салым мен болжамды кірісті калькуляторда салыстырыңыз. Нәтиже — оқу сценарийі ғана.',
-        ru: 'При сложном проценте начисленный доход добавляется к сумме, на которую начисляется доход в следующем периоде. Сравните ежемесячный взнос и предполагаемую доходность в калькуляторе. Это только учебный сценарий.',
-        en: 'With compound interest, earned returns are added to the balance and can earn returns in later periods. Compare monthly contributions and an assumed rate in the calculator. This is an educational scenario only.'
-      }[locale];
-    }
-    if (/инфляц|inflation/.test(lower)) {
-      return {
-        kk: 'Инфляция уақыт өте ақшаның сатып алу қабілетін төмендетуі мүмкін: бірдей сомаға тауар мен қызметтің азырақ мөлшері алынуы ықтимал. Нәтиже инфляция мен кіріске байланысты.',
-        ru: 'Инфляция со временем может снизить покупательную способность денег: на ту же сумму можно будет купить меньше товаров и услуг. Результат зависит от инфляции и доходности.',
-        en: 'Inflation can reduce purchasing power over time: the same amount may buy fewer goods and services. The effect depends on inflation and returns.'
-      }[locale];
-    }
-    if (/\bvar\b|тәуекел|құбылмал|риск|волатиль|risk|volatil/.test(lower)) {
-      return {
-        kk: 'VaR таңдалған модель мен кезең негізінде ықтимал шығынды бағалайды. 95% VaR шығын бұдан аспайды деген кепіл емес; ерекше нарық жағдайында нәтиже модельден тыс болуы мүмкін.',
-        ru: 'VaR оценивает возможный убыток на основе выбранной модели и периода. VaR 95% не гарантирует, что убыток не превысит оценку; необычные рыночные условия могут выйти за пределы модели.',
-        en: 'VaR estimates potential losses using a selected model and time horizon. 95% VaR does not guarantee losses will stay below the estimate; unusual market conditions may fall outside the model.'
-      }[locale];
-    }
-    if (/портфел|акция|нарық|жаңалық|баға|portfolio|stock|market|news|цена|новост|акци/.test(lower)) {
-      return {
-        kk: 'Бұл жергілікті көмекші нақты уақыттағы баға мен жаңалықтарды алмайды. Портфельге енгізілген деректерді брокерлік шоттан көріңіз; жаңалық пен бағаны ресми дереккөзден тексеріңіз.',
-        ru: 'Этот локальный помощник не получает актуальные цены и новости. Данные портфеля доступны в разделе брокерского счёта; проверяйте новости и цены по официальным источникам.',
-        en: 'This local assistant does not access live prices or news. Find entered portfolio data in Brokerage account; verify prices and news with official sources.'
-      }[locale];
-    }
-    if (/мақсат|жинақ|цель|накоп|goal|sav/.test(lower)) {
-      return {
-        kk: 'Қаржылық жоспарды мақсат сомасы, мерзімі және ай сайын бөле алатын сома арқылы бастаңыз. «Менің мақсаттарым» бөлімінде бірнеше сценарийді салыстырыңыз.',
-        ru: 'Начните финансовый план с суммы цели, срока и доступного ежемесячного взноса. Сравните сценарии в разделе «Мои цели».',
-        en: 'Start a financial plan with a target amount, time horizon, and affordable monthly contribution. Compare scenarios in My goals.'
-      }[locale];
-    }
-    return {
-      kk: 'Мен қаржы ұғымдарын түсіндіруге және қарапайым жинақ сценарийлерін есептеуге көмектесемін. Күрделі пайыз, инфляция немесе жинақ жоспары туралы сұрап көріңіз.',
-      ru: 'Я объясняю финансовые понятия и помогаю рассчитывать простые сценарии накоплений. Спросите о сложном проценте, инфляции или плане накоплений.',
-      en: 'I explain financial concepts and help calculate simple savings scenarios. Ask about compound interest, inflation, or a savings plan.'
-    }[locale];
-  }
-
-  function renderFinpathAiMessages() {
-    const container = document.querySelector('#finpath-ai-messages');
-    if (!finpathAiMessages.length) {
-      finpathAiMessages.push({
-        role: 'assistant',
-        text: translations[uiPreferences.language]['ai.welcome']
-      });
-    }
-    container.replaceChildren();
-    finpathAiMessages.forEach((message) => {
-      const bubble = document.createElement('article');
-      bubble.className = `finpath-ai-message ${message.role}`;
-      const role = document.createElement('strong');
-      role.textContent = message.role === 'user' ? translations[uiPreferences.language]['ai.you'] : 'FinPath AI';
-      const text = document.createElement('p');
-      text.textContent = message.text;
-      bubble.append(role, text);
-      container.append(bubble);
-    });
-    container.scrollTop = container.scrollHeight;
-  }
-
-  function askFinpathAi(question) {
-    const normalized = question.trim();
-    if (!normalized) return;
-    finpathAiMessages.push({ role: 'user', text: normalized });
-    finpathAiMessages.push({ role: 'assistant', text: localFinpathAiAnswer(normalized) });
-    renderFinpathAiMessages();
-    document.querySelector('#finpath-ai-input').value = '';
-  }
-
-  document.querySelector('#finpath-ai-form').addEventListener('submit', (event) => {
-    event.preventDefault();
-    askFinpathAi(document.querySelector('#finpath-ai-input').value);
-  });
-  document.querySelector('#finpath-ai-input').addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' && !event.shiftKey) {
-      event.preventDefault();
-      document.querySelector('#finpath-ai-form').requestSubmit();
-    }
-  });
-  document.querySelectorAll('[data-ai-prompt]').forEach((button) => {
-    button.addEventListener('click', () => askFinpathAi(button.dataset.aiPrompt));
   });
 
   document.querySelector('#profile-form').addEventListener('submit', (event) => {

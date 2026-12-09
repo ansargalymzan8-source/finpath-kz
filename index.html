@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" />
-    <link rel="stylesheet" href="styles.css?v=20261209j" />
+    <link rel="stylesheet" href="styles.css?v=20261209k" />
   </head>
   <body>
     <section class="welcome-screen" id="welcome-screen" aria-label="FinPath KZ кіріспесі">
@@ -138,13 +138,6 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
             </span>
             <span data-i18n="nav.assistant">Ассистент</span>
-          </div>
-
-          <div class="nav-item" data-page="ai">
-            <span class="nav-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H9l-5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </span>
-            <span data-i18n="nav.ai">FinPath AI</span>
           </div>
 
           <div class="nav-item" data-page="profile">
@@ -1261,41 +1254,6 @@
           </article>
         </section>
 
-        <section class="page-view finpath-ai-page" data-view="ai" hidden>
-          <header class="research-hero finpath-ai-hero">
-            <div class="hero-tag">FINPATH · AI</div>
-            <h1 data-i18n="page.ai">FinPath AI</h1>
-            <p>Қаржы тақырыптарын түсінуге және оқу есептерін қарастыруға көмектеседі.</p>
-          </header>
-          <div class="finpath-ai-layout">
-            <section class="finpath-ai-chat" aria-label="FinPath AI чаты">
-              <div class="finpath-ai-chat-heading">
-                <div><span class="portfolio-kicker" data-i18n="ai.localAssistant">ЖЕРГІЛІКТІ ОҚУ КӨМЕКШІСІ</span><h2 data-i18n="ai.ask">Сұрағыңызды жазыңыз</h2></div>
-                <span class="finpath-ai-status">API қолданылмайды</span>
-              </div>
-              <div class="finpath-ai-messages" id="finpath-ai-messages" role="log" aria-live="polite"></div>
-              <div class="finpath-ai-prompts" aria-label="Дайын сұрақтар">
-                <button type="button" class="assistant-tab" data-ai-prompt="Күрделі пайыз деген не?" data-i18n="ai.prompt.compound">Күрделі пайыз деген не?</button>
-                <button type="button" class="assistant-tab" data-ai-prompt="Инфляция ақшаның құнына қалай әсер етеді?" data-i18n="ai.prompt.inflation">Инфляцияны түсіндір</button>
-                <button type="button" class="assistant-tab" data-ai-prompt="95% VaR нені білдіреді?" data-i18n="ai.prompt.var">95% VaR нені білдіреді?</button>
-                <button type="button" class="assistant-tab" data-ai-prompt="Ай сайын 50000 теңге жинасам, 5 жылда қанша болады?" data-i18n="ai.prompt.savings">Жинақ мысалы</button>
-              </div>
-              <form class="finpath-ai-form" id="finpath-ai-form">
-                <label class="sr-only" for="finpath-ai-input">FinPath AI-ға сұрақ жазыңыз</label>
-                <textarea id="finpath-ai-input" rows="2" maxlength="800" data-i18n-placeholder="ai.placeholder" placeholder="Мысалы: күрделі пайыз деген не?" required></textarea>
-                <button class="recalculate-button" type="submit">Жіберу</button>
-              </form>
-              <p class="finpath-ai-note" id="finpath-ai-note" role="status" data-i18n="ai.localNote">Жауаптар осы браузерде дайындалады; нақты нарық дерегі қолданылмайды.</p>
-            </section>
-            <aside class="finpath-ai-guide">
-              <span class="portfolio-kicker">ҚАЛАЙ ЖҰМЫС ІСТЕЙДІ</span>
-              <h2 data-i18n="ai.explainerTitle">Қаржы білімін қарапайым түсіндіру</h2>
-              <p data-i18n="ai.explainerBody">Көмекші негізгі ұғымдарды түсіндіреді және енгізген сандарыңыз бойынша оқу сценарийін есептейді.</p>
-              <p data-i18n="ai.privacyNote">Бұл чат сыртқы AI қызметіне қосылмайды. Нақты баға, жаңалық немесе жеке қаржылық шешім туралы мәліметті ресми дереккөзден тексеріңіз.</p>
-            </aside>
-          </div>
-        </section>
-
         <section class="page-view profile-page" data-view="profile" hidden>
           <header class="pf-hero" id="pf-hero" aria-live="polite"></header>
           <input type="file" id="pf-avatar-input" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
@@ -1380,12 +1338,12 @@
       </form>
     </dialog>
 
-    <script src="icons.js?v=20261209j"></script>
-    <script src="cloud.js?v=20261209j"></script>
-    <script src="academy-quizzes.js?v=20261209j"></script>
-    <script src="script.js?v=20261209j"></script>
-    <script src="budget-game.js?v=20261209j"></script>
-    <script src="daily-course.js?v=20261209j"></script>
-    <script src="certificate.js?v=20261209j"></script>
+    <script src="icons.js?v=20261209k"></script>
+    <script src="cloud.js?v=20261209k"></script>
+    <script src="academy-quizzes.js?v=20261209k"></script>
+    <script src="script.js?v=20261209k"></script>
+    <script src="budget-game.js?v=20261209k"></script>
+    <script src="daily-course.js?v=20261209k"></script>
+    <script src="certificate.js?v=20261209k"></script>
   </body>
 </html>
