@@ -13842,3 +13842,7 @@ body.role-adult .only-adult {
 body.role-adult :is(.not-adult, .pf-section:has(#pf-class), #student-messages, #teacher-panel, .budget-game .bg-code) {
   display: none !important;
 }
+
+.research-controls {
+  grid-template-columns: minmax(220px, 340px);
+}

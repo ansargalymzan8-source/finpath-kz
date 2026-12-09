@@ -46,6 +46,34 @@ for (const [key, symbol] of Object.entries(ASSETS)) {
     console.error(error.message);
   }
 }
+// Зерттеу беті үшін тарих: 10 жыл (айлық) және 2 жыл (күндік) жабылу бағалары.
+async function yahooSeries(symbol, range, interval) {
+  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=${interval}`;
+  const response = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (FinPath price updater)' } });
+  if (!response.ok) throw new Error(`${symbol} ${range}: HTTP ${response.status}`);
+  const result = (await response.json()).chart.result[0];
+  const closes = result.indicators.adjclose?.[0]?.adjclose || result.indicators.quote[0].close;
+  const t = [];
+  const c = [];
+  result.timestamp.forEach((time, index) => {
+    if (Number.isFinite(closes[index]) && closes[index] > 0) {
+      t.push(time);
+      c.push(Number(closes[index].toFixed(4)));
+    }
+  });
+  return { t, c };
+}
+
+await mkdir('data/market', { recursive: true });
+for (const [key, symbol] of Object.entries(ASSETS)) {
+  try {
+    const history = { symbol, long: await yahooSeries(symbol, '10y', '1mo'), daily: await yahooSeries(symbol, '2y', '1d') };
+    await writeFile(`data/market/${key}.json`, JSON.stringify(history));
+  } catch (error) {
+    console.error(error.message);
+  }
+}
+
 const usd = await nbkUsdKzt();
 if (Object.keys(assets).length < 4) throw new Error('Too few prices fetched; keeping the previous file');
 

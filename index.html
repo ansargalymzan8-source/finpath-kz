@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" />
-    <link rel="stylesheet" href="styles.css?v=20261210b" />
+    <link rel="stylesheet" href="styles.css?v=20261210c" />
   </head>
   <body>
     <section class="welcome-screen" id="welcome-screen" aria-label="FinPath KZ кіріспесі">
@@ -889,23 +889,6 @@
                   <option value="eurusd">EUR/USD</option>
                 </select>
               </label>
-              <label class="research-field">
-                <span>Айлық салым, ₸</span>
-                <input id="monthly-input" name="monthly" type="number" min="0" step="10000" required />
-              </label>
-              <label class="research-field">
-                <span>Мақсат, ₸</span>
-                <input id="goal-input" name="goal" type="number" min="100000" step="100000" required />
-              </label>
-              <label class="research-field research-field-short">
-                <span>Мерзім, жыл</span>
-                <input id="years-input" name="years" type="number" min="1" max="50" step="1" required />
-              </label>
-              <label class="research-field">
-                <span>Бастапқы капитал, ₸</span>
-                <input id="capital-input" name="capital" type="number" min="0" step="100000" required />
-              </label>
-              <button class="recalculate-button" type="submit">Қайта есептеу</button>
             </form>
 
             <div class="research-heading-row">
@@ -991,6 +974,22 @@
               <p class="calculator-guide-tip"><strong>Есте сақтаңыз:</strong> құбылмалылық жоғары болса, ықтимал нәтижелердің арасы да кеңейеді. Сынақ саны — модель қайталауларының саны, дәлдік кепілдігі емес.</p>
             </section>
             <div class="monte-carlo-controls">
+              <label class="research-field">
+              <span>Айлық салым, ₸</span>
+              <input id="monthly-input" name="monthly" type="number" min="0" step="10000" required />
+              </label>
+              <label class="research-field">
+              <span>Мақсат, ₸</span>
+              <input id="goal-input" name="goal" type="number" min="100000" step="100000" required />
+              </label>
+              <label class="research-field research-field-short">
+              <span>Мерзім, жыл</span>
+              <input id="years-input" name="years" type="number" min="1" max="50" step="1" required />
+              </label>
+              <label class="research-field">
+              <span>Бастапқы капитал, ₸</span>
+              <input id="capital-input" name="capital" type="number" min="0" step="100000" required />
+              </label>
               <label class="research-field">
                 <span>Сценарийге арналған кіріс болжамы, % / жыл</span>
                 <input id="mc-return" type="number" min="-99" max="100" step="0.1" />
@@ -1320,12 +1319,12 @@
       </form>
     </dialog>
 
-    <script src="icons.js?v=20261210b"></script>
-    <script src="cloud.js?v=20261210b"></script>
-    <script src="academy-quizzes.js?v=20261210b"></script>
-    <script src="script.js?v=20261210b"></script>
-    <script src="budget-game.js?v=20261210b"></script>
-    <script src="daily-course.js?v=20261210b"></script>
-    <script src="certificate.js?v=20261210b"></script>
+    <script src="icons.js?v=20261210c"></script>
+    <script src="cloud.js?v=20261210c"></script>
+    <script src="academy-quizzes.js?v=20261210c"></script>
+    <script src="script.js?v=20261210c"></script>
+    <script src="budget-game.js?v=20261210c"></script>
+    <script src="daily-course.js?v=20261210c"></script>
+    <script src="certificate.js?v=20261210c"></script>
   </body>
 </html>

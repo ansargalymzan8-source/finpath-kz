@@ -3066,17 +3066,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const marketApiAvailable = !/\.github\.io$/i.test(window.location.hostname) && window.location.protocol !== 'file:';
 
   async function loadHistoricalData(asset) {
-    if (!marketApiAvailable) throw new Error('Нарық деректері тек жергілікті серверде қолжетімді (npm start).');
     if (historicalDataCache.has(asset.yahooSymbol)) return historicalDataCache.get(asset.yahooSymbol);
     const request = (async () => {
-      const baseUrl = `/api/market?symbol=${encodeURIComponent(asset.yahooSymbol)}`;
-      const [longResponse, dailyResponse] = await Promise.all([
-        fetch(`${baseUrl}&range=10y&interval=1mo`, { cache: 'no-store' }),
-        fetch(`${baseUrl}&range=2y&interval=1d`, { cache: 'no-store' })
-      ]);
-      if (longResponse.status === 404 || dailyResponse.status === 404) throw new Error('Нарық деректері тек жергілікті серверде қолжетімді (npm start).');
-      if (!longResponse.ok || !dailyResponse.ok) throw new Error('Нарық деректерінің сервері жауап бермеді.');
-      const [longPayload, dailyPayload] = await Promise.all([longResponse.json(), dailyResponse.json()]);
+      // Күн сайын GitHub Actions жаңартатын файлдан аламыз (серверсіз де жұмыс істейді).
+      const assetKey = Object.keys(assets).find((key) => assets[key] === asset);
+      const response = await fetch(`data/market/${assetKey}.json?t=${Math.floor(Date.now() / 3600000)}`);
+      if (!response.ok) throw new Error('Тарихи нарық деректері табылмады.');
+      const history = await response.json();
+      const toPayload = (series) => ({ chart: { result: [{ timestamp: series.t, indicators: { quote: [{ close: series.c }] } }] } });
+      const longPayload = toPayload(history.long);
+      const dailyPayload = toPayload(history.daily);
       const parseSeries = (payload) => {
         const result = payload.chart?.result?.[0];
         const timestamps = result?.timestamp || [];
@@ -5962,6 +5961,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (assetSelect) {
     assetSelect.addEventListener('change', () => {
+      renderTradingView(assets[assetSelect.value]);
       try {
         updateResearch().catch((error) => {
           document.querySelector('#goal-impact-text').textContent = error.message;
