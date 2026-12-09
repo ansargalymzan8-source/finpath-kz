@@ -1271,14 +1271,19 @@
         </section>
 
         <section class="page-view profile-page" data-view="profile" hidden>
-          <header class="research-hero profile-hero">
-            <div class="hero-tag">FINPATH · PROFILE</div>
-            <h1 data-i18n="page.profile">Профиль</h1>
-            <p data-i18n="profile.subtitle">Осы браузердегі аккаунтыңыз бен бастапқы таңдауларыңыз.</p>
-          </header>
+          <header class="pf-hero" id="pf-hero" aria-live="polite"></header>
+          <section class="pf-stats" id="pf-stats" aria-label="Оқу және қаржы көрсеткіштері"></section>
+
+          <section class="pf-section" aria-labelledby="pf-badges-title">
+            <div class="pf-section-head">
+              <h2 id="pf-badges-title">Жетістіктер</h2>
+              <span id="pf-badge-count"></span>
+            </div>
+            <div class="pf-badges" id="pf-badges"></div>
+          </section>
+
           <div class="profile-layout">
             <section class="profile-card">
-              <span class="portfolio-kicker" data-i18n="profile.personalDetails">ЖЕКЕ МӘЛІМЕТТЕР</span>
               <h2 data-i18n="profile.accountInfo">Аккаунт ақпараты</h2>
               <form id="profile-form" class="profile-form">
                 <label class="research-field"><span data-i18n="profile.name">Атыңыз</span><input id="profile-name" type="text" maxlength="60" required /></label>
@@ -1286,17 +1291,44 @@
                 <button class="recalculate-button" type="submit" data-i18n="profile.saveName">Атын сақтау</button>
               </form>
               <p id="profile-status" class="profile-status" role="status"></p>
-            </section>
-            <section class="profile-card">
-              <span class="portfolio-kicker" data-i18n="profile.preferences">БАСТАПҚЫ ТАҢДАУЛАР</span>
-              <h2 data-i18n="profile.financePath">Сіздің қаржы бағытыңыз</h2>
               <dl class="profile-details">
                 <div><dt>Қызығушылығы</dt><dd id="profile-interest">—</dd></div>
                 <div><dt>Қаржылық мақсаты</dt><dd id="profile-plan">—</dd></div>
+                <div id="profile-created-row" hidden><dt>Аккаунт ашылған күн</dt><dd id="profile-created">—</dd></div>
               </dl>
-              <p class="profile-local-note">Аккаунт осы браузерде сақталады. Басқа құрылғыдан кіргенде бұл деректер автоматты түрде берілмейді.</p>
+            </section>
+
+            <section class="profile-card">
+              <h2>Қауіпсіздік</h2>
+              <form id="pf-password-form" class="profile-form" novalidate>
+                <input type="text" name="username" id="pf-password-username" autocomplete="username" hidden />
+                <label class="research-field"><span>Қазіргі құпиясөз</span><input id="pf-current-password" type="password" autocomplete="current-password" maxlength="128" required /></label>
+                <label class="research-field"><span>Жаңа құпиясөз</span><input id="pf-new-password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required /></label>
+                <label class="research-field"><span>Жаңа құпиясөзді қайталаңыз</span><input id="pf-new-password-repeat" type="password" autocomplete="new-password" minlength="10" maxlength="128" required /></label>
+                <button class="recalculate-button" id="pf-password-submit" type="submit">Құпиясөзді ауыстыру</button>
+              </form>
+              <p id="pf-password-status" class="profile-status" role="status"></p>
+              <p class="profile-local-note">Аккаунт тек осы браузерде сақталады. Құпиясөз хэш түрінде сақталады, оны ешкім, тіпті FinPath та, көре алмайды.</p>
             </section>
           </div>
+
+          <section class="pf-section pf-data" aria-labelledby="pf-data-title">
+            <div class="pf-section-head"><h2 id="pf-data-title">Менің деректерім</h2></div>
+            <div class="pf-data-grid">
+              <div>
+                <h3>Деректерді жүктеп алу</h3>
+                <p>Оқу барысы, портфель, мақсаттар және жазбалар бір JSON файлға сақталады. Құпиясөз хэші файлға кірмейді.</p>
+                <button class="recalculate-button" id="pf-export" type="button">Файлды жүктеп алу</button>
+              </div>
+              <div>
+                <h3>Аккаунтты өшіру</h3>
+                <p>Аккаунт пен оның барлық деректері осы браузерден біржола өшіріледі. Бұл әрекетті қайтару мүмкін емес.</p>
+                <label class="research-field"><span>Растау үшін логиніңізді жазыңыз</span><input id="pf-delete-confirm" type="text" autocomplete="off" maxlength="32" /></label>
+                <button class="pf-danger" id="pf-delete" type="button" disabled>Аккаунтты өшіру</button>
+                <p id="pf-delete-status" class="profile-status" role="status"></p>
+              </div>
+            </div>
+          </section>
         </section>
       </main>
     </div>

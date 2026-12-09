@@ -1018,6 +1018,28 @@ document.addEventListener('DOMContentLoaded', () => {
     'Сабақ аяқталған': ['Урок пройден', 'Lesson completed'],
     'Сабақ жабық': ['Урок закрыт', 'Lesson locked'],
     'Жабу ×': ['Закрыть ×', 'Close ×'],
+    'Оқу және қаржы көрсеткіштері': ['Показатели обучения и финансов', 'Learning and finance stats'],
+    'Жетістіктер': ['Достижения', 'Achievements'],
+    'Аккаунт ашылған күн': ['Дата создания аккаунта', 'Account created'],
+    'Қауіпсіздік': ['Безопасность', 'Security'],
+    'Қазіргі құпиясөз': ['Текущий пароль', 'Current password'],
+    'Жаңа құпиясөз': ['Новый пароль', 'New password'],
+    'Жаңа құпиясөзді қайталаңыз': ['Повторите новый пароль', 'Repeat the new password'],
+    'Құпиясөзді ауыстыру': ['Сменить пароль', 'Change password'],
+    'Аккаунт тек осы браузерде сақталады. Құпиясөз хэш түрінде сақталады, оны ешкім, тіпті FinPath та, көре алмайды.': ['Аккаунт хранится только в этом браузере. Пароль хранится в виде хэша: его никто не видит, даже FinPath.', 'Your account is stored only in this browser. The password is stored as a hash, so nobody can see it, not even FinPath.'],
+    'Менің деректерім': ['Мои данные', 'My data'],
+    'Деректерді жүктеп алу': ['Скачать данные', 'Download your data'],
+    'Оқу барысы, портфель, мақсаттар және жазбалар бір JSON файлға сақталады. Құпиясөз хэші файлға кірмейді.': ['Прогресс обучения, портфель, цели и заметки сохраняются в один JSON-файл. Хэш пароля в файл не попадает.', 'Learning progress, portfolio, goals and notes are saved to one JSON file. The password hash is not included.'],
+    'Файлды жүктеп алу': ['Скачать файл', 'Download file'],
+    'Аккаунтты өшіру': ['Удалить аккаунт', 'Delete account'],
+    'Аккаунт пен оның барлық деректері осы браузерден біржола өшіріледі. Бұл әрекетті қайтару мүмкін емес.': ['Аккаунт и все его данные будут удалены из этого браузера навсегда. Это действие нельзя отменить.', 'The account and all its data will be permanently deleted from this browser. This cannot be undone.'],
+    'Растау үшін логиніңізді жазыңыз': ['Для подтверждения введите логин', 'Type your username to confirm'],
+    'Жаңа құпиясөз кемінде 10 таңбадан тұруы керек.': ['Новый пароль должен содержать не менее 10 символов.', 'The new password must be at least 10 characters.'],
+    'Жаңа құпиясөздер сәйкес келмейді.': ['Новые пароли не совпадают.', 'The new passwords do not match.'],
+    'Жаңа құпиясөз қазіргісінен өзгеше болуы керек.': ['Новый пароль должен отличаться от текущего.', 'The new password must differ from the current one.'],
+    'Құпиясөзде логин болмауы керек.': ['Пароль не должен содержать логин.', 'The password must not contain your username.'],
+    'Қазіргі құпиясөз қате.': ['Текущий пароль неверный.', 'The current password is wrong.'],
+    'Құпиясөз ауыстырылды.': ['Пароль изменён.', 'Password changed.'],
     'Портфель құны': ['Стоимость портфеля', 'Portfolio value'],
     'Теңгедегі бағам керек': ['Нужен курс тенге', 'Tenge rate needed'],
     'Тым көп сәтсіз әрекет болды. Біраз уақыттан кейін қайталаңыз.': ['Слишком много неудачных попыток. Повторите чуть позже.', 'Too many failed attempts. Please try again a little later.'],
@@ -2205,7 +2227,8 @@ document.addEventListener('DOMContentLoaded', () => {
       plan: plan.trim(),
       salt: bytesToHex(salt),
       iterations: PASSWORD_ITERATIONS,
-      passwordHash: bytesToHex(passwordHash)
+      passwordHash: bytesToHex(passwordHash),
+      createdAt: new Date().toISOString()
     };
     accounts.push(account);
     window.localStorage.setItem(localAccountsKey, JSON.stringify(accounts));
@@ -4287,6 +4310,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderInvestmentProgress();
     if (investmentPathways.childElementCount) renderInvestmentPathways();
     if (academyCurrent.lessonId) renderAcademyPlayer();
+    if (!document.querySelector('.profile-page').hidden) renderProfile();
     else if (investmentLessonPanel.querySelector('.ac-placeholder')) renderInvestmentLessonPlaceholder();
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
@@ -4715,13 +4739,209 @@ document.addEventListener('DOMContentLoaded', () => {
     item.addEventListener('click', () => activateAssistantTab(item.dataset.assistantTab));
   });
 
+  const profileInterestLabels = {
+    budget: ['Ақшаны жоспарлау және шығынды түсіну', 'Планировать деньги и понимать расходы', 'Planning money and understanding spending'],
+    learn: ['Инвестиция негіздерін үйрену', 'Изучить основы инвестиций', 'Learning investing basics'],
+    portfolio: ['Портфельді бақылау және активтерді зерттеу', 'Следить за портфелем и изучать активы', 'Tracking a portfolio and researching assets'],
+    goals: ['Қаржылық мақсатқа жоспар құру', 'Составить план для финансовой цели', 'Planning for a financial goal'],
+    curious: ['Қаржы тақырыбына қызығушылық', 'Интерес к теме финансов', 'General interest in finance']
+  };
+
+  function profileAchievements() {
+    const lessons = investmentLessons.map((lesson) => academyLesson(lesson.id));
+    let gameBest = null;
+    try {
+      gameBest = JSON.parse(window.localStorage.getItem('finpath-budget-game-best') || 'null');
+    } catch {
+      gameBest = null;
+    }
+    let notebookSaved = false;
+    try {
+      notebookSaved = Boolean(window.localStorage.getItem(getUserStorageKey(investmentNotebookKey)));
+    } catch {
+      notebookSaved = false;
+    }
+    return [
+      { icon: 'sprout', done: lessons[0].passed, title: ['Алғашқы қадам', 'Первый шаг', 'First step'], hint: ['1-модуль квизінен өтіңіз', 'Сдайте квиз 1-го модуля', 'Pass the module 1 quiz'] },
+      { icon: 'play', done: lessons.every((item) => item.watched >= ACADEMY_VIDEO_REQUIRED), title: ['Видео марафон', 'Видеомарафон', 'Video marathon'], hint: ['7 видеосабақтың бәрін көріңіз', 'Посмотрите все 7 видеоуроков', 'Watch all 7 video lessons'] },
+      { icon: 'star', done: lessons.some((item) => item.best >= 5), title: ['Мінсіз квиз', 'Идеальный квиз', 'Perfect quiz'], hint: ['Кез келген квизден 5/5 алыңыз', 'Наберите 5/5 в любом квизе', 'Score 5/5 on any quiz'] },
+      { icon: 'graduation', done: lessons.every((item) => item.passed), title: ['Курс бітірушісі', 'Выпускник курса', 'Course graduate'], hint: ['7 модульдің бәрін аяқтаңыз', 'Пройдите все 7 модулей', 'Complete all 7 modules'] },
+      { icon: 'trophy', done: Boolean(gameBest && gameBest.score >= 85), title: ['Бюджет шебері', 'Мастер бюджета', 'Budget master'], hint: ['«Бір ай өмір» ойынында 85+ ұпай жинаңыз', 'Наберите 85+ в игре «Один месяц жизни»', 'Score 85+ in One Month of Life'] },
+      { icon: 'trendUp', done: portfolioPositions.length > 0, title: ['Алғашқы позиция', 'Первая позиция', 'First position'], hint: ['Оқу портфеліне актив қосыңыз', 'Добавьте актив в учебный портфель', 'Add an asset to your practice portfolio'] },
+      { icon: 'compass', done: Object.values(goalTargets).some((value) => Number.isFinite(value) && value > 0), title: ['Жоспаршы', 'Планировщик', 'Planner'], hint: ['Кемінде бір мақсат сомасын енгізіңіз', 'Укажите сумму хотя бы одной цели', 'Set an amount for at least one goal'] },
+      { icon: 'pencil', done: notebookSaved, title: ['Жазбагер', 'Ведёт записи', 'Note taker'], hint: ['Оқу дәптеріне жазба сақтаңыз', 'Сохраните запись в учебной тетради', 'Save a note in the study notebook'] }
+    ];
+  }
+
   function renderProfile() {
     if (!localProfile) return;
+    const icon = (name, size = 20) => window.FinPathIcons.icon(name, { size });
+    const xp = academyTotalXp();
+    const levelIndex = academyLevels.reduce((found, level, index) => (xp >= level.xp ? index : found), 0);
+    const level = academyLevels[levelIndex];
+    const nextLevel = academyLevels[levelIndex + 1];
+    const share = nextLevel ? (xp - level.xp) / (nextLevel.xp - level.xp) : 1;
+    const initials = (localProfile.name || localProfile.username).split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join('');
+
+    document.querySelector('#pf-hero').replaceChildren(
+      acEl('span', { class: 'pf-avatar', 'aria-hidden': 'true' }, initials),
+      acEl('div', { class: 'pf-hero-copy' },
+        acEl('h1', {}, localProfile.name || localProfile.username),
+        acEl('p', {}, `@${localProfile.username}`),
+        acEl('div', { class: 'pf-level' },
+          acEl('span', { class: 'pf-level-icon', 'aria-hidden': 'true' }, icon(level.icon, 18)),
+          acEl('strong', {}, `${tl('Деңгей', 'Уровень', 'Level')} ${levelIndex + 1}: ${tq(level.name)}`),
+          acEl('small', {}, nextLevel ? `${xp} / ${nextLevel.xp} XP` : `${xp} XP`)),
+        acEl('div', { class: 'pf-level-track', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(share * 100)), 'aria-label': 'XP' },
+          acEl('i', { style: `width:${Math.round(share * 100)}%` }))));
+
+    const done = investmentLessons.filter((lesson) => academyLesson(lesson.id).passed).length;
+    const stars = investmentLessons.reduce((sum, lesson) => sum + academyStars(academyLesson(lesson.id).best), 0);
+    let gameBest = null;
+    try {
+      gameBest = JSON.parse(window.localStorage.getItem('finpath-budget-game-best') || 'null');
+    } catch {
+      gameBest = null;
+    }
+    const goalsSet = Object.values(goalTargets).filter((value) => Number.isFinite(value) && value > 0).length;
+    const stat = (name, value, label) => acEl('div', { class: 'pf-stat' },
+      acEl('span', { class: 'pf-stat-icon', 'aria-hidden': 'true' }, icon(name, 18)),
+      acEl('strong', {}, value),
+      acEl('small', {}, label));
+    document.querySelector('#pf-stats').replaceChildren(
+      stat('bookOpen', `${done} / ${investmentLessons.length}`, tl('модуль аяқталды', 'модулей пройдено', 'modules done')),
+      stat('star', `${stars} / ${investmentLessons.length * 3}`, tl('жұлдыз', 'звёзд', 'stars')),
+      stat('trophy', gameBest && Number.isFinite(gameBest.score) ? `${gameBest.score} / 100` : '—', tl('бюджет ойыны', 'бюджетная игра', 'budget game')),
+      stat('briefcase', String(portfolioPositions.length), tl('портфельдегі позиция', 'позиций в портфеле', 'portfolio positions')),
+      stat('compass', `${goalsSet} / ${Object.keys(goalTargets).length}`, tl('мақсат сомасы қойылған', 'целей с суммой', 'goals with an amount')));
+
+    const achievements = profileAchievements();
+    document.querySelector('#pf-badge-count').textContent = `${achievements.filter((item) => item.done).length} / ${achievements.length}`;
+    document.querySelector('#pf-badges').replaceChildren(...achievements.map((item) => acEl('article', { class: `pf-badge${item.done ? ' is-done' : ''}` },
+      acEl('span', { class: 'pf-badge-icon', 'aria-hidden': 'true' }, icon(item.done ? item.icon : 'lock', 22)),
+      acEl('div', {},
+        acEl('strong', {}, tq(item.title)),
+        acEl('small', {}, item.done ? tl('Алынды', 'Получено', 'Earned') : tq(item.hint))))));
+
     document.querySelector('#profile-name').value = localProfile.name || '';
     document.querySelector('#profile-username').value = localProfile.username || '';
-    document.querySelector('#profile-interest').textContent = localProfile.interest || 'Көрсетілмеген';
-    document.querySelector('#profile-plan').textContent = localProfile.plan || 'Көрсетілмеген';
+    document.querySelector('#pf-password-username').value = localProfile.username || '';
+    const interest = profileInterestLabels[localProfile.interest];
+    document.querySelector('#profile-interest').textContent = interest ? tq(interest) : (localProfile.interest || tl('Көрсетілмеген', 'Не указано', 'Not set'));
+    document.querySelector('#profile-plan').textContent = localProfile.plan || tl('Көрсетілмеген', 'Не указано', 'Not set');
+    const created = localProfile.createdAt ? new Date(localProfile.createdAt) : null;
+    document.querySelector('#profile-created-row').hidden = !created || Number.isNaN(created.getTime());
+    if (created && !Number.isNaN(created.getTime())) {
+      // Кейбір браузерлерде қазақша ай атаулары жоқ, сондықтан оларды өзіміз береміз.
+      const kkMonths = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+      document.querySelector('#profile-created').textContent = uiPreferences.language === 'kk'
+        ? `${created.getFullYear()} ж. ${created.getDate()} ${kkMonths[created.getMonth()]}`
+        : created.toLocaleDateString(uiPreferences.language === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
   }
+
+  document.querySelector('#pf-password-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const status = document.querySelector('#pf-password-status');
+    const submit = document.querySelector('#pf-password-submit');
+    const current = document.querySelector('#pf-current-password').value;
+    const next = document.querySelector('#pf-new-password').value;
+    const repeat = document.querySelector('#pf-new-password-repeat').value;
+    status.classList.remove('is-error', 'is-success');
+    const fail = (message) => {
+      status.textContent = message;
+      status.classList.add('is-error');
+    };
+    if (next.length < 10) return fail('Жаңа құпиясөз кемінде 10 таңбадан тұруы керек.');
+    if (next !== repeat) return fail('Жаңа құпиясөздер сәйкес келмейді.');
+    if (next === current) return fail('Жаңа құпиясөз қазіргісінен өзгеше болуы керек.');
+    if (next.toLowerCase().includes(localProfile.username.toLowerCase())) return fail('Құпиясөзде логин болмауы керек.');
+    submit.disabled = true;
+    try {
+      const accounts = getLocalAccounts();
+      const account = accounts.find((item) => item.username === localProfile.username);
+      if (!account) throw new Error('Осы браузерден аккаунт табылмады.');
+      const iterations = Number.isInteger(account.iterations) ? account.iterations : LEGACY_PASSWORD_ITERATIONS;
+      const currentHash = await hashLocalPassword(current, hexToBytes(account.salt), iterations);
+      if (!constantTimeEqual(currentHash, hexToBytes(account.passwordHash))) {
+        fail('Қазіргі құпиясөз қате.');
+        return;
+      }
+      const salt = window.crypto.getRandomValues(new Uint8Array(16));
+      account.salt = bytesToHex(salt);
+      account.passwordHash = bytesToHex(await hashLocalPassword(next, salt, PASSWORD_ITERATIONS));
+      account.iterations = PASSWORD_ITERATIONS;
+      window.localStorage.setItem(localAccountsKey, JSON.stringify(accounts));
+      event.target.reset();
+      status.textContent = 'Құпиясөз ауыстырылды.';
+      status.classList.add('is-success');
+    } catch (error) {
+      fail(`Құпиясөзді ауыстыру мүмкін болмады: ${error.message}`);
+    } finally {
+      submit.disabled = false;
+    }
+  });
+
+  function collectUserData() {
+    const suffix = `:${localProfile.username}`;
+    const data = {};
+    for (let index = 0; index < window.localStorage.length; index += 1) {
+      const key = window.localStorage.key(index);
+      if (!key || !key.endsWith(suffix)) continue;
+      const raw = window.localStorage.getItem(key);
+      try {
+        data[key.slice(0, -suffix.length)] = JSON.parse(raw);
+      } catch {
+        data[key.slice(0, -suffix.length)] = raw;
+      }
+    }
+    return data;
+  }
+
+  document.querySelector('#pf-export').addEventListener('click', () => {
+    const { username, name, interest, plan, createdAt } = localProfile;
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      account: { username, name, interest, plan, createdAt: createdAt || null },
+      data: collectUserData()
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `finpath-${username}.json`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+
+  const deleteConfirmInput = document.querySelector('#pf-delete-confirm');
+  const deleteButton = document.querySelector('#pf-delete');
+  deleteConfirmInput.addEventListener('input', () => {
+    deleteButton.disabled = !localProfile || deleteConfirmInput.value.trim().toLowerCase() !== localProfile.username;
+  });
+  deleteButton.addEventListener('click', () => {
+    if (!localProfile || deleteConfirmInput.value.trim().toLowerCase() !== localProfile.username) return;
+    const username = localProfile.username;
+    try {
+      const suffix = `:${username}`;
+      const keys = [];
+      for (let index = 0; index < window.localStorage.length; index += 1) {
+        const key = window.localStorage.key(index);
+        if (key && key.endsWith(suffix)) keys.push(key);
+      }
+      keys.forEach((key) => window.localStorage.removeItem(key));
+      window.localStorage.setItem(localAccountsKey, JSON.stringify(getLocalAccounts().filter((item) => item.username !== username)));
+      const guard = readLoginGuard();
+      delete guard[username];
+      window.localStorage.setItem(loginGuardKey, JSON.stringify(guard));
+      deleteConfirmInput.value = '';
+      deleteButton.disabled = true;
+      accountLogoutButton.click();
+    } catch (error) {
+      document.querySelector('#pf-delete-status').textContent = `Өшіру мүмкін болмады: ${error.message}`;
+    }
+  });
 
   function localFinpathAiAnswer(question) {
     const lower = question.toLowerCase();
