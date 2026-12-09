@@ -3860,7 +3860,7 @@ document.addEventListener('DOMContentLoaded', () => {
       next.replaceChildren(
         acEl('span', { class: 'dash-next-label' }, tl('Курс аяқталды', 'Курс пройден', 'Course complete')),
         acEl('strong', {}, tl('Жалпы инвестиция курсын толық өттіңіз', 'Вы прошли весь курс по инвестициям', 'You finished the whole investing course')),
-        acEl('button', { type: 'button', class: 'dash-next-button', 'data-open-game': '' }, tl('Бюджет ойынын ойнау', 'Сыграть в бюджетную игру', 'Play the budget game')));
+        acEl('button', { type: 'button', class: 'dash-next-button', onclick: () => window.FinPathCertificate.download(localProfile.name, 'Инвестиция негіздері') }, tl('PDF сертификатты жүктеу', 'Скачать PDF-сертификат', 'Download PDF certificate')));
     } else {
       const index = investmentLessons.indexOf(lesson);
       const share = academyLessonXp(lesson.id) / ACADEMY_LESSON_MAX_XP;
@@ -4275,6 +4275,23 @@ document.addEventListener('DOMContentLoaded', () => {
     renderInvestmentPathways();
   }
 
+  function certificateSurprise() {
+    const box = acEl('div', { class: 'ac-gift' });
+    const open = () => {
+      box.replaceChildren(
+        acEl('span', { class: 'ac-gift-icon', 'aria-hidden': 'true' }, acIcon('award', 40)),
+        acEl('strong', {}, `${tl('Құттықтаймыз', 'Поздравляем', 'Congratulations')}, ${localProfile.name}!`),
+        acEl('p', {}, tl('Сіз «Инвестиция негіздері» курсын толық аяқтадыңыз. Міне, сіздің сертификатыңыз.', 'Вы полностью прошли курс «Основы инвестиций». Вот ваш сертификат.', 'You have completed the Investing Basics course. Here is your certificate.')),
+        acEl('button', { type: 'button', class: 'ac-primary', onclick: () => window.FinPathCertificate.download(localProfile.name, 'Инвестиция негіздері') }, acIcon('arrowRight'), tl('PDF сертификатты жүктеу', 'Скачать PDF-сертификат', 'Download PDF certificate')));
+      box.classList.add('is-open');
+    };
+    box.append(acEl('button', { type: 'button', class: 'ac-gift-closed', onclick: open },
+      acEl('span', { class: 'ac-gift-icon', 'aria-hidden': 'true' }, acIcon('gift', 40)),
+      acEl('strong', {}, tl('Сізге сыйлық бар!', 'Для вас подарок!', 'You have a gift!')),
+      acEl('small', {}, tl('Ашу үшін басыңыз', 'Нажмите, чтобы открыть', 'Click to open'))));
+    return box;
+  }
+
   function buildAcademyQuizResult(lesson, index, quiz, progress) {
     const passed = quiz.score >= ACADEMY_PASS_SCORE;
     const stars = academyStars(quiz.score);
@@ -4307,6 +4324,7 @@ document.addEventListener('DOMContentLoaded', () => {
         acEl('small', {}, quiz.xpGained > 0 ? `+${quiz.xpGained} XP` : `${tl('Ең жақсы', 'Лучший', 'Best')}: ${progress.best}/5`)),
       acEl('h4', {}, passed ? tl('Квиз тапсырылды', 'Квиз пройден', 'Quiz passed') : tl('Тағы бір рет көріңіз', 'Попробуйте ещё раз', 'Give it another go')),
       acEl('p', {}, message),
+      passed && !nextLesson ? certificateSurprise() : null,
       acEl('div', { class: 'ac-step-actions' }, actions));
   }
 
@@ -4644,6 +4662,20 @@ document.addEventListener('DOMContentLoaded', () => {
     openNextInvestmentLesson();
   });
   const budgetGameView = document.querySelector('#budget-game-view');
+  const dailyCourseView = document.querySelector('#daily-course-view');
+  document.querySelector('#academy-open-daily-course').addEventListener('click', () => {
+    academyOverview.hidden = true;
+    generalInvestmentContent.hidden = true;
+    budgetGameView.hidden = true;
+    dailyCourseView.hidden = false;
+    document.dispatchEvent(new Event('finpath:open-daily-course'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.querySelector('#daily-course-back').addEventListener('click', () => {
+    dailyCourseView.hidden = true;
+    academyOverview.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
   document.querySelector('#academy-open-budget-game').addEventListener('click', () => {
     academyOverview.hidden = true;
     generalInvestmentContent.hidden = true;

@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" />
-    <link rel="stylesheet" href="styles.css?v=20261209b" />
+    <link rel="stylesheet" href="styles.css?v=20261209c" />
   </head>
   <body>
     <section class="welcome-screen" id="welcome-screen" aria-label="FinPath KZ кіріспесі">
@@ -649,6 +649,18 @@
                 </div>
                 <button class="academy-enter-button" id="academy-open-budget-game" type="button">Ойнау <span aria-hidden="true">→</span></button>
               </article>
+              <article class="academy-course-card academy-daily-card">
+                <div class="academy-course-copy">
+                  <span class="academy-course-kicker">4-бағыт · мектеп бағдарламасы</span>
+                  <h2>Күнделікті қаржы</h2>
+                  <p>Бюджет, банк пен карта, несие, салық, сақтандыру және алаяқтықтан қорғану. Әр модульде қысқа теория мен квиз.</p>
+                  <div class="academy-course-topics"><span>Бюджет</span><span>Банк</span><span>Несие</span><span>Салық</span><span>Сақтандыру</span><span>Алаяқтық</span></div>
+                </div>
+                <div class="academy-course-illustration academy-daily-illustration" aria-hidden="true">
+                  <svg viewBox="0 0 520 250"><rect x="150" y="40" width="220" height="150" rx="16" fill="none" stroke="currentColor" stroke-width="6"/><path d="M150 80h220M190 120h80M190 150h140" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="410" cy="180" r="34" fill="#f5c542"/><path d="M398 180l9 9 16-18" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <button class="academy-enter-button" id="academy-open-daily-course" type="button">Бастау <span aria-hidden="true">→</span></button>
+              </article>
               <article class="academy-course-card academy-trading-card">
                 <div class="academy-locked-content" aria-hidden="true">
                   <div class="academy-course-copy">
@@ -858,6 +870,11 @@
               <button type="button" id="investment-notebook-save">Жазбаларды сақтау</button>
             </div>
           </section>
+          </div>
+
+          <div class="daily-course-view" id="daily-course-view" hidden>
+            <button class="academy-back-button" id="daily-course-back" type="button"><span aria-hidden="true">←</span> Академияға қайту</button>
+            <div class="daily-course" id="daily-course"></div>
           </div>
 
           <div class="budget-game-view" id="budget-game-view" hidden>
@@ -1348,9 +1365,11 @@
       </form>
     </dialog>
 
-    <script src="icons.js?v=20261209b"></script>
-    <script src="academy-quizzes.js?v=20261209b"></script>
-    <script src="script.js?v=20261209b"></script>
-    <script src="budget-game.js?v=20261209b"></script>
+    <script src="icons.js?v=20261209c"></script>
+    <script src="academy-quizzes.js?v=20261209c"></script>
+    <script src="script.js?v=20261209c"></script>
+    <script src="budget-game.js?v=20261209c"></script>
+    <script src="daily-course.js?v=20261209c"></script>
+    <script src="certificate.js?v=20261209c"></script>
   </body>
 </html>
