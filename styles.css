@@ -13496,3 +13496,64 @@ html[data-theme="dark"] .teacher-panel {
 html[data-theme="dark"] .news-visual-fallback span {
   color: #0b7454;
 }
+
+/* ===================== Тіркелу: рөл таңдау ===================== */
+.welcome-roles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+}
+
+.welcome-roles legend {
+  margin-bottom: 8px;
+  color: var(--fp-ink);
+  font-weight: 700;
+}
+
+.welcome-role {
+  position: relative;
+  cursor: pointer;
+}
+
+.welcome-role input {
+  position: absolute;
+  opacity: 0;
+}
+
+.welcome-role > span {
+  display: grid;
+  gap: 4px;
+  height: 100%;
+  padding: 14px;
+  border: 2px solid #d6e2dc;
+  border-radius: 14px;
+  background: #fff;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.welcome-role strong {
+  color: #17324d;
+}
+
+.welcome-role small {
+  color: #56676f;
+  font-size: .82rem;
+  line-height: 1.35;
+}
+
+.welcome-role input:checked + span {
+  border-color: #0b7454;
+  box-shadow: 0 0 0 3px rgba(11, 116, 84, .15);
+}
+
+.welcome-role input:focus-visible + span {
+  outline: 3px solid #2f6fd6;
+  outline-offset: 2px;
+}
+
+@media (max-width: 620px) {
+  .welcome-roles { grid-template-columns: 1fr; }
+}

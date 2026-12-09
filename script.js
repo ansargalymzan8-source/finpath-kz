@@ -2213,7 +2213,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return new Uint8Array(hash);
   }
 
-  async function createLocalAccount({ name, username, password, interest, plan }) {
+  async function createLocalAccount({ name, username, password, interest, plan, role = 'student' }) {
     const normalizedUsername = username.trim().toLowerCase();
     if (cloud()) {
       try {
@@ -2232,6 +2232,7 @@ document.addEventListener('DOMContentLoaded', () => {
       username: normalizedUsername,
       name: name.trim(),
       interest,
+      role: ['student', 'teacher', 'adult'].includes(role) ? role : 'student',
       plan: plan.trim(),
       salt: bytesToHex(salt),
       iterations: PASSWORD_ITERATIONS,
@@ -5479,7 +5480,8 @@ document.addEventListener('DOMContentLoaded', () => {
         username: document.querySelector('#registration-username').value.trim(),
         password: document.querySelector('#registration-password').value,
         interest: document.querySelector('#signup-interest').value,
-        plan: document.querySelector('#signup-plan').value.trim()
+        plan: document.querySelector('#signup-plan').value.trim(),
+        role: document.querySelector('input[name="account-role"]:checked')?.value || 'student'
       });
       registrationForm.reset();
       document.querySelector('#interest-form').reset();
@@ -5583,6 +5585,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!localProfile || !cloud() || !cloud().isConnectedAs(localProfile && localProfile.username)) return;
     try {
       cloudProfile = await cloud().profile();
+      if (cloudProfile) {
+        const wantTeacher = accountRole() === 'teacher';
+        if (wantTeacher !== (cloudProfile.role === 'teacher')) {
+          await cloud().updateProfile({ role: wantTeacher ? 'teacher' : 'student' });
+          cloudProfile = await cloud().profile();
+        }
+      }
       const remote = await cloud().pullProgress();
       const localXp = academyTotalXp();
       if (remote && remote.data && remote.xp > localXp) {
@@ -5630,6 +5639,7 @@ document.addEventListener('DOMContentLoaded', () => {
       username,
       name: remoteProfile.display_name,
       interest: '',
+      role: remoteProfile.role === 'teacher' ? 'teacher' : 'student',
       plan: '',
       salt: bytesToHex(salt),
       iterations: PASSWORD_ITERATIONS,
@@ -5653,9 +5663,40 @@ document.addEventListener('DOMContentLoaded', () => {
     return `${Math.round(minutes / 1440)} күн бұрын`;
   }
 
+  function accountRole() {
+    if (!localProfile) return 'student';
+    if (['student', 'teacher', 'adult'].includes(localProfile.role)) return localProfile.role;
+    return cloudProfile && cloudProfile.role === 'teacher' ? 'teacher' : 'student';
+  }
+
+  function saveAccountRole(role) {
+    const accounts = getLocalAccounts();
+    const account = accounts.find((item) => item.username === localProfile.username);
+    if (account) {
+      account.role = role;
+      window.localStorage.setItem(localAccountsKey, JSON.stringify(accounts));
+    }
+    localProfile.role = role;
+  }
+
+  document.querySelector('#profile-role').addEventListener('change', async (event) => {
+    saveAccountRole(event.target.value);
+    if (cloud() && cloud().isConnectedAs(localProfile.username)) {
+      await cloud().updateProfile({ role: event.target.value === 'teacher' ? 'teacher' : 'student' }).catch(() => {});
+      cloudProfile = await cloud().profile().catch(() => cloudProfile);
+    }
+    renderClassSection();
+    renderTeacherPanel();
+  });
+
   function renderClassSection() {
     const box = document.querySelector('#pf-class');
     if (!box || !localProfile) return;
+    document.querySelector('#profile-role').value = accountRole();
+    if (accountRole() === 'adult') {
+      box.replaceChildren(acEl('p', {}, 'Сіз ересек пайдаланушысыз: сыныпқа қосылу қажет емес. Барлық сабақ пен құрал сізге ашық. Рөлді жоғарыдағы «Аккаунт ақпараты» бөлімінен өзгертуге болады.'));
+      return;
+    }
     if (!cloud() || !cloud().isConnectedAs(localProfile && localProfile.username) || !cloudProfile) {
       // Құпиясөз енгізілмеген (бет жаңартылған немесе ескі аккаунт): осы жерден бұлтқа қосыламыз.
       const passwordInput = acEl('input', { type: 'password', autocomplete: 'current-password', maxlength: '128', required: true });
@@ -5688,7 +5729,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     const status = acEl('p', { class: 'profile-status', role: 'status' });
-    if (cloudProfile.role === 'teacher') {
+    if (accountRole() === 'teacher') {
       box.replaceChildren(
         acEl('p', {}, 'Сіз мұғалім ретінде тіркелдіңіз. Сыныптарыңыз бен оқушыларыңыздың прогресі басты бетте көрсетіледі.'),
         acEl('button', { type: 'button', class: 'recalculate-button', 'data-open-page': 'home', onclick: () => activateAssistantTab('home') }, 'Мұғалім тақтасын ашу'));
@@ -5724,20 +5765,14 @@ document.addEventListener('DOMContentLoaded', () => {
       acEl('label', { class: 'research-field' }, acEl('span', {}, 'Мұғалім берген сынып коды'), input),
       acEl('button', { type: 'submit', class: 'recalculate-button' }, 'Сыныпқа қосылу')),
       status,
-      list,
-      acEl('button', { type: 'button', class: 'pf-link-dark', onclick: async () => {
-        await cloud().updateProfile({ role: 'teacher' });
-        cloudProfile = await cloud().profile();
-        renderClassSection();
-        renderTeacherPanel();
-      } }, 'Мен мұғаліммін: сынып ашу'));
+      list);
   }
 
   let teacherSelectedClass = null;
   async function renderTeacherPanel() {
     const panel = document.querySelector('#teacher-panel');
     if (!panel) return;
-    const isTeacher = Boolean(localProfile && cloudProfile && cloudProfile.role === 'teacher' && cloud() && cloud().isConnectedAs(localProfile && localProfile.username));
+    const isTeacher = Boolean(localProfile && accountRole() === 'teacher' && cloudProfile && cloudProfile.role === 'teacher' && cloud() && cloud().isConnectedAs(localProfile && localProfile.username));
     panel.hidden = !isTeacher;
     if (!isTeacher) return;
     let classes = [];

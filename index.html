@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" />
-    <link rel="stylesheet" href="styles.css?v=20261209g" />
+    <link rel="stylesheet" href="styles.css?v=20261209h" />
   </head>
   <body>
     <section class="welcome-screen" id="welcome-screen" aria-label="FinPath KZ кіріспесі">
@@ -73,6 +73,12 @@
             <div class="welcome-progress" aria-label="2 қадамның 1-і"><span class="is-current"></span><span></span></div>
           </div>
           <form class="welcome-form" id="interest-form">
+            <fieldset class="welcome-roles">
+              <legend>Сіз кімсіз?</legend>
+              <label class="welcome-role"><input type="radio" name="account-role" value="student" required /><span><strong>Оқушы</strong><small>Сабақтарды өтемін, мұғалімнің сыныбына кодпен қосыламын</small></span></label>
+              <label class="welcome-role"><input type="radio" name="account-role" value="teacher" /><span><strong>Мұғалім</strong><small>Сынып ашып, оқушыларымның прогресін көремін</small></span></label>
+              <label class="welcome-role"><input type="radio" name="account-role" value="adult" /><span><strong>Ересек пайдаланушы</strong><small>Қаржылық сауаттылықты өзім үшін үйренемін</small></span></label>
+            </fieldset>
             <label class="welcome-field"><span>FinPath-қа не үшін қызықтың?</span>
               <select id="signup-interest" name="interest" required>
                 <option value="">Біреуін таңдаңыз</option>
@@ -1313,6 +1319,7 @@
               <form id="profile-form" class="profile-form">
                 <label class="research-field"><span data-i18n="profile.name">Атыңыз</span><input id="profile-name" type="text" maxlength="60" required /></label>
                 <label class="research-field"><span data-i18n="profile.username">Логин</span><input id="profile-username" type="text" readonly /></label>
+                <label class="research-field"><span>Рөл</span><select id="profile-role"><option value="student">Оқушы</option><option value="teacher">Мұғалім</option><option value="adult">Ересек пайдаланушы</option></select></label>
                 <button class="recalculate-button" type="submit" data-i18n="profile.saveName">Атын сақтау</button>
               </form>
               <p id="profile-status" class="profile-status" role="status"></p>
@@ -1372,12 +1379,12 @@
       </form>
     </dialog>
 
-    <script src="icons.js?v=20261209g"></script>
-    <script src="cloud.js?v=20261209g"></script>
-    <script src="academy-quizzes.js?v=20261209g"></script>
-    <script src="script.js?v=20261209g"></script>
-    <script src="budget-game.js?v=20261209g"></script>
-    <script src="daily-course.js?v=20261209g"></script>
-    <script src="certificate.js?v=20261209g"></script>
+    <script src="icons.js?v=20261209h"></script>
+    <script src="cloud.js?v=20261209h"></script>
+    <script src="academy-quizzes.js?v=20261209h"></script>
+    <script src="script.js?v=20261209h"></script>
+    <script src="budget-game.js?v=20261209h"></script>
+    <script src="daily-course.js?v=20261209h"></script>
+    <script src="certificate.js?v=20261209h"></script>
   </body>
 </html>
