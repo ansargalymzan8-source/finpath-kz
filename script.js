@@ -1425,8 +1425,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const portfolioList = document.querySelector('#portfolio-list');
   const portfolioStatus = document.querySelector('#portfolio-status');
   const compoundForm = document.querySelector('#compound-form');
-  const compoundUsePortfolioButton = document.querySelector('#compound-use-portfolio');
-  const compoundHistoricalButton = document.querySelector('#compound-historical-button');
   const investmentProgressKey = 'finpath-investment-progress-v1';
   const investmentNotebookKey = 'finpath-investment-notebook-v1';
   const investmentPathways = document.querySelector('#investment-pathways');
@@ -5372,18 +5370,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     compoundForm.querySelectorAll('input').forEach((input) => {
       input.addEventListener('input', updateCompoundInterest);
-    });
-    compoundUsePortfolioButton.addEventListener('click', () => {
-      const totalInvested = portfolioPositions.reduce((sum, position) => sum + getPositionInvested(position), 0);
-      document.querySelector('#compound-initial').value = String(Math.round(totalInvested));
-      updateCompoundInterest();
-    });
-    compoundHistoricalButton.addEventListener('click', () => {
-      calculateHistoricalCompound().catch((error) => {
-        document.querySelector('#compound-error').textContent = error.message;
-        document.querySelector('#compound-error').hidden = false;
-        document.querySelector('#compound-historical-status').textContent = 'Нақты тарихи есеп орындалмады.';
-      });
     });
     updateCompoundInterest();
   }
