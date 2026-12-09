@@ -11094,3 +11094,51 @@ html[data-theme="dark"] .academy-game-card {
     animation: none !important;
   }
 }
+
+/* ===================== Сабақ видеосы ===================== */
+.investment-lesson-video {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 22px;
+  padding: 14px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(92, 230, 165, .22), transparent 18rem),
+    linear-gradient(150deg, #062a1f, #0b1a22);
+  box-shadow: 0 20px 44px rgba(6, 42, 31, .22);
+}
+
+.investment-lesson-video figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  padding: 2px 6px;
+}
+
+.investment-lesson-video figcaption span {
+  color: #5ce6a5;
+  font-size: .7rem;
+  font-weight: 900;
+  letter-spacing: .18em;
+}
+
+.investment-lesson-video figcaption strong {
+  color: #fff;
+  font-size: 1rem;
+}
+
+.investment-lesson-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  background: #000;
+}
+
+.investment-lesson-video-error {
+  margin: 0;
+  padding: 0 6px;
+  color: #ffb0a8;
+  font-size: .86rem;
+}

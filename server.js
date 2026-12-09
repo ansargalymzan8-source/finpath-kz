@@ -52,10 +52,45 @@ async function handleMarket(request, response, requestUrl) {
   }
 }
 
+// Видео браузерге бөліктеп (Range) беріледі, сонда оны айналдыруға болады.
+function sendVideo(request, response, filePath) {
+  fs.stat(filePath, (error, stats) => {
+    if (error) {
+      send(response, 404, 'Not found');
+      return;
+    }
+    const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range || '');
+    if (!range || (range[1] === '' && range[2] === '')) {
+      response.writeHead(200, { 'Content-Type': 'video/mp4', 'Content-Length': stats.size, 'Accept-Ranges': 'bytes' });
+      fs.createReadStream(filePath).pipe(response);
+      return;
+    }
+    let start = range[1] === '' ? stats.size - Number(range[2]) : Number(range[1]);
+    let end = range[1] === '' || range[2] === '' ? stats.size - 1 : Math.min(Number(range[2]), stats.size - 1);
+    start = Math.max(0, start);
+    if (start > end || start >= stats.size) {
+      response.writeHead(416, { 'Content-Range': `bytes */${stats.size}` });
+      response.end();
+      return;
+    }
+    response.writeHead(206, {
+      'Content-Type': 'video/mp4',
+      'Content-Length': end - start + 1,
+      'Content-Range': `bytes ${start}-${end}/${stats.size}`,
+      'Accept-Ranges': 'bytes'
+    });
+    fs.createReadStream(filePath, { start, end }).pipe(response);
+  });
+}
+
 const server = http.createServer((request, response) => {
   const requestUrl = new URL(request.url, `http://${request.headers.host}`);
   if (requestUrl.pathname === '/api/market') {
     handleMarket(request, response, requestUrl);
+    return;
+  }
+  if (/^\/videos\/lesson-0[1-7]\.mp4$/.test(requestUrl.pathname)) {
+    sendVideo(request, response, path.join(root, requestUrl.pathname));
     return;
   }
   const requestedPath = requestUrl.pathname === '/' ? '/index.html' : requestUrl.pathname;

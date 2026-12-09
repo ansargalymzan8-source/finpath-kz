@@ -1013,6 +1013,8 @@ document.addEventListener('DOMContentLoaded', () => {
     'Сабақ аяқталған': ['Урок пройден', 'Lesson completed'],
     'Сабақ жабық': ['Урок закрыт', 'Lesson locked'],
     'Жабу ×': ['Закрыть ×', 'Close ×'],
+    'ВИДЕОСАБАҚ': ['ВИДЕОУРОК', 'VIDEO LESSON'],
+    'Видео жүктелмеді. Интернет байланысын тексеріп, бетті қайта ашыңыз.': ['Видео не загрузилось. Проверьте подключение к интернету и откройте страницу заново.', 'The video did not load. Check your internet connection and reopen the page.'],
     'Жауапты тексеру': ['Проверить ответ', 'Check answer'],
     'нақты тарихи есеп': ['расчёт по реальной истории', 'calculation on real history'],
     'Нақты тарихи дерек · Yahoo Finance': ['Реальные исторические данные · Yahoo Finance', 'Real historical data · Yahoo Finance'],
@@ -3462,6 +3464,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderInvestmentLessonPlaceholder() {
+    investmentLessonPanel.querySelectorAll('video').forEach((video) => video.pause());
     investmentLessonPanel.replaceChildren();
     const label = document.createElement('span');
     label.className = 'investment-section-kicker';
@@ -3649,6 +3652,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const unlockedThrough = nextLessonIndex === -1 ? investmentLessons.length - 1 : nextLessonIndex;
     if (lessonIndex > unlockedThrough) return;
     const panel = investmentLessonPanel;
+    panel.querySelectorAll('video').forEach((video) => video.pause());
     panel.replaceChildren();
     panel.hidden = false;
 
@@ -3678,6 +3682,27 @@ document.addEventListener('DOMContentLoaded', () => {
     explanation.className = 'investment-lesson-explanation';
     explanation.textContent = lesson.explanation;
     lessonBody.append(explanation, buildInvestmentLessonVisual(lesson.visual));
+
+    const videoBlock = document.createElement('figure');
+    videoBlock.className = 'investment-lesson-video';
+    const videoCaption = document.createElement('figcaption');
+    const videoLabel = document.createElement('span');
+    videoLabel.textContent = 'ВИДЕОСАБАҚ';
+    const videoTitle = document.createElement('strong');
+    videoTitle.textContent = lesson.lessonTitle;
+    videoCaption.append(videoLabel, videoTitle);
+    const video = document.createElement('video');
+    video.controls = true;
+    video.preload = 'metadata';
+    video.playsInline = true;
+    video.src = `videos/lesson-${String(lessonIndex + 1).padStart(2, '0')}.mp4`;
+    video.setAttribute('aria-label', lesson.lessonTitle);
+    const videoError = document.createElement('p');
+    videoError.className = 'investment-lesson-video-error';
+    videoError.textContent = 'Видео жүктелмеді. Интернет байланысын тексеріп, бетті қайта ашыңыз.';
+    videoError.hidden = true;
+    video.addEventListener('error', () => { videoError.hidden = false; });
+    videoBlock.append(videoCaption, video, videoError);
 
     const sections = document.createElement('div');
     sections.className = 'investment-lesson-sections';
@@ -3824,7 +3849,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    panel.append(header, lessonBody, sections, deepDive, outcomes, termsHeading, terms, example, activity, quiz);
+    panel.append(header, videoBlock, lessonBody, sections, deepDive, outcomes, termsHeading, terms, example, activity, quiz);
     title.focus({ preventScroll: true });
     panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
