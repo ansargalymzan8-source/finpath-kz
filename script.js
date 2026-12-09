@@ -503,8 +503,8 @@ document.addEventListener('DOMContentLoaded', () => {
     'Тарихи қатар жүктелуде': ['Загружается история котировок', 'Loading historical series'],
     'Тарихи орташа жылдық өсім · CAGR': ['Средний исторический годовой рост · CAGR', 'Historical average annual growth · CAGR'],
     'Құбылмалылық · жылдық': ['Волатильность · годовая', 'Volatility · annualized'],
-    'Стандартты ауытқу · капиталдан': ['Стандартное отклонение · от капитала', 'Standard deviation · of capital'],
-    'VaR 95% · 1 күндік тарихи шығын': ['VaR 95% · исторический убыток за 1 день', 'VaR 95% · historical 1-day loss'],
+    'Стандартты ауытқу · 1 млн ₸ үшін': ['Стандартное отклонение · на 1 млн ₸', 'Standard deviation · per ₸1M'],
+    'VaR 95% · 1 млн ₸, 1 күн': ['VaR 95% · 1 млн ₸, 1 день', 'VaR 95% · ₸1M, 1 day'],
     'Максималды төмендеу · тарихи жол': ['Максимальная просадка · история', 'Maximum drawdown · historical path'],
     'Sharpe коэффициенті · шартты rf=3%': ['Коэффициент Шарпа · условная rf=3%', 'Sharpe ratio · assumed rf=3%'],
     'Кіріс / құбылмалылық қатынасы': ['Соотношение доходности и волатильности', 'Return / volatility ratio'],
@@ -3205,7 +3205,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelector('#chart-area').setAttribute('d', '');
       document.querySelectorAll('#metric-return, #metric-volatility, #metric-deviation, #metric-var, #metric-drawdown, #metric-sharpe, #metric-risk-reward, #metric-risk')
         .forEach((element) => { element.textContent = '—'; });
-      document.querySelector('#goal-impact-text').textContent = 'Нақты нарық дерегі алынбағандықтан ықтимал сценарий есептелмеді.';
+      (document.querySelector('#goal-impact-text') || {}).textContent = 'Нақты нарық дерегі алынбағандықтан ықтимал сценарий есептелмеді.';
       return;
     }
     if (requestId !== researchRequestId) return;
@@ -3228,7 +3228,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('#chart-range-label').textContent = `${formatDate(historical.startDate)} – ${formatDate(historical.endDate)}`;
     document.querySelector('#metric-return').textContent = formatPercent(expectedReturn * 100);
     document.querySelector('#metric-volatility').textContent = formatPercent(volatility * 100);
-    const capital = Number(document.querySelector('#capital-input').value);
+    // Тәуекелді түсінікті ету үшін 1 млн ₸ шартты капиталмен көрсетеміз.
+    const capital = 1000000;
     document.querySelector('#metric-deviation').textContent = Number.isFinite(capital) && capital > 0
       ? formatMoney(capital * volatility)
       : '—';
@@ -3243,7 +3244,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('#historical-analysis').textContent = `Осы тарихи кезеңдегі CAGR ${formatPercent(expectedReturn * 100)}, жылдық құбылмалылық ${formatPercent(volatility * 100)}, ең терең төмендеу ${formatPercent(historical.maximumDrawdown * 100)}. Бұл өткен деректің есебі, болашақ нәтижесінің болжамы емес.`;
     drawSimulationChart(result.prices);
     if (!document.querySelector('[data-view="research"]').hidden) renderTradingView(asset);
-    document.querySelector('#goal-impact-text').textContent = 'Сценарийді есептеу үшін өз кіріс және құбылмалылық мәндеріңізді енгізіңіз.';
+    (document.querySelector('#goal-impact-text') || {}).textContent = 'Сценарийді есептеу үшін өз кіріс және құбылмалылық мәндеріңізді енгізіңіз.';
   }
 
   function drawMonteCarloDistribution(results) {
@@ -3310,7 +3311,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const percentile = (value) => results[Math.round((results.length - 1) * value)];
     const average = results.reduce((sum, value) => sum + value / results.length, 0);
     const probability = (successes / trials) * 100;
-    document.querySelector('#goal-impact-text').textContent =
+    (document.querySelector('#goal-impact-text') || {}).textContent =
       `${values.years} жылға ${trials.toLocaleString('kk-KZ')} сценарий есептелді. Мақсат: ${formatMoney(values.goal)}. Нәтиже ықтимал сценарийлерді көрсетеді, кепілдік емес.`;
     document.querySelector('#mc-p05').textContent = formatMoney(percentile(0.05));
     document.querySelector('.monte-carlo-card').classList.add('has-result');
@@ -5947,15 +5948,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!researchForm.reportValidity()) return;
       try {
         updateResearch().catch((error) => {
-          document.querySelector('#goal-impact-text').textContent = error.message;
+          (document.querySelector('#goal-impact-text') || {}).textContent = error.message;
         });
       } catch (error) {
-        document.querySelector('#goal-impact-text').textContent = error.message;
+        (document.querySelector('#goal-impact-text') || {}).textContent = error.message;
       }
     });
 
     updateResearch().catch((error) => {
-      document.querySelector('#goal-impact-text').textContent = error.message;
+      (document.querySelector('#goal-impact-text') || {}).textContent = error.message;
     });
   }
 
@@ -5964,10 +5965,10 @@ document.addEventListener('DOMContentLoaded', () => {
       renderTradingView(assets[assetSelect.value]);
       try {
         updateResearch().catch((error) => {
-          document.querySelector('#goal-impact-text').textContent = error.message;
+          (document.querySelector('#goal-impact-text') || {}).textContent = error.message;
         });
       } catch (error) {
-        document.querySelector('#goal-impact-text').textContent = error.message;
+        (document.querySelector('#goal-impact-text') || {}).textContent = error.message;
       }
     });
   }
@@ -5980,7 +5981,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         calculateGoalProbability();
       } catch (error) {
-        document.querySelector('#goal-impact-text').textContent = error.message;
+        (document.querySelector('#goal-impact-text') || {}).textContent = error.message;
       }
     });
   }

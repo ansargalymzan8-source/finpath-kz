@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" />
-    <link rel="stylesheet" href="styles.css?v=20261210c" />
+    <link rel="stylesheet" href="styles.css?v=20261210d" />
   </head>
   <body>
     <section class="welcome-screen" id="welcome-screen" aria-label="FinPath KZ кіріспесі">
@@ -935,8 +935,8 @@
             <div class="research-metrics" aria-live="polite">
               <article class="metric-card"><span>Тарихи орташа жылдық өсім · CAGR</span><strong id="metric-return">—</strong></article>
               <article class="metric-card"><span>Құбылмалылық · жылдық</span><strong id="metric-volatility">—</strong></article>
-              <article class="metric-card"><span>Стандартты ауытқу · капиталдан</span><strong id="metric-deviation">—</strong></article>
-              <article class="metric-card"><span>VaR 95% · 1 күндік тарихи шығын</span><strong id="metric-var">—</strong></article>
+              <article class="metric-card"><span>Стандартты ауытқу · 1 млн ₸ үшін</span><strong id="metric-deviation">—</strong></article>
+              <article class="metric-card"><span>VaR 95% · 1 млн ₸, 1 күн</span><strong id="metric-var">—</strong></article>
               <article class="metric-card"><span>Максималды төмендеу · тарихи жол</span><strong id="metric-drawdown">—</strong></article>
               <article class="metric-card"><span>Sharpe коэффициенті · шартты rf=3%</span><strong id="metric-sharpe">—</strong></article>
               <article class="metric-card"><span>Кіріс / құбылмалылық қатынасы</span><strong id="metric-risk-reward">—</strong></article>
@@ -951,77 +951,14 @@
             </p>
           </section>
 
-          <section class="monte-carlo-card">
+          <section class="monte-carlo-card mc-link-card">
             <div class="analysis-section-heading">
               <div>
-                <div class="monte-carlo-kicker">01 · МҮМКІН СЦЕНАРИЙЛЕР</div>
                 <h2>Monte Carlo симуляциясы</h2>
-                <p>Кірістілік пен құбылмалылық болжамдарына сүйенген көптеген ықтимал жолдарды салыстырыңыз.</p>
-                <button class="learn-more-link" type="button" data-open-topic="monte-carlo">Толығырақ <span aria-hidden="true">→</span></button>
+                <p>Кірістілік пен құбылмалылық болжамдарына сүйеніп, капиталдың мыңдаған ықтимал жолын есептеңіз.</p>
               </div>
-              <div class="analysis-illustration" aria-hidden="true">
-                <svg viewBox="0 0 72 72"><path d="M12 57h48M17 49l12-14 10 8 17-23M47 20h9v9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="49" r="3" fill="currentColor"/><circle cx="29" cy="35" r="3" fill="currentColor"/><circle cx="39" cy="43" r="3" fill="currentColor"/><circle cx="56" cy="20" r="3" fill="currentColor"/></svg>
-              </div>
+              <button class="recalculate-button" type="button" data-open-topic="monte-carlo">Monte Carlo есебін ашу</button>
             </div>
-            <p class="analysis-method-note">Модель: геометриялық Броун қозғалысы, айлық қадам. Бастапқы капитал, айлық салым, мақсат пен мерзім жоғарыда енгізіледі; кіріс пен құбылмалылықты төменде өзіңіз бересіз. Айлық салым ай соңында қосылады.</p>
-            <section class="calculator-guide guide-monte-carlo" aria-label="Monte Carlo есептеу нұсқаулығы">
-              <div class="calculator-guide-copy"><span class="learning-kicker">ҚАДАМ-БОЙЫНША НҰСҚАУЛЫҚ</span><h3>Есепті қалай бастаймын?</h3><p>Бұл есеп бір нақты болашақты айтпайды: енгізген шарттарыңызбен бірнеше ықтимал нәтижені салыстырады.</p></div>
-              <div class="calculator-guide-flow" aria-label="Мақсат пен мерзім, болжамдар, сценарий нәтижесі">
-                <div><span>1</span><strong>Мақсат пен мерзім</strong><small>Жоғарыдағы формада</small></div><i aria-hidden="true">→</i>
-                <div><span>2</span><strong>Кіріс пен ауытқу</strong><small>Өз болжамыңызды енгізіңіз</small></div><i aria-hidden="true">→</i>
-                <div><span>3</span><strong>Нәтижелерді салыстыру</strong><small>Сценарийді іске қосыңыз</small></div>
-              </div>
-              <p class="calculator-guide-tip"><strong>Есте сақтаңыз:</strong> құбылмалылық жоғары болса, ықтимал нәтижелердің арасы да кеңейеді. Сынақ саны — модель қайталауларының саны, дәлдік кепілдігі емес.</p>
-            </section>
-            <div class="monte-carlo-controls">
-              <label class="research-field">
-              <span>Айлық салым, ₸</span>
-              <input id="monthly-input" name="monthly" type="number" min="0" step="10000" required />
-              </label>
-              <label class="research-field">
-              <span>Мақсат, ₸</span>
-              <input id="goal-input" name="goal" type="number" min="100000" step="100000" required />
-              </label>
-              <label class="research-field research-field-short">
-              <span>Мерзім, жыл</span>
-              <input id="years-input" name="years" type="number" min="1" max="50" step="1" required />
-              </label>
-              <label class="research-field">
-              <span>Бастапқы капитал, ₸</span>
-              <input id="capital-input" name="capital" type="number" min="0" step="100000" required />
-              </label>
-              <label class="research-field">
-                <span>Сценарийге арналған кіріс болжамы, % / жыл</span>
-                <input id="mc-return" type="number" min="-99" max="100" step="0.1" />
-              </label>
-              <label class="research-field">
-                <span>Құбылмалылық, % / жыл</span>
-                <input id="mc-volatility" type="number" min="0" max="200" step="0.1" />
-              </label>
-              <label class="research-field">
-                <span>Сценарий саны</span>
-                <select id="mc-trials">
-                  <option value="1000">1 000</option>
-                  <option value="5000">5 000</option>
-                  <option value="10000">10 000</option>
-                </select>
-              </label>
-            </div>
-            <button class="monte-carlo-button" id="monte-carlo-button" type="button">Сценарийлерді есептеу</button>
-            <p class="monte-carlo-result" id="goal-impact-text" aria-live="polite">Бастапқы капитал, айлық салым, мерзім және мақсат мәндері жоғарыдағы өрістерден алынады.</p>
-            <div class="monte-carlo-stats" id="monte-carlo-stats" aria-live="polite">
-              <article><span>5-процентиль · төмендеу шегі</span><strong id="mc-p05">—</strong></article>
-              <article><span>Медиана · 50-процентиль</span><strong id="mc-p50">—</strong></article>
-              <article><span>Орташа нәтиже</span><strong id="mc-mean">—</strong></article>
-              <article><span>95-процентиль · жоғарылау шегі</span><strong id="mc-p95">—</strong></article>
-              <article><span>Мақсатқа жету ықтималдығы</span><strong id="mc-goal-probability">—</strong></article>
-              <article><span>Салымнан төмен нәтиже ықтималдығы</span><strong id="mc-loss-probability">—</strong></article>
-            </div>
-            <div class="distribution-panel">
-              <div class="distribution-heading"><strong>Соңғы капиталдың таралуы</strong><span id="mc-distribution-caption">Сценарий нәтижелерінің жиілігі</span></div>
-              <div class="distribution-chart" id="mc-distribution-chart" role="img" aria-label="Monte Carlo сценарийлерінің соңғы капитал бойынша таралу графигі"></div>
-            </div>
-            <p class="analysis-footnote">Monte Carlo болашақты болжамайды. Нәтиже енгізілген болжамдарға және кездейсоқ сценарийлерге тәуелді; бұл инвестициялық кеңес емес.</p>
           </section>
 
           <section class="research-analysis-grid">
@@ -1319,12 +1256,12 @@
       </form>
     </dialog>
 
-    <script src="icons.js?v=20261210c"></script>
-    <script src="cloud.js?v=20261210c"></script>
-    <script src="academy-quizzes.js?v=20261210c"></script>
-    <script src="script.js?v=20261210c"></script>
-    <script src="budget-game.js?v=20261210c"></script>
-    <script src="daily-course.js?v=20261210c"></script>
-    <script src="certificate.js?v=20261210c"></script>
+    <script src="icons.js?v=20261210d"></script>
+    <script src="cloud.js?v=20261210d"></script>
+    <script src="academy-quizzes.js?v=20261210d"></script>
+    <script src="script.js?v=20261210d"></script>
+    <script src="budget-game.js?v=20261210d"></script>
+    <script src="daily-course.js?v=20261210d"></script>
+    <script src="certificate.js?v=20261210d"></script>
   </body>
 </html>
