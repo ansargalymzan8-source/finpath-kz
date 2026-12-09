@@ -12185,3 +12185,179 @@ html[data-theme="dark"] .goals-action-item p {
 html[data-theme="dark"] .goal-art {
   background: var(--fp-surface-2);
 }
+
+/* ===================== Портфель және зерттеу беттері ===================== */
+[hidden] {
+  display: none !important;
+}
+
+/* Есептелмеген калькуляторда бос графиктер мен «—» көрсетілмейді */
+.compound-panel:not(.has-result) :is(.compound-results, .compound-chart-wrap, .compound-breakdown),
+.monte-carlo-card:not(.has-result) :is(.monte-carlo-stats, .distribution-panel) {
+  display: none;
+}
+
+/* Жоғарғы блоктар: бір палитра */
+.portfolio-page > .portfolio-hero,
+.research-hero {
+  background: linear-gradient(115deg, #17324d 0%, #1b4357 55%, #0e6e57 120%);
+}
+
+.portfolio-hero-balance strong {
+  font-family: var(--fp-font-display);
+  font-weight: 600;
+}
+
+.portfolio-hero-balance small:empty {
+  display: none;
+}
+
+.research-hero p {
+  color: rgba(255, 255, 255, .8);
+}
+
+/* Қысқаша көрсеткіштер: бір жолақ, бірдей карточкалар */
+.portfolio-overview {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--fp-line);
+  border-radius: var(--fp-radius);
+  background: var(--fp-surface);
+}
+
+.portfolio-overview > * {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  margin: 0;
+  padding: 18px 20px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.portfolio-overview > * + * {
+  border-left: 1px solid var(--fp-line);
+}
+
+.portfolio-overview strong {
+  color: var(--fp-ink);
+  font-family: var(--fp-font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.portfolio-overview small:empty {
+  display: none;
+}
+
+.portfolio-fx-card input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--fp-line);
+  border-radius: var(--fp-radius-sm);
+  background: var(--fp-paper);
+  color: var(--fp-text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.portfolio-fx-card small {
+  color: var(--fp-muted);
+  font-size: .78rem;
+  line-height: 1.35;
+}
+
+/* Жаңа позиция формасы: өрістер бір деңгейде */
+.portfolio-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 14px 16px;
+}
+
+.portfolio-form > :is(.portfolio-form-note, button, p, .portfolio-status) {
+  grid-column: 1 / -1;
+}
+
+.portfolio-form .research-field span {
+  min-height: 0;
+}
+
+.portfolio-form button[type="submit"] {
+  justify-self: start;
+}
+
+.positions-panel {
+  min-height: 0;
+}
+
+/* Зерттеу формасы */
+.research-controls {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.2fr) repeat(4, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.research-controls select {
+  min-width: 0;
+}
+
+/* Ортақ: енгізу өрістері мен негізгі батырмалар */
+.main-panel :is(.research-field input, .research-field select, .compound-form input) {
+  border-radius: var(--fp-radius-sm);
+}
+
+html[data-theme="dark"] .portfolio-overview {
+  border-color: var(--fp-line);
+  background: var(--fp-surface);
+}
+
+html[data-theme="dark"] .portfolio-overview > * + * {
+  border-color: var(--fp-line);
+}
+
+html[data-theme="dark"] .portfolio-fx-card input {
+  border-color: var(--fp-line);
+  background: var(--fp-surface-2);
+}
+
+@media (max-width: 1100px) {
+  .portfolio-overview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .portfolio-overview > :nth-child(4) { border-left: 0; }
+  .portfolio-overview > :nth-child(n + 4) { border-top: 1px solid var(--fp-line); }
+  .research-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .research-controls > button { grid-column: 1 / -1; justify-self: start; }
+}
+
+@media (max-width: 620px) {
+  .portfolio-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portfolio-overview > * { border-left: 0 !important; border-top: 1px solid var(--fp-line); }
+  .portfolio-overview > :nth-child(-n + 2) { border-top: 0; }
+  .portfolio-overview > :nth-child(even) { border-left: 1px solid var(--fp-line) !important; }
+  .portfolio-form,
+  .research-controls { grid-template-columns: 1fr; }
+}
+
+.portfolio-overview > * {
+  grid-column: auto !important;
+}
+
+@media (max-width: 620px) {
+  .portfolio-overview > .portfolio-fx-card {
+    grid-column: 1 / -1 !important;
+    border-left: 0 !important;
+  }
+}
+
+.learning-simulator:not(.has-result) :is(.learning-results, .learning-chart-panel) {
+  display: none;
+}
+
+.learning-form {
+  align-items: end;
+}

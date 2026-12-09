@@ -1018,6 +1018,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'Сабақ аяқталған': ['Урок пройден', 'Lesson completed'],
     'Сабақ жабық': ['Урок закрыт', 'Lesson locked'],
     'Жабу ×': ['Закрыть ×', 'Close ×'],
+    'Портфель құны': ['Стоимость портфеля', 'Portfolio value'],
     'Теңгедегі бағам керек': ['Нужен курс тенге', 'Tenge rate needed'],
     'Тым көп сәтсіз әрекет болды. Біраз уақыттан кейін қайталаңыз.': ['Слишком много неудачных попыток. Повторите чуть позже.', 'Too many failed attempts. Please try again a little later.'],
     'Логин немесе құпиясөз қате. Аккаунт тек ол ашылған браузерде сақталады.': ['Неверный логин или пароль. Аккаунт хранится только в том браузере, где его создали.', 'Wrong username or password. An account is stored only in the browser where it was created.'],
@@ -1930,6 +1931,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const invested = initial + monthly * years * 12;
     const interest = balance - invested;
     document.querySelector('#compound-final-value').textContent = formatMoney(balance);
+    document.querySelector('#compound-calculator').classList.add('has-result');
     document.querySelector('#compound-contributions').textContent = formatMoney(invested);
     document.querySelector('#compound-interest').textContent = formatMoney(interest);
     document.querySelector('#compound-error').hidden = true;
@@ -2032,6 +2034,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.querySelector('#compound-final-value').textContent = formatMoney(balance);
+    document.querySelector('#compound-calculator').classList.add('has-result');
     document.querySelector('#compound-contributions').textContent = formatMoney(invested);
     document.querySelector('#compound-interest').textContent = formatMoney(balance - invested);
     document.querySelector('#compound-chart-rate-label').textContent = `${asset.name} · нақты айлық тарихи баға · ${series.length - 1} ай`;
@@ -2074,6 +2077,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateCompoundInterest() {
     const error = document.querySelector('#compound-error');
+    const fields = [...compoundForm.querySelectorAll('input')];
+    if (fields.every((input) => input.value.trim() === '')) {
+      // Пайдаланушы әлі ештеңе енгізбеген: қате көрсетпейміз.
+      error.hidden = true;
+      return;
+    }
     if (!compoundForm.checkValidity()) {
       error.textContent = 'Енгізілген мәндерді тексеріңіз.';
       error.hidden = false;
@@ -2791,26 +2800,30 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const goalsCount = goalTotals.size;
 
-    document.querySelector('#portfolio-invested').textContent = hasFxRate ? formatMoney(totalInvested) : '—';
-    document.querySelector('#portfolio-invested-usd').textContent = `${formatUsd(totalInvestedUsd)} · сатып алу құны`;
-    document.querySelector('#portfolio-market-value').textContent = hasFxRate ? formatMoney(totalMarketValue) : '—';
-    document.querySelector('#portfolio-market-value-usd').textContent = `${formatUsd(totalMarketValueUsd)} · енгізілген бағалар бойынша`;
+    const portfolioIsEmpty = portfolioPositions.length === 0;
+    document.querySelector('#portfolio-invested').textContent = portfolioIsEmpty ? formatMoney(0) : hasFxRate ? formatMoney(totalInvested) : formatUsd(totalInvestedUsd);
+    document.querySelector('#portfolio-invested-usd').textContent = hasFxRate && !portfolioIsEmpty ? formatUsd(totalInvestedUsd) : '';
+    document.querySelector('#portfolio-market-value').textContent = portfolioIsEmpty ? formatMoney(0) : hasFxRate ? formatMoney(totalMarketValue) : formatUsd(totalMarketValueUsd);
+    document.querySelector('#portfolio-market-value-usd').textContent = hasFxRate && !portfolioIsEmpty ? formatUsd(totalMarketValueUsd) : '';
+    document.querySelector('.portfolio-hero-change').hidden = portfolioIsEmpty;
+    document.querySelector('.allocation-panel').hidden = portfolioIsEmpty;
     const totalChangeElement = document.querySelector('#portfolio-total-change');
-    totalChangeElement.textContent = hasFxRate ? `${totalChange >= 0 ? '+' : ''}${formatMoney(totalChange)}` : '—';
+    totalChangeElement.textContent = hasFxRate ? `${totalChange >= 0 ? '+' : ''}${formatMoney(totalChange)}` : `${totalChangeUsd >= 0 ? '+' : ''}${formatUsd(totalChangeUsd)}`;
     totalChangeElement.classList.toggle('portfolio-hero-positive', totalChange >= 0);
     totalChangeElement.classList.toggle('portfolio-hero-negative', totalChange < 0);
     const totalChangeUsdElement = document.querySelector('#portfolio-total-change-usd');
-    totalChangeUsdElement.textContent = `${totalChangeUsd >= 0 ? '+' : ''}${formatUsd(totalChangeUsd)} · ${totalChangePercent >= 0 ? '+' : ''}${totalChangePercent.toFixed(2)}%`;
+    totalChangeUsdElement.textContent = `${totalChangePercent >= 0 ? '+' : ''}${totalChangePercent.toFixed(2)}%`;
     totalChangeUsdElement.classList.toggle('portfolio-hero-positive', totalChangeUsd >= 0);
     totalChangeUsdElement.classList.toggle('portfolio-hero-negative', totalChangeUsd < 0);
     document.querySelector('#portfolio-position-count').textContent = String(portfolioPositions.length);
     document.querySelector('#portfolio-overview-position-count').textContent = String(portfolioPositions.length);
     document.querySelector('#portfolio-goal-count').textContent = String(goalsCount);
-    document.querySelector('#portfolio-overview-change').textContent = hasFxRate
-      ? `${totalChange >= 0 ? '+' : ''}${formatMoney(totalChange)}`
-      : '—';
-    document.querySelector('#portfolio-overview-change-usd').textContent =
-      `${totalChangeUsd >= 0 ? '+' : ''}${formatUsd(totalChangeUsd)} · ${totalChangePercent >= 0 ? '+' : ''}${totalChangePercent.toFixed(2)}%`;
+    document.querySelector('#portfolio-overview-change').textContent = portfolioIsEmpty
+      ? formatMoney(0)
+      : hasFxRate ? `${totalChange >= 0 ? '+' : ''}${formatMoney(totalChange)}` : `${totalChangeUsd >= 0 ? '+' : ''}${formatUsd(totalChangeUsd)}`;
+    document.querySelector('#portfolio-overview-change-usd').textContent = portfolioIsEmpty
+      ? ''
+      : `${totalChangePercent >= 0 ? '+' : ''}${totalChangePercent.toFixed(2)}%`;
     document.querySelector('#portfolio-overview-change').classList.toggle('portfolio-change-positive', totalChange >= 0);
     document.querySelector('#portfolio-overview-change').classList.toggle('portfolio-change-negative', totalChange < 0);
     document.querySelector('#portfolio-overview-change-usd').classList.toggle('portfolio-change-positive', totalChangeUsd >= 0);
@@ -3199,6 +3212,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('#goal-impact-text').textContent =
       `${values.years} жылға ${trials.toLocaleString('kk-KZ')} сценарий есептелді. Мақсат: ${formatMoney(values.goal)}. Нәтиже ықтимал сценарийлерді көрсетеді, кепілдік емес.`;
     document.querySelector('#mc-p05').textContent = formatMoney(percentile(0.05));
+    document.querySelector('.monte-carlo-card').classList.add('has-result');
     document.querySelector('#mc-p50').textContent = formatMoney(percentile(0.5));
     document.querySelector('#mc-mean').textContent = formatMoney(average);
     document.querySelector('#mc-p95').textContent = formatMoney(percentile(0.95));
@@ -5163,6 +5177,16 @@ document.addEventListener('DOMContentLoaded', () => {
     } finally {
       accountLogoutButton.disabled = false;
     }
+  });
+
+  // Калькулятордың нәтиже тақталары мен графигі нақты сан шыққанда ғана көрінеді.
+  document.querySelectorAll('.learning-results, .monte-carlo-stats, .compound-results').forEach((group) => {
+    const card = group.closest('.learning-simulator, .monte-carlo-card, .compound-panel');
+    if (!card) return;
+    const sync = () => card.classList.toggle('has-result', [...group.querySelectorAll('strong')]
+      .some((value) => value.textContent.trim() && value.textContent.trim() !== '—'));
+    new MutationObserver(sync).observe(group, { subtree: true, childList: true, characterData: true });
+    sync();
   });
 
   restoreSession();
