@@ -5533,7 +5533,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (cloud()) cloud().signOut();
       cloudProfile = null;
       localProfile = null;
-      document.body.classList.remove('role-teacher');
+      document.body.classList.remove('role-teacher', 'role-adult');
       loadedUserStorageKey = null;
       appShell.hidden = true;
       welcomeScreen.hidden = false;
@@ -5687,6 +5687,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelector('#profile-role').addEventListener('change', async (event) => {
     saveAccountRole(event.target.value);
+    applyRoleLayout();
     if (cloud() && cloud().isConnectedAs(localProfile.username)) {
       await cloud().updateProfile({ role: event.target.value === 'teacher' ? 'teacher' : 'student' }).catch(() => {});
       cloudProfile = await cloud().profile().catch(() => cloudProfile);
@@ -5782,6 +5783,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function applyRoleLayout() {
     document.body.classList.toggle('role-teacher', Boolean(localProfile) && accountRole() === 'teacher');
+    document.body.classList.toggle('role-adult', Boolean(localProfile) && accountRole() === 'adult');
   }
 
   function studentSnapshot(row) {

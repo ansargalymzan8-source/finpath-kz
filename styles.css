@@ -13829,3 +13829,16 @@ html[data-theme="dark"] .main-panel .student-messages {
   .tp-stat { border-bottom: 1px solid var(--fp-line); }
   .tp-overview { grid-template-columns: 1fr; }
 }
+
+/* ===================== Ересек пайдаланушы: сыныпқа қатысты ештеңе жоқ ===================== */
+.only-adult {
+  display: none;
+}
+
+body.role-adult .only-adult {
+  display: inline;
+}
+
+body.role-adult :is(.not-adult, .pf-section:has(#pf-class), #student-messages, #teacher-panel, .budget-game .bg-code) {
+  display: none !important;
+}
