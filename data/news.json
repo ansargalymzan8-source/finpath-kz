@@ -1,6 +1,366 @@
 {
- "updatedAt": "2026-12-09T18:00:13.693Z",
+ "updatedAt": "2026-12-10T14:58:37.013Z",
  "items": [
+  {
+   "id": "https://www.ibtimes.com/nvidia-filing-financial-controls-ai-partner-funding-risks-3810730?.tsrc=rss",
+   "title": "Accounting Failures, AI Funding Problems And A $1 Salary For Jensen Huang. Five Takeaways From Nvidia's Delayed Report.",
+   "summary": "The chipmaker's long-awaited quarterly filing exposes financial oversight failures, mounting legal risks and funding challenges among its AI infrastructure partners.",
+   "link": "https://www.ibtimes.com/nvidia-filing-financial-controls-ai-partner-funding-risks-3810730?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:52:10.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/m/09eccf41-6c66-37f1-a200-beb11bbef284/arizona-officials-approve.html?.tsrc=rss",
+   "title": "Arizona Officials Approve SpaceX Data Center. Will It Consume Tesla's Megapack Output?",
+   "summary": "SpaceX could buy out all of Tesla's Megapack capacity for 2027 to fund its ambitious data center expansion plans, one analyst says.",
+   "link": "https://finance.yahoo.com/m/09eccf41-6c66-37f1-a200-beb11bbef284/arizona-officials-approve.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:51:26.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/technology/ai/articles/ai-powered-sleep-tech-device-144900808.html?.tsrc=rss",
+   "title": "AI-Powered Sleep Tech Device Market Forecast to Grow from $43.4 Billion (2026) to $89.85 Billion by 2030, Profiling Apple, Samsung, ResMed, Oura, Philips & 17 Other Key Players",
+   "summary": "Rising sleep disorders, demand for personalized sleep improvement and AI-enabled home sleep apnea testing are driving adoption of smart mattresses, wearables and connected bedroom devices.Dublin, Dec. 10, 2026 (GLOBE NEWSWIRE) --…",
+   "link": "https://finance.yahoo.com/technology/ai/articles/ai-powered-sleep-tech-device-144900808.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:49:00.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/m/776e7730-6ce1-3c7e-aa3f-9806f79ad674/stock-market-today%3A-dow.html?.tsrc=rss",
+   "title": "Stock Market Today: Dow Slides On Inflation Data; Broadcom, Nvidia Are Key Movers (Live Coverage)",
+   "summary": "The Dow Jones index sells off Thursday on the CPI inflation report. Broadcom and Nvidia are key movers.",
+   "link": "https://finance.yahoo.com/m/776e7730-6ce1-3c7e-aa3f-9806f79ad674/stock-market-today%3A-dow.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:46:30.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/technology/article/nvidia-amd-and-now-broadcom-show-how-much-demand-there-is-just-to-run-ai-144521547.html?.tsrc=rss",
+   "title": "Nvidia, AMD, and now Broadcom show how much demand there is just to run AI",
+   "summary": "Broadcom's (AVGO) earnings report is the latest from a chipmaker to show why a slowdown at the frontier may matter less than investors feared. There's already plenty of demand for inference, the computing that happens when an…",
+   "link": "https://finance.yahoo.com/technology/article/nvidia-amd-and-now-broadcom-show-how-much-demand-there-is-just-to-run-ai-144521547.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:45:21.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/technology/ai/articles/generative-ai-server-market-forecast-144200510.html?.tsrc=rss",
+   "title": "Generative AI Server Market Forecast to Grow from $79.81 Billion (2026) to $204.75 Billion by 2030, Profiling NVIDIA, Dell Technologies, Super Micro Computer, Lenovo & 19 Other Key Players",
+   "summary": "Large language model training, specialized AI accelerators and cloud infrastructure investment are driving demand, with North America the dominant region in 2025 and Asia-Pacific expected to record rapid growth through 2030.Dublin, Dec.…",
+   "link": "https://finance.yahoo.com/technology/ai/articles/generative-ai-server-market-forecast-144200510.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:42:00.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/video/core-cpi-rises-federal-reserve-hikes-rates-nvidia-cuts-huang-pay-to-just-1-144104538.html?.tsrc=rss",
+   "title": "Core CPI rises, Federal Reserve hikes rates, Nvidia cuts Huang pay to just $1",
+   "summary": "The 8:30 hosts, Julie Hyman, Pras Submaranian, and Jake Conley, discuss the biggest headlines of the trading day, including consumer prices falling 0.1% month-over-month and rising 3.7% year-over-year in November, according to the latest…",
+   "link": "https://finance.yahoo.com/video/core-cpi-rises-federal-reserve-hikes-rates-nvidia-cuts-huang-pay-to-just-1-144104538.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:41:04.000Z"
+  },
+  {
+   "id": "https://247wallst.com/investing/etf/2026/12/10/tsly-pays-weekly-and-tsll-doubles-teslas-daily-moves-each-hides-a-catch/?.tsrc=rss",
+   "title": "TSLY Pays Weekly and TSLL Doubles Tesla’s Daily Moves. Each Hides a Catch.",
+   "summary": "Tesla's December slide put two popular funds through a live stress test, and neither passed cleanly. One pays investors every week while the other doubles every daily move, yet retirees who lean on either may be surprised by what quietly…",
+   "link": "https://247wallst.com/investing/etf/2026/12/10/tsly-pays-weekly-and-tsll-doubles-teslas-daily-moves-each-hides-a-catch/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:38:25.000Z"
+  },
+  {
+   "id": "https://247wallst.com/investing/2026/12/10/nvidias-10-q-shows-up-to-9-5-billion-of-guarantees-for-its-ai-cloud-partners/?.tsrc=rss",
+   "title": "Nvidia’s 10-Q Shows Up to $9.5 Billion of Guarantees for Its AI Cloud Partners",
+   "summary": "Nvidia's long-delayed filing finally itemizes the safety nets it has stretched under its AI cloud customers, and one Ohio campus dominates the list. Buried in the fine print is a single sentence that could change the risk picture overnight.",
+   "link": "https://247wallst.com/investing/2026/12/10/nvidias-10-q-shows-up-to-9-5-billion-of-guarantees-for-its-ai-cloud-partners/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:37:10.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/markets/stocks/articles/broadcom-adobe-earnings-reveal-striking-143408673.html?.tsrc=rss",
+   "title": "Broadcom and Adobe earnings reveal a striking divide in the AI trade",
+   "summary": "Technology stocks trade mixed as investors assess quarterly results, growth forecasts and AI infrastructure spending concerns.",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-adobe-earnings-reveal-striking-143408673.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:34:08.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/markets/stocks/articles/nvidia-ceo-jensen-huang-gives-143400626.html?.tsrc=rss",
+   "title": "Nvidia CEO Jensen Huang gives up $189 million and takes a $1 salary",
+   "summary": "The chipmaker's delayed quarterly filing reveals executive compensation changes and ongoing regulatory investigations.",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-ceo-jensen-huang-gives-143400626.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:34:00.000Z"
+  },
+  {
+   "id": "https://www.proactiveinvestors.com/companies/news/1103333/nvidia-ceo-huang-to-take-1-salary-after-forfeiting-189-million-in-stock-1103333.html?.tsrc=rss",
+   "title": "NVIDIA CEO Huang to take $1 salary after forfeiting $189 million in stock",
+   "summary": "Nvidia Corp (NASDAQ:NVDA, XETRA:NVD) CEO Jensen Huang will draw a base salary of $1 through the end of fiscal 2028 after being reinstated. He forfeited unvested equity awards valued at about $189 million when he briefly resigned last…",
+   "link": "https://www.proactiveinvestors.com/companies/news/1103333/nvidia-ceo-huang-to-take-1-salary-after-forfeiting-189-million-in-stock-1103333.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:32:00.000Z"
+  },
+  {
+   "id": "https://247wallst.com/investing/2026/12/10/billionaire-david-shaws-d-e-shaw-reported-a-209-billion-13f-portfolio-down-less-than-1-from-the-prior-quarter/?.tsrc=rss",
+   "title": "Billionaire David Shaw’s D.E. Shaw Reported a $209 Billion 13F Portfolio, Down Less Than 1% From the Prior Quarter",
+   "summary": "D.E. Shaw's portfolio barely moved on paper, but underneath, the quant giant doubled down on one chipmaker, trimmed two tech titans, and dropped a hot private bet. Here is why that headline number hides the real story.",
+   "link": "https://247wallst.com/investing/2026/12/10/billionaire-david-shaws-d-e-shaw-reported-a-209-billion-13f-portfolio-down-less-than-1-from-the-prior-quarter/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:31:58.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/video/nscale-pauses-west-virginia-data-center-awaiting-nvidia-credit-backstop-142945933.html?.tsrc=rss",
+   "title": "Nscale pauses West Virginia data center, awaiting Nvidia credit backstop",
+   "summary": "The 8:30 hosts, Julie Hyman, Pras Subramanian, and Jake Conley, discuss Neocloud company Nscale pausing construction of a West Virginia data center meant to support Anthropic (ANT) as financing has not been fully secured and a credit…",
+   "link": "https://finance.yahoo.com/video/nscale-pauses-west-virginia-data-center-awaiting-nvidia-credit-backstop-142945933.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:29:45.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-makes-10-8-142844407.html?.tsrc=rss",
+   "title": "Cathie Wood makes a $10.8 million bet on AMD as she trims Nvidia",
+   "summary": "ARK Invest increases its exposure to AMD, Rocket Lab and Tesla while reducing holdings in Nvidia and other technology companies.",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-makes-10-8-142844407.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:28:44.000Z"
+  },
+  {
+   "id": "https://www.tikr.com/blog/nvidia-stock-jensen-huang-dan-ives-scott-galloway?ref=yahoofinance&tlnk=yf-261210-3rg95732&.tsrc=rss",
+   "title": "Dan Ives: “A Damaged Jensen Is Better Than No Jensen.” Scott Galloway Says the Opposite. Who’s Right?",
+   "summary": "Key TakeawaysNVIDIA (NVDA:NASDAQ) trades at 9x forward earnings and AMD at 30x as Jensen Huang heads into a House Intelligence Committee hearing on Thursday. Dan Ives says a damaged Huang beats no Huang.",
+   "link": "https://www.tikr.com/blog/nvidia-stock-jensen-huang-dan-ives-scott-galloway?ref=yahoofinance&tlnk=yf-261210-3rg95732&.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:25:47.000Z"
+  },
+  {
+   "id": "https://247wallst.com/investing/2026/12/10/jensen-huangs-111-billion-payday/?.tsrc=rss",
+   "title": "Jensen Huang’s $111 Billion Payday",
+   "summary": "Nvidia's board just docked its CEO's pay to a single dollar, yet the punishment barely scratches his fortune. With his reputation, marriage, and job all in jeopardy, Huang faces a harder question about what he will actually protect.",
+   "link": "https://247wallst.com/investing/2026/12/10/jensen-huangs-111-billion-payday/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:25:27.000Z"
+  },
+  {
+   "id": "https://www.benzinga.com/markets/prediction-markets/26/12/64030201/nvidia-software-moat-amazon-ai-chips?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss",
+   "title": "Nvidia’s Software Moat Is Eroding, Says AWS CEO, as Amazon’s Chips Beat Blackwell on Cost Efficiency",
+   "summary": "Amazon Web Services CEO Matt Garman says switching from Nvidia (NASDAQ:NVDA) to rival AI chips is becoming much easier, potentially threatening Nvidia’s ability to charge premium prices. Garman said Wednesday on the Big Technology Podcast…",
+   "link": "https://www.benzinga.com/markets/prediction-markets/26/12/64030201/nvidia-software-moat-amazon-ai-chips?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:22:42.000Z"
+  },
+  {
+   "id": "https://www.fool.com/investing/2026/12/10/2-brilliant-stocks-to-buy-now-and-hold-forever/?.tsrc=rss",
+   "title": "2 Brilliant Stocks to Buy Now and Hold Forever",
+   "summary": "When money gets tight, Americans fix the house and the car they already own, and I think the two retailers they trust most for those repairs belong in a forever portfolio.",
+   "link": "https://www.fool.com/investing/2026/12/10/2-brilliant-stocks-to-buy-now-and-hold-forever/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:21:01.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/m/acc81965-3476-3484-a1b4-e664530cb227/cpi-keeps-the-fed-and-s%26p-500.html?.tsrc=rss",
+   "title": "CPI Keeps The Fed And S&P 500 On Collision Course (Live Coverage)",
+   "summary": "Core prices are expected to show more mild growth.",
+   "link": "https://finance.yahoo.com/m/acc81965-3476-3484-a1b4-e664530cb227/cpi-keeps-the-fed-and-s%26p-500.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-10T14:17:37.000Z"
+  },
+  {
+   "id": "https://inbusiness.kz/kz/last/petropavlda-zejnetker-internet-alayaktarga-aldanyp-21-mln-tengesinen-ajyryldy",
+   "title": "Петропавлда зейнеткер интернет алаяқтарға алданып, 21 млн теңгесінен айырылды",
+   "summary": "Петропавл қаласының 69 жастағы тұрғыны интернет алаяқтардың арбауына түсіп, 21 млн теңгеден астам шығынға ұшырады, деп жазады inbusiness.kz сайты.",
+   "link": "https://inbusiness.kz/kz/last/petropavlda-zejnetker-internet-alayaktarga-aldanyp-21-mln-tengesinen-ajyryldy",
+   "source": "inbusiness.kz",
+   "lang": "kk",
+   "topic": "fraud",
+   "date": "2026-12-10T14:04:00.000Z"
+  },
+  {
+   "id": "https://lsm.kz/sp-global-ratings-sokhranilo-dolgosrochnyi-kreditnyi-reiting-banka-freedom-na-urovne-bb",
+   "title": "S&P Global Ratings сохранило долгосрочный кредитный рейтинг Банка Freedom на уровне «BB-»",
+   "summary": "<p>Международное рейтинговое агентство S&P Global Ratings сохранило долгосрочный кредитный рейтинг Банка Freedom на уровне «BB-», краткосрочный – на уровне «B».</p>",
+   "link": "https://lsm.kz/sp-global-ratings-sokhranilo-dolgosrochnyi-kreditnyi-reiting-banka-freedom-na-urovne-bb",
+   "source": "LS",
+   "lang": "ru",
+   "topic": "invest",
+   "date": "2026-12-10T13:30:00.000Z"
+  },
+  {
+   "id": "https://sputnik.kz/20261210/petropavlda-zeynetker-ush-bolmeli-pateri-men-depozittegi-zhinagynan-ayyryldy-69251580.html",
+   "title": "Петропавлда зейнеткер үш бөлмелі пәтері мен депозиттегі жинағынан айырылды",
+   "summary": "Полицейлер 3,5 млн теңге көлеміндегі аударымдардың бірін дер кезінде бұғаттап үлгерген",
+   "link": "https://sputnik.kz/20261210/petropavlda-zeynetker-ush-bolmeli-pateri-men-depozittegi-zhinagynan-ayyryldy-69251580.html",
+   "source": "Sputnik Қазақстан",
+   "lang": "kk",
+   "topic": "invest",
+   "date": "2026-12-10T13:02:48.000Z"
+  },
+  {
+   "id": "https://inbusiness.kz/kz/news/s-p-global-ratings-freedom-bankinin-uzak-merzimdi-kredittik-rejtingin-bb-dengejinde-saktap-kaldy",
+   "title": "S&P Global Ratings Freedom Банкінің ұзақ мерзімді кредиттік рейтингін «BB-» деңгейінде сақтап қалды",
+   "summary": "Халықаралық S&P Global Ratings агенттігі Freedom Банкінің ұзақ мерзімді кредиттік рейтингін «BB-» деңгейінде, қысқа мерзімді рейтингін «B» деңгейінде сақтап қалды.",
+   "link": "https://inbusiness.kz/kz/news/s-p-global-ratings-freedom-bankinin-uzak-merzimdi-kredittik-rejtingin-bb-dengejinde-saktap-kaldy",
+   "source": "inbusiness.kz",
+   "lang": "kk",
+   "topic": "invest",
+   "date": "2026-12-10T13:01:00.000Z"
+  },
+  {
+   "id": "https://inbusiness.kz/ru/news/s-p-global-ratings-sohranilo-dolgosrochnyj-kreditnyj-rejting-banka-freedom-na-urovne-bb",
+   "title": "S&P Global Ratings сохранило долгосрочный кредитный рейтинг Банка Freedom на уровне «BB-»",
+   "summary": "Как судебный иск SEC повлиял на прогнозы S&P по рейтингам Freedom Holding Corp.",
+   "link": "https://inbusiness.kz/ru/news/s-p-global-ratings-sohranilo-dolgosrochnyj-kreditnyj-rejting-banka-freedom-na-urovne-bb",
+   "source": "inbusiness.kz",
+   "lang": "ru",
+   "topic": "invest",
+   "date": "2026-12-10T13:00:00.000Z"
+  },
+  {
+   "id": "https://lsm.kz/sp-podtverdilo-kreditnye-reitingi-freedom-holding",
+   "title": "S&P подтвердило кредитные рейтинги Freedom Holding",
+   "summary": "<p>Агентство S&amp;P подтвердило долгосрочные и краткосрочные кредитные рейтинги Freedom Holding Corp на уровне \"BB-/B\", передает LS.&nbsp;Прогноз по рейтингам Freedom Holding изменен с \"Позитивного\" на \"Негативный\" в связи с иском SEC в…",
+   "link": "https://lsm.kz/sp-podtverdilo-kreditnye-reitingi-freedom-holding",
+   "source": "LS",
+   "lang": "ru",
+   "topic": "invest",
+   "date": "2026-12-10T12:41:25.000Z"
+  },
+  {
+   "id": "https://inbusiness.kz/ru/last/zhitelnice-kosshy-vernuli-1-2-mln-tenge-posle-obmana-lzheinvestorami",
+   "title": "Жительнице Косшы вернули 1,2 млн тенге после обмана лжеинвесторами",
+   "summary": "Злоумышленники предложили женщине заработать на Шанхайской фондовой бирже",
+   "link": "https://inbusiness.kz/ru/last/zhitelnice-kosshy-vernuli-1-2-mln-tenge-posle-obmana-lzheinvestorami",
+   "source": "inbusiness.kz",
+   "lang": "ru",
+   "topic": "fraud",
+   "date": "2026-12-10T12:23:00.000Z"
+  },
+  {
+   "id": "https://lsm.kz/kazakstandyktardyn-kaltasyna-infliatsiia-salmak-saldy",
+   "title": "Қазақстандықтардың қалтасына инфляция салмақ салды",
+   "summary": "<p>Қазақстандықтардың табысы инфляцияға төтеп бере алмай отыр, деп хабарлайды LS.2026 жылдың үшінші тоқсанында қазақстандықтардың орташа айлық жалақысы 463,8 мың теңгені құрады. Атаулы көрсеткіш бір жылда 8%- ға өскенімен, инфляцияны…",
+   "link": "https://lsm.kz/kazakstandyktardyn-kaltasyna-infliatsiia-salmak-saldy",
+   "source": "LS",
+   "lang": "ru",
+   "topic": "invest",
+   "date": "2026-12-10T11:00:00.000Z"
+  },
+  {
+   "id": "https://kaz.tengrinews.kz/crime/kyitaylyik-kompaniyalarga-ruksat-kodtaryin-satkan-gruziya-385938/",
+   "title": "Қытайлық компанияларға рұқсат кодтарын сатқан: Грузия Қазақстанға алаяқтық жасады деген күдіктіні қайтарды",
+   "summary": "Грузиядан Қазақстанға аса ірі мөлшерде топ болып алаяқтық жасады деген күдікті экстрадицияланды. Келтірілген шығын көлемі 800 миллион теңгеден",
+   "link": "https://kaz.tengrinews.kz/crime/kyitaylyik-kompaniyalarga-ruksat-kodtaryin-satkan-gruziya-385938/",
+   "source": "Tengrinews",
+   "lang": "kk",
+   "topic": "fraud",
+   "date": "2026-12-10T08:16:56.000Z"
+  },
+  {
+   "id": "https://sputnik.kz/20261210/memleketke-800-mln-tengeden-astam-zalal-keltirgen-kudikti-gruziyadan-ekstraditsiyalandy-69242750.html",
+   "title": "Аса ірі мөлшерде топтық алаяқтық жасаған күдікті Грузиядан экстрадицияланды",
+   "summary": "Алаяқтық әрекеттердің нәтижесінде \"KTZ Express\" АҚ-на 800 миллион теңгеден астам сомаға залал келтірілген",
+   "link": "https://sputnik.kz/20261210/memleketke-800-mln-tengeden-astam-zalal-keltirgen-kudikti-gruziyadan-ekstraditsiyalandy-69242750.html",
+   "source": "Sputnik Қазақстан",
+   "lang": "kk",
+   "topic": "fraud",
+   "date": "2026-12-10T08:12:00.000Z"
+  },
+  {
+   "id": "https://tengrinews.kz/crime/prodavali-razresheniya-kitayskim-kompaniyam-gruziya-vyidala-614997/",
+   "title": "Продавали разрешения китайским компаниям: Грузия выдала Казахстану подозреваемого в мошенничестве",
+   "summary": "Из Грузии в Казахстан экстрадировали подозреваемого в групповом мошенничестве в особо крупном размере. Причинённый ущерб превышает 800 миллионов",
+   "link": "https://tengrinews.kz/crime/prodavali-razresheniya-kitayskim-kompaniyam-gruziya-vyidala-614997/",
+   "source": "Tengrinews",
+   "lang": "ru",
+   "topic": "fraud",
+   "date": "2026-12-10T07:55:59.000Z"
+  },
+  {
+   "id": "https://lsm.kz/obmennikam-dobaviat-raboty",
+   "title": "Нацбанк меняет правила для обменников: что ждет клиентов",
+   "summary": "<p>Нацбанк обновляет правила работы обменных пунктов, передает LS.Главный банк предлагает перенести начало работы обменных пунктов с 9:00 на 8:00 и увеличить срок хранения видеозаписей их деятельности с 90 до 180 календарных…",
+   "link": "https://lsm.kz/obmennikam-dobaviat-raboty",
+   "source": "LS",
+   "lang": "ru",
+   "topic": "invest",
+   "date": "2026-12-10T07:40:07.000Z"
+  },
+  {
+   "id": "https://lsm.kz/tenge-sdaet-pozitsii-kakim-mozhet-byt-kurs-k-novomu-godu",
+   "title": "Теңге сдает позиции: насколько сильно ослабнет нацвалюта к Новому году",
+   "summary": "<p>Теңге может ослабнуть до 490 за $1 не исключил в беседе с корреспондентом LS аналитик \"Финама\" Александр Потавин.Он отмечает, что за последние три сессии пара USD/KZT выросла на 2,8%. Накануне максимум курса достиг 470 теңге за $1.…",
+   "link": "https://lsm.kz/tenge-sdaet-pozitsii-kakim-mozhet-byt-kurs-k-novomu-godu",
+   "source": "LS",
+   "lang": "ru",
+   "topic": "invest",
+   "date": "2026-12-10T06:00:00.000Z"
+  },
+  {
+   "id": "https://inbusiness.kz/kz/news/whatsapp-alayaktardy-ashkerelejtin-funkciyany-iske-kosady",
+   "title": "WhatsApp алаяқтарды әшкерелейтін функцияны іске қосады",
+   "summary": "Енді күдікті чаттар бұғатталады.",
+   "link": "https://inbusiness.kz/kz/news/whatsapp-alayaktardy-ashkerelejtin-funkciyany-iske-kosady",
+   "source": "inbusiness.kz",
+   "lang": "kk",
+   "topic": "fraud",
+   "date": "2026-12-10T05:35:00.000Z"
+  },
+  {
+   "id": "https://sputnik.kz/20261210/qazaqstanda-zhyldyq-inflyatsiya-13-ay-boyy-bayaulady---ulttyq-bank-69235920.html",
+   "title": "Қазақстанда жылдық инфляция 13 ай бойы баяулады - Ұлттық банк",
+   "summary": "Банк аналитиктерінің айтуынша, азық-түлік бағасының жылдық өсуі қатарынан 11 ай бойы баяулады",
+   "link": "https://sputnik.kz/20261210/qazaqstanda-zhyldyq-inflyatsiya-13-ay-boyy-bayaulady---ulttyq-bank-69235920.html",
+   "source": "Sputnik Қазақстан",
+   "lang": "kk",
+   "topic": "invest",
+   "date": "2026-12-10T04:45:00.000Z"
+  },
+  {
+   "id": "https://ru.sputnik.kz/20261210/13-mesyatsev-zamedlyalas-inflyatsiya-v-kazakhstane--69232345.html",
+   "title": "13 месяцев замедлялась годовая инфляция в Казахстане - Нацбанк",
+   "summary": "Годовой рост цен на продовольственные товары замедляется 11-й месяц подряд, сообщили аналитики банка",
+   "link": "https://ru.sputnik.kz/20261210/13-mesyatsev-zamedlyalas-inflyatsiya-v-kazakhstane--69232345.html",
+   "source": "Sputnik Казахстан",
+   "lang": "ru",
+   "topic": "invest",
+   "date": "2026-12-10T02:56:25.000Z"
+  },
   {
    "id": "https://finance.yahoo.com/video/how-bitcoin-developers-are-upgrading-their-quantum-security-plans-175707674.html?.tsrc=rss",
    "title": "How bitcoin developers are upgrading their quantum-security plans",
