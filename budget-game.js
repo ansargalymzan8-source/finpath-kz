@@ -1,4 +1,4 @@
-// «Бір ай өмір» — бюджет ойыны. Мәтіндер осы файлдың ішінде үш тілде берілген,
+// «Бір ай өмір»: бюджет ойыны. Мәтіндер осы файлдың ішінде үш тілде берілген,
 // сондықтан ойын түбірі data-i18n арқылы жалпы аудармадан шығарылған.
 (() => {
   'use strict';
@@ -118,7 +118,7 @@
     {
       id: 'pupil', icon: 'backpack', scale: 0.2, step: 500, income: 30000,
       name: L('Мектеп оқушысы', 'Школьник', 'School student'),
-      about: L('Ата-анаң ай сайын қалта ақша береді. Тамақ үйде, бірақ мектепте тамақтану, жол мен байланыс — өзіңнен.', 'Родители дают карманные деньги на месяц. Дома кормят, но обеды в школе, проезд и связь — на тебе.', 'Your parents give you monthly pocket money. Meals at home are covered, but school lunches, transport and phone are on you.'),
+      about: L('Ата-анаң ай сайын қалта ақша береді. Тамақ үйде, бірақ мектепте тамақтану, жол мен байланыс: өзіңнен.', 'Родители дают карманные деньги на месяц. Дома кормят, но обеды в школе, проезд и связь: на тебе.', 'Your parents give you monthly pocket money. Meals at home are covered, but school lunches, transport and phone are on you.'),
       incomeNote: L('қалта ақша', 'карманные деньги', 'pocket money'),
       fixed: { housing: 0 }, min: { food: 9000, transport: 3000, phone: 2500 }
     },
@@ -172,7 +172,7 @@
       text: L('Сүйікті дүкенде «тек бүгін» деген жеңілдік басталды.', 'В любимом магазине началась распродажа «только сегодня».', 'Your favourite shop has a "today only" sale.'),
       choices: [
         { label: L('Бірден сатып алу', 'Сразу купить', 'Buy them now'), cost: 35000, from: 'fun', mood: 12, smart: false, impulse: true,
-          note: L('Жоспарда болмаған сатып алу. Жеңілдік — ақшаны үнемдеу емес, жұмсау.', 'Незапланированная покупка. Скидка — это не экономия, а трата.', 'An unplanned purchase. A discount is still spending, not saving.') },
+          note: L('Жоспарда болмаған сатып алу. Жеңілдік: ақшаны үнемдеу емес, жұмсау.', 'Незапланированная покупка. Скидка: это не экономия, а трата.', 'An unplanned purchase. A discount is still spending, not saving.') },
         { label: L('Тізімге жазып, келесі айға жоспарлау', 'Записать и запланировать на следующий месяц', 'Write it down and plan it for next month'), cost: 0, from: 'fun', mood: -3, smart: true,
           note: L('48 сағат ережесі импульсивті сатып алудан қорғайды.', 'Правило 48 часов защищает от импульсивных покупок.', 'The 48-hour rule protects you from impulse buys.') }
       ]
@@ -205,7 +205,7 @@
       text: L('Демалыс күндері бір шағын жұмыс ұсынылды: біреуге сабақ түсіндіру немесе шағын тапсырыс.', 'На выходных предложили небольшую работу: помочь с уроками или выполнить заказ.', 'Someone offers a small weekend job: tutoring or a quick gig.'),
       choices: [
         { label: L('Келісу', 'Согласиться', 'Take the job'), gain: 25000, to: 'cash', mood: -5, smart: true,
-          note: L('Қосымша табыс — бюджетті кеңейтудің ең сенімді жолы.', 'Дополнительный доход — самый надёжный способ расширить бюджет.', 'Extra income is the most reliable way to grow a budget.') },
+          note: L('Қосымша табыс: бюджетті кеңейтудің ең сенімді жолы.', 'Дополнительный доход: самый надёжный способ расширить бюджет.', 'Extra income is the most reliable way to grow a budget.') },
         { label: L('Демалуды таңдау', 'Выбрать отдых', 'Rest instead'), gain: 0, to: 'cash', mood: 6, smart: null,
           note: L('Демалыс та керек: шаршап қалмау маңызды.', 'Отдых тоже нужен: важно не выгореть.', 'Rest matters too: burnout is real.') }
       ]
@@ -216,7 +216,7 @@
       text: L('Автобус кетіп қалды, сабаққа немесе жұмысқа кешігесің.', 'Автобус ушёл, ты опаздываешь на учёбу или работу.', 'You missed the bus and will be late.'),
       choices: [
         { label: L('Такси шақыру', 'Вызвать такси', 'Call a taxi'), cost: 4000, from: 'transport', mood: 2, smart: null,
-          note: L('Жол конвертінен тыс шығын. Бір рет болса — қалыпты.', 'Расход сверх конверта на проезд. Один раз — нормально.', 'An extra transport cost. Fine once in a while.') },
+          note: L('Жол конвертінен тыс шығын. Бір рет болса: қалыпты.', 'Расход сверх конверта на проезд. Один раз: нормально.', 'An extra transport cost. Fine once in a while.') },
         { label: L('Келесі автобусты күту', 'Подождать следующий автобус', 'Wait for the next bus'), cost: 0, from: 'transport', mood: -6, smart: null,
           note: L('Ақша үнемделді, бірақ кешігу салдары болуы мүмкін.', 'Деньги сэкономлены, но опоздание может иметь последствия.', 'You saved money, but being late can have consequences.') }
       ]
@@ -229,7 +229,7 @@
         { label: L('Несие алу', 'Взять займ', 'Take the loan'), gain: 50000, to: 'cash', debt: 60000, mood: 5, smart: false, loan: true,
           note: L('Онлайн-несие тез беріледі, бірақ мерзімі өтсе өсімпұл қосылады. Енді қайтару керек сома өсіп кетті.', 'Онлайн-займ выдают быстро, но при просрочке начисляются пени. Сумма к возврату выросла.', 'Online loans are fast, but late fees pile up. You now owe more than you received.') },
         { label: L('Жарнаманы елемеу', 'Проигнорировать рекламу', 'Ignore the ad'), gain: 0, to: 'cash', mood: 0, smart: true,
-          note: L('Дұрыс. Қажеттілік болмаса, қарыз алмау — ең арзан шешім.', 'Верно. Если нет необходимости, не брать в долг — самое дешёвое решение.', 'Right. Not borrowing when you do not need to is the cheapest choice.') }
+          note: L('Дұрыс. Қажеттілік болмаса, қарыз алмау: ең арзан шешім.', 'Верно. Если нет необходимости, не брать в долг: самое дешёвое решение.', 'Right. Not borrowing when you do not need to is the cheapest choice.') }
       ]
     },
     {
@@ -240,7 +240,7 @@
         { label: L('Қарызға беру', 'Одолжить', 'Lend it'), cost: 25000, from: 'fun', mood: 4, smart: null,
           note: L('Қайтпаса да ренжімейтін соманы ғана қарызға бер.', 'Одалживай только ту сумму, которую не жалко потерять.', 'Only lend what you could afford never to get back.') },
         { label: L('Сыпайы түрде бас тарту', 'Вежливо отказать', 'Politely say no'), cost: 0, from: 'fun', mood: -4, smart: true,
-          note: L('«Жоқ» деу де қаржылық дағды.', 'Уметь сказать «нет» — тоже финансовый навык.', 'Saying no is a financial skill too.') }
+          note: L('«Жоқ» деу де қаржылық дағды.', 'Уметь сказать «нет»: тоже финансовый навык.', 'Saying no is a financial skill too.') }
       ]
     },
     {
@@ -249,7 +249,7 @@
       text: L('Әжең қонаққа келіп: «Өзіңе бірдеңе ал» деп ақша берді.', 'Бабушка пришла в гости и дала денег: «Купи себе что-нибудь».', 'Grandma visits and gives you money: "Buy yourself something."'),
       choices: [
         { label: L('Жинаққа салу', 'Отложить в накопления', 'Put it into savings'), gain: 10000, to: 'savings', mood: 3, smart: true,
-          note: L('Күтпеген табыстың бір бөлігін жинаққа салу — жақсы әдет.', 'Откладывать часть неожиданного дохода — хорошая привычка.', 'Saving unexpected income is a great habit.') },
+          note: L('Күтпеген табыстың бір бөлігін жинаққа салу: жақсы әдет.', 'Откладывать часть неожиданного дохода: хорошая привычка.', 'Saving unexpected income is a great habit.') },
         { label: L('Бірден ойын-сауыққа жұмсау', 'Сразу потратить на развлечения', 'Spend it on fun right away'), gain: 10000, to: 'fun', mood: 8, smart: null,
           note: L('Қуаныш бар, бірақ ақша тез таусылды.', 'Радость есть, но деньги быстро закончились.', 'Fun, but the money is gone quickly.') }
       ]
@@ -271,7 +271,7 @@
       text: L('Сабақтан кейін бәрі фастфудқа барғысы келеді.', 'После занятий все хотят пойти в фастфуд.', 'After class everyone wants fast food.'),
       choices: [
         { label: L('Бару', 'Пойти', 'Go'), cost: 7000, from: 'fun', mood: 8, smart: null,
-          note: L('Жоспарлы ойын-сауық — қалыпты шығын.', 'Запланированные развлечения — нормальная трата.', 'Planned fun is a normal expense.') },
+          note: L('Жоспарлы ойын-сауық: қалыпты шығын.', 'Запланированные развлечения: нормальная трата.', 'Planned fun is a normal expense.') },
         { label: L('Достарды үйге шақырып, өзім тамақ дайындау', 'Позвать друзей домой и приготовить самому', 'Invite them over and cook'), cost: 2500, from: 'food', mood: 7, smart: true,
           note: L('Көңілді әрі үнемді.', 'Весело и экономно.', 'Fun and frugal.') },
         { label: L('Бармау', 'Не идти', 'Stay home'), cost: 0, from: 'fun', mood: -6, smart: null,
@@ -293,7 +293,7 @@
       text: L('Сенбіде бүкіл сынып музейге және табиғатқа барады.', 'В субботу весь класс едет в музей и на природу.', 'On Saturday the whole class is going to a museum and the countryside.'),
       choices: [
         { label: L('Бару', 'Поехать', 'Go'), cost: 30000, from: 'fun', mood: 10, smart: null,
-          note: L('Тәжірибе мен естелік — ақшаны жақсы жұмсау.', 'Впечатления и воспоминания — хорошая трата денег.', 'Experiences are a good use of money.') },
+          note: L('Тәжірибе мен естелік: ақшаны жақсы жұмсау.', 'Впечатления и воспоминания: хорошая трата денег.', 'Experiences are a good use of money.') },
         { label: L('Бармау', 'Не ехать', 'Skip it'), cost: 0, from: 'fun', mood: -8, smart: null,
           note: L('Ақша қалды, бірақ сынып онсыз кетті.', 'Деньги остались, но класс уехал без тебя.', 'The money stayed, but the class went without you.') }
       ]
@@ -304,7 +304,7 @@
       text: L('Сүйікті ойыныңда шектеулі уақытқа ғана сатылатын скин пайда болды.', 'В любимой игре появился скин, который продаётся ограниченное время.', 'Your favourite game has a limited-time skin.'),
       choices: [
         { label: L('Сатып алу', 'Купить', 'Buy it'), cost: 25000, from: 'fun', mood: 6, smart: false, impulse: true,
-          note: L('«Шектеулі уақыт» — сатушылардың асықтыратын тәсілі.', '«Ограниченное время» — приём, чтобы заставить спешить.', '"Limited time" is a trick to rush you.') },
+          note: L('«Шектеулі уақыт»: сатушылардың асықтыратын тәсілі.', '«Ограниченное время»: приём, чтобы заставить спешить.', '"Limited time" is a trick to rush you.') },
         { label: L('Сатып алмау', 'Не покупать', 'Skip it'), cost: 0, from: 'fun', mood: -3, smart: true,
           note: L('Бір аптадан кейін бұл скин есіңнен де шығып кетеді.', 'Через неделю ты о нём и не вспомнишь.', "In a week you won't even remember it.") }
       ]
@@ -315,7 +315,7 @@
       text: L('Ағылшын тілі немесе бағдарламалау курсына жарты бағамен жазылуға болады.', 'Можно записаться на курс английского или программирования за полцены.', 'You can join an English or coding course at half price.'),
       choices: [
         { label: L('Курсқа жазылу', 'Записаться на курс', 'Sign up'), cost: 10000, from: 'fun', mood: 4, smart: true,
-          note: L('Білімге салынған ақша — өзіңе жасалған инвестиция.', 'Деньги на обучение — инвестиция в себя.', 'Spending on learning is investing in yourself.') },
+          note: L('Білімге салынған ақша: өзіңе жасалған инвестиция.', 'Деньги на обучение: инвестиция в себя.', 'Spending on learning is investing in yourself.') },
         { label: L('Кейінге қалдыру', 'Отложить', 'Maybe later'), cost: 0, from: 'fun', mood: 0, smart: null,
           note: L('Жақсы мүмкіндіктер қайта шығады, бірақ уақыт та қымбат.', 'Хорошие возможности появляются снова, но время тоже ценно.', 'Good chances come back, but time is valuable too.') }
       ]
@@ -837,15 +837,15 @@
     const role = roleOf();
     const month = state.month;
     const list = [];
-    if (month.flags.scam) list.push(L('Банк, полиция немесе «ұтыс» ұйымдастырушылары ешқашан SMS-код сұрамайды. Күмән болса — қоңырауды үзіп, банктің ресми нөміріне өзің хабарлас.', 'Банк, полиция или «организаторы розыгрыша» никогда не просят SMS-код. Сомневаешься — положи трубку и сам позвони в банк по официальному номеру.', 'Banks, police and "prize draws" never ask for SMS codes. If in doubt, hang up and call your bank on its official number.'));
+    if (month.flags.scam) list.push(L('Банк, полиция немесе «ұтыс» ұйымдастырушылары ешқашан SMS-код сұрамайды. Күмән болса: қоңырауды үзіп, банктің ресми нөміріне өзің хабарлас.', 'Банк, полиция или «организаторы розыгрыша» никогда не просят SMS-код. Сомневаешься: положи трубку и сам позвони в банк по официальному номеру.', 'Banks, police and "prize draws" never ask for SMS codes. If in doubt, hang up and call your bank on its official number.'));
     if (month.debt > 0) list.push(L(`Ай соңында ${money(month.debt)} қарыз қалды. Қарыз келесі айдың табысын алдын ала жейді, ал кешіктірілсе өсімпұл қосылады.`, `В конце месяца остался долг ${money(month.debt)}. Долг заранее съедает доход следующего месяца, а при просрочке растёт из-за пеней.`, `You ended the month owing ${money(month.debt)}. Debt eats next month's income in advance and grows with late fees.`));
-    if (state.alloc.reserve < role.income * 0.05 && month.fromSavingsOrDebt > 0) list.push(L('Күтпеген шығындар жинақтан немесе қарыздан төленді. Табыстың 5–10%-ын резервке қалдырсаң, жинағың сақталады.', 'Непредвиденные расходы оплачивались из накоплений или в долг. Оставляй 5–10% дохода в резерве — и накопления останутся целы.', 'Surprise costs came out of savings or debt. Keep 5–10% of income as a reserve to protect your savings.'));
+    if (state.alloc.reserve < role.income * 0.05 && month.fromSavingsOrDebt > 0) list.push(L('Күтпеген шығындар жинақтан немесе қарыздан төленді. Табыстың 5–10%-ын резервке қалдырсаң, жинағың сақталады.', 'Непредвиденные расходы оплачивались из накоплений или в долг. Оставляй 5–10% дохода в резерве: и накопления останутся целы.', 'Surprise costs came out of savings or debt. Keep 5–10% of income as a reserve to protect your savings.'));
     if (state.alloc.savings < role.income * 0.1) list.push(L('«Алдымен өзіңе төле»: табыс түскен күні оның 10–20%-ын бірден жинаққа сал. Қалғанын сосын бөл.', '«Сначала заплати себе»: в день получения дохода сразу откладывай 10–20%, а остальное распределяй потом.', '"Pay yourself first": move 10–20% into savings the day you get paid, then budget the rest.'));
     if (month.flags.shortfall) list.push(L('Тамақ пен жолға нақты керек сомадан аз бөлдің, сондықтан ақша басқа конверттерден алынды. Негізгі шығындарды шынайы бағамен жоспарла.', 'На еду и проезд выделено меньше, чем нужно, поэтому деньги брались из других конвертов. Планируй основные расходы по реальным ценам.', 'You planned less than food and transport really cost, so money came from other envelopes. Budget essentials at real prices.'));
-    if (month.flags.impulse) list.push(L('«Тек бүгін» және «шектеулі уақыт» — асықтыратын тәсілдер. Жоспарда жоқ затты сатып алмас бұрын 48 сағат күт.', '«Только сегодня» и «ограниченное время» — приёмы, чтобы ты поспешил. Подожди 48 часов перед незапланированной покупкой.', '"Today only" and "limited time" are tricks to rush you. Wait 48 hours before an unplanned purchase.'));
+    if (month.flags.impulse) list.push(L('«Тек бүгін» және «шектеулі уақыт»: асықтыратын тәсілдер. Жоспарда жоқ затты сатып алмас бұрын 48 сағат күт.', '«Только сегодня» и «ограниченное время»: приёмы, чтобы ты поспешил. Подожди 48 часов перед незапланированной покупкой.', '"Today only" and "limited time" are tricks to rush you. Wait 48 hours before an unplanned purchase.'));
     if (month.flags.loan) list.push(L('Онлайн-несиенің «0%» деген жарнамасы көбіне бірінші мерзімге ғана қатысты. Несие алмас бұрын жылдық тиімді сыйақы мөлшерлемесін (ЖТСМ) тексер.', 'Реклама «0%» у онлайн-займов обычно касается только первого срока. Перед займом смотри годовую эффективную ставку (ГЭСВ).', 'A "0%" online loan ad usually covers only the first term. Check the annual effective rate before borrowing.'));
     if (month.mood < 40) list.push(L('Тым қатаң үнемдеу де жақсы емес: көңіл-күй түскенде адамдар кейін бір-ақ рет көп жұмсап қояды. Ойын-сауыққа да аз да болса бөл.', 'Слишком жёсткая экономия тоже вредна: когда настроение падает, люди потом срываются на крупные траты. Выделяй немного и на радости.', 'Being too strict backfires: when mood drops, people later splurge. Keep a little for fun.'));
-    if (result.score >= 85) list.push(L('Керемет нәтиже! Келесі қадам — жинақты депозитке салып, күрделі пайызбен өсіру. Академиядағы «Күрделі пайыз» құралын қара.', 'Отличный результат! Следующий шаг — положить накопления на депозит и растить их сложным процентом. Загляни в инструмент «Сложный процент» в академии.', 'Excellent! Next step: put your savings in a deposit and grow them with compound interest. Try the compound interest tool in the academy.'));
+    if (result.score >= 85) list.push(L('Керемет нәтиже! Келесі қадам: жинақты депозитке салып, күрделі пайызбен өсіру. Академиядағы «Күрделі пайыз» құралын қара.', 'Отличный результат! Следующий шаг: положить накопления на депозит и растить их сложным процентом. Загляни в инструмент «Сложный процент» в академии.', 'Excellent! Next step: put your savings in a deposit and grow them with compound interest. Try the compound interest tool in the academy.'));
     if (list.length < 2) list.push(L('Бюджетті әр ай сайын қайта қарап отыр: нақты шығындарды жоспармен салыстырсаң, келесі ай дәлірек болады.', 'Пересматривай бюджет каждый месяц: сравнивай факт с планом, и следующий месяц будет точнее.', 'Review your budget every month: compare actual spending to the plan and next month will be more accurate.'));
     return list.slice(0, 4);
   }

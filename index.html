@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" />
-    <link rel="stylesheet" href="styles.css?v=20261210f" />
+    <link rel="stylesheet" href="styles.css?v=20261210g" />
   </head>
   <body>
     <section class="welcome-screen" id="welcome-screen" aria-label="FinPath KZ кіріспесі">
@@ -34,7 +34,7 @@
           <div class="welcome-copy">
             <span class="welcome-kicker"><i aria-hidden="true"></i> ҚАРЖЫНЫ ТҮСІНУДІҢ ЖАҢА ЖОЛЫ</span>
             <h1>Ақшаңызды <span>мақсатыңызға</span> қарай бағыттаңыз.</h1>
-            <p>FinPath KZ — қаржыны жоспарлауды, инвестиция негіздерін үйренуді және өз сценарийлеріңізді есептеуді бір жерге жинаған оқу платформасы.</p>
+            <p>FinPath KZ: қаржыны жоспарлауды, инвестиция негіздерін үйренуді және өз сценарийлеріңізді есептеуді бір жерге жинаған оқу платформасы.</p>
             <div class="welcome-benefits">
               <span><i aria-hidden="true">✓</i> Қаржы мақсатын жоспарлаңыз</span>
               <span><i aria-hidden="true">✓</i> Портфель мен нарықты зерттеңіз</span>
@@ -58,7 +58,7 @@
                 </svg>
                 <div class="welcome-chart-labels"><span>МАҚСАТ</span><span>БІЛІМ</span><span>ЖОСПАР</span></div>
               </div>
-              <div class="welcome-visual-footer"><span class="welcome-visual-icon">◎</span><span><b>Келесі қадам — сенің таңдауың</b><small>Өз мақсатыңнан баста</small></span><span class="welcome-visual-arrow">↗</span></div>
+              <div class="welcome-visual-footer"><span class="welcome-visual-icon">◎</span><span><b>Келесі қадам: сенің таңдауың</b><small>Өз мақсатыңнан баста</small></span><span class="welcome-visual-arrow">↗</span></div>
             </div>
             <div class="welcome-float welcome-float-top"><span>01</span> Үйрен</div>
             <div class="welcome-float welcome-float-bottom"><span>02</span> Жоспарла</div>
@@ -176,6 +176,7 @@
           <button class="assistant-tab" type="button" data-assistant-tab="news" data-i18n="tab.news">Қаржылық жаңалықтар</button>
           <button class="assistant-tab" type="button" data-assistant-tab="research" data-i18n="tab.research">Активті зерттеу</button>
           <button class="assistant-tab" type="button" data-assistant-tab="broker" data-i18n="tab.broker">Брокерлік шот</button>
+          <button class="assistant-tab" type="button" data-assistant-tab="chat">Сұрақ қою</button>
         </nav>
 
         <section class="page-view dashboard-page active" data-view="home">
@@ -221,7 +222,7 @@
           <section class="dashboard-onboarding" id="dashboard-onboarding" aria-labelledby="dashboard-onboarding-title" hidden>
             <div class="dashboard-onboarding-heading">
               <h2 id="dashboard-onboarding-title">Бірінші нәтижеге дейінгі жол</h2>
-              <p>Бұл — оқу симуляторы: нақты ақша салынбайды және брокерге тапсырыс жіберілмейді.</p>
+              <p>Бұл (оқу симуляторы): нақты ақша салынбайды және брокерге тапсырыс жіберілмейді.</p>
             </div>
             <div class="dashboard-onboarding-steps">
               <article><span>01</span><div><strong>Негізін үйреніңіз</strong><p>Қарапайым сабақтан бастап, инвестиция ұғымдарын түсініңіз.</p><button type="button" data-open-page="academy">Академияны ашу</button></div></article>
@@ -519,6 +520,26 @@
           </footer>
         </section>
 
+        <section class="page-view chat-page" data-view="chat" hidden>
+          <header class="portfolio-hero">
+            <h1>Қаржы туралы сұрақ қойыңыз</h1>
+            <p>Бюджет, банк, несие, салық, алаяқтық немесе инвестиция негіздері туралы сұраңыз. Көмекші ұғымды түсіндіреді, бірақ нақты акция сатып алуға кеңес бермейді.</p>
+          </header>
+          <div class="chat-panel">
+            <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="Көмекшімен әңгіме"></div>
+            <p class="chat-status" id="chat-status" role="status"></p>
+            <form class="chat-form" id="chat-form">
+              <label for="chat-input">Сұрағыңыз</label>
+              <div class="chat-row">
+                <textarea id="chat-input" rows="2" maxlength="1200" placeholder="Мысалы: депозит пен жинақ шотының айырмасы қандай?" required></textarea>
+                <button type="submit" id="chat-send">Жіберу</button>
+              </div>
+            </form>
+            <button type="button" class="chat-clear" id="chat-clear">Әңгімені тазалау</button>
+          </div>
+          <footer class="research-footer">Жауаптарды Claude (Anthropic) жасайды және олар қате болуы мүмкін. Маңызды қаржылық шешімді ересектермен немесе маманмен талқылаңыз. Күніне 30 сұраққа дейін.</footer>
+        </section>
+
         <section class="page-view news-page" data-view="news" hidden>
           <header class="portfolio-hero news-hero">
             <h1 data-i18n="page.news">Нарық жаңалықтары</h1>
@@ -607,7 +628,7 @@
                   <span class="academy-course-kicker">2-БАҒЫТ · ОЙЫН</span>
                   <span class="academy-course-label">ҚАРЖЫЛЫҚ САУАТТЫЛЫҚ НЕГІЗДЕРІ</span>
                   <h2>«Бір ай өмір» ойыны</h2>
-                  <p>Айлық табысыңды бөліп, ай бойғы күтпеген оқиғалардан өт. Ай соңында жинай алдың ба, әлде қарызға кірдің бе — өзің көресің.</p>
+                  <p>Айлық табысыңды бөліп, ай бойғы күтпеген оқиғалардан өт. Ай соңында жинай алдың ба, әлде қарызға кірдің бе: өзің көресің.</p>
                   <div class="academy-course-topics"><span>Бюджет</span><span>Жинақ</span><span>Қарыз</span><span>Қауіпсіздік жастығы</span></div>
                 </div>
                 <div class="academy-course-illustration academy-finance-illustration">
@@ -970,7 +991,7 @@
                 <div><strong>Стандартты ауытқу</strong><span>бастапқы капитал × жылдық құбылмалылық</span></div>
                 <div><strong>Кіріс / құбылмалылық</strong><span>күтілетін жылдық кіріс ÷ жылдық құбылмалылық; классикалық тәуекел/пайда болжамы емес</span></div>
               </div>
-              <p class="analysis-footnote">Тарихи көрсеткіштер болашақты болжамайды. VaR — тарихи күндік өзгерістерге негізделген бағалау, шығынның кепілді шегі емес.</p>
+              <p class="analysis-footnote">Тарихи көрсеткіштер болашақты болжамайды. VaR: тарихи күндік өзгерістерге негізделген бағалау, шығынның кепілді шегі емес.</p>
             </article>
 
             <article class="analysis-card fisher-card">
@@ -1035,19 +1056,19 @@
               <div><span>03</span><strong>Көп қайталау</strong><p>Мыңдаған сценарийдің соңғы балансы салыстырылады.</p></div>
             </div>
             <div class="learning-equation"><span>Айлық модельдің ықшам түрі</span><strong>Келесі баланс = баланс × exp(айлық дрейф + құбылмалылық × кездейсоқ шама) + айлық салым</strong></div>
-            <p class="learning-note">5-процентиль — нәтижелердің шамамен 5%-ы бұдан төмен болған шек; медиана — ортасындағы сценарий; 95-процентиль — нәтижелердің шамамен 95%-ы бұдан төмен болған шек. Бұлар кепілдік немесе нарық болжамы емес.</p>
+            <p class="learning-note">5-процентиль: нәтижелердің шамамен 5%-ы бұдан төмен болған шек; медиана, ортасындағы сценарий; 95-процентиль, нәтижелердің шамамен 95%-ы бұдан төмен болған шек. Бұлар кепілдік немесе нарық болжамы емес.</p>
           </article>
           <article class="learning-card learning-simulator" id="monte-carlo-calculator">
             <div class="learning-card-heading"><div><span class="learning-kicker">ИНТЕРАКТИВТІ МЫСАЛ</span><h2>Өз сценарийіңді модельде</h2></div><span class="learning-icon" aria-hidden="true">↗</span></div>
             <section class="calculator-guide guide-monte-carlo" aria-label="Monte Carlo калькуляторын толтыру нұсқаулығы">
-              <div class="calculator-guide-copy"><span class="learning-kicker">АЛДЫМЕН ТҮСІНІП АЛАЙЫҚ</span><h3>Әр өріске не жазамын?</h3><p>Өз жоспарыңызды енгізіңіз. Бұл — жорамалдарды өзгертіп, нәтижелердің қалай құбылатынын үйренуге арналған модель.</p></div>
+              <div class="calculator-guide-copy"><span class="learning-kicker">АЛДЫМЕН ТҮСІНІП АЛАЙЫҚ</span><h3>Әр өріске не жазамын?</h3><p>Өз жоспарыңызды енгізіңіз. Бұл: жорамалдарды өзгертіп, нәтижелердің қалай құбылатынын үйренуге арналған модель.</p></div>
               <div class="calculator-guide-flow">
                 <div><span>1</span><strong>Бастапқы ақша</strong><small>Қазір бар сома</small></div><i aria-hidden="true">→</i>
                 <div><span>2</span><strong>Айлық салым</strong><small>Ай сайын қосатын ақша</small></div><i aria-hidden="true">→</i>
                 <div><span>3</span><strong>Мерзім</strong><small>Жоспарлаған жыл</small></div><i aria-hidden="true">→</i>
                 <div><span>4</span><strong>Болжамдар</strong><small>Кіріс пен құбылмалылық</small></div>
               </div>
-              <p class="calculator-guide-tip"><strong>Нәтижені оқу:</strong> медиана — орталық сценарий; 5 және 95-процентильдер — төменгі және жоғарғы ықтимал ауқым. График әр нәтижеге қанша сценарий түскенін көрсетеді.</p>
+              <p class="calculator-guide-tip"><strong>Нәтижені оқу:</strong> медиана: орталық сценарий; 5 және 95-процентильдер, төменгі және жоғарғы ықтимал ауқым. График әр нәтижеге қанша сценарий түскенін көрсетеді.</p>
               <div class="guide-path-visual" aria-hidden="true"><span></span><span></span><span></span><span></span><b>Көп ықтимал жол</b></div>
             </section>
             <div class="learning-form">
@@ -1080,7 +1101,7 @@
           </header>
           <article class="learning-card">
             <h2>Көрсеткіштер нені білдіреді?</h2>
-            <p>Күтілетін кіріс — модель немесе болжам пайдаланатын орташа пайыз. Құбылмалылық кірістің осы орташа мәннен қаншалықты ауытқуы мүмкін екенін сипаттайды. Кірістілігі жоғары сценарийдің тәуекелі де жоғары болуы мүмкін.</p>
+            <p>Күтілетін кіріс: модель немесе болжам пайдаланатын орташа пайыз. Құбылмалылық кірістің осы орташа мәннен қаншалықты ауытқуы мүмкін екенін сипаттайды. Кірістілігі жоғары сценарийдің тәуекелі де жоғары болуы мүмкін.</p>
             <div class="risk-chart-wrap">
               <svg class="risk-return-chart" viewBox="0 0 640 330" role="img" aria-label="Күтілетін кіріс пен құбылмалылықтың салыстырмалы диаграммасы">
                 <line x1="72" y1="270" x2="600" y2="270"/><line x1="72" y1="270" x2="72" y2="34"/>
@@ -1091,7 +1112,7 @@
               <p>Өз кіріс пен құбылмалылық мәндерін енгізгенде ғана нүкте көрсетіледі.</p>
             </div>
             <div class="learning-steps risk-metric-explanations">
-              <div><strong>Стандартты ауытқу</strong><p>Капитал × жылдық құбылмалылық — бір жылдық ақшалай ауытқу масштабы.</p></div>
+              <div><strong>Стандартты ауытқу</strong><p>Капитал × жылдық құбылмалылық: бір жылдық ақшалай ауытқу масштабы.</p></div>
               <div><strong>VaR 95% · модель</strong><p>Қалыпты үлестірім жорамалымен, бір күндік ықтимал шығын шегінің жуық бағасы. Ең жаман шығынды шектемейді.</p></div>
               <div><strong>Sharpe коэффициенті</strong><p>(Күтілетін кіріс − тәуекелсіз мөлшерлеме) ÷ құбылмалылық. Модельдік кірісті тәуекелмен салыстырады.</p></div>
               <div><strong>Максималды төмендеу</strong><p>Портфельдің шыңынан түбіне дейінгі құлдырау; дерек жолына тәуелді және болашақты кепілдемейді.</p></div>
@@ -1112,7 +1133,7 @@
               <div><span>VaR 95% · бір күндік жуықтау</span><strong id="learn-risk-var">—</strong></div>
               <div><span>Sharpe коэффициенті</span><strong id="learn-risk-sharpe">—</strong></div>
             </div>
-            <p class="analysis-footnote">*Күтілетін мән — нақты нәтиже емес. VaR формуласы нормал үлестірімге сүйенген жуық оқу бағасы. Көрсетілген тәуекел өлшемдері шығынға кепілдік шек қоймайды.</p>
+            <p class="analysis-footnote">*Күтілетін мән: нақты нәтиже емес. VaR формуласы нормал үлестірімге сүйенген жуық оқу бағасы. Көрсетілген тәуекел өлшемдері шығынға кепілдік шек қоймайды.</p>
           </article>
         </section>
 
@@ -1125,8 +1146,8 @@
           </header>
           <article class="learning-card">
             <h2>Номинал табыс пен нақты табыстың айырмасы</h2>
-            <p>Номинал табыс — шотыңыздағы ақшаның пайыздық өсімі. Нақты табыс — инфляцияны есептегеннен кейінгі сатып алу қабілетінің өсімі. Баға деңгейі кірістен жылдам өссе, ақша сомасы артса да сатып алу қабілеті азаюы мүмкін.</p>
-            <div class="learning-equation fisher-learning-equation"><span>Дәл байланыс</span><strong>1 + i = (1 + r)(1 + π)</strong><span>Нақты кіріс: r = (1 + i) ÷ (1 + π) − 1</span><small>i — номиналдық кіріс · r — нақты кіріс · π — инфляция</small></div>
+            <p>Номинал табыс: шотыңыздағы ақшаның пайыздық өсімі. Нақты табыс: инфляцияны есептегеннен кейінгі сатып алу қабілетінің өсімі. Баға деңгейі кірістен жылдам өссе, ақша сомасы артса да сатып алу қабілеті азаюы мүмкін.</p>
+            <div class="learning-equation fisher-learning-equation"><span>Дәл байланыс</span><strong>1 + i = (1 + r)(1 + π)</strong><span>Нақты кіріс: r = (1 + i) ÷ (1 + π) − 1</span><small>i: номиналдық кіріс · r, нақты кіріс · π, инфляция</small></div>
             <div class="fisher-example" aria-label="Фишер теңдеуінің сандық мысалы">
               <div><span>Номинал кіріс</span><strong>i</strong></div><span class="fisher-minus" aria-hidden="true">−</span><div><span>Инфляция</span><strong>π</strong></div><span class="fisher-arrow" aria-hidden="true">→</span><div class="fisher-example-result"><span>Нақты кіріс</span><strong>r</strong></div>
             </div>
@@ -1247,13 +1268,14 @@
       </form>
     </dialog>
 
-    <script src="icons.js?v=20261210f"></script>
-    <script src="cloud.js?v=20261210f"></script>
-    <script src="academy-quizzes.js?v=20261210f"></script>
-    <script src="i18n-extra.js?v=20261210f"></script>
-    <script src="script.js?v=20261210f"></script>
-    <script src="budget-game.js?v=20261210f"></script>
-    <script src="daily-course.js?v=20261210f"></script>
-    <script src="certificate.js?v=20261210f"></script>
+    <script src="icons.js?v=20261210g"></script>
+    <script src="cloud.js?v=20261210g"></script>
+    <script src="academy-quizzes.js?v=20261210g"></script>
+    <script src="i18n-extra.js?v=20261210g"></script>
+    <script src="script.js?v=20261210g"></script>
+    <script src="budget-game.js?v=20261210g"></script>
+    <script src="daily-course.js?v=20261210g"></script>
+    <script src="certificate.js?v=20261210g"></script>
+    <script src="chat.js?v=20261210g"></script>
   </body>
 </html>
