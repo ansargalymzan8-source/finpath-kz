@@ -66,7 +66,7 @@
     savingsShare: L('Жинақ пен резерв', 'Накопления и резерв', 'Savings and reserve'),
     autofill: L('Ереже бойынша толтыру', 'Заполнить по правилу', 'Fill by the rule'),
     reset: L('Тазалау', 'Сбросить', 'Reset'),
-    startMonth: L('Айды бастау →', 'Начать месяц →', 'Start the month →'),
+    startMonth: L('Айды бастау', 'Начать месяц', 'Start the month'),
     week: L('апта', 'неделя', 'week'),
     weekOf: L('-апта', '-я неделя', ''),
     wallet: L('Бос ақша', 'Свободные деньги', 'Free cash'),
@@ -77,8 +77,8 @@
     weekLog: L('Апта басындағы шығындар', 'Расходы в начале недели', 'Start-of-week costs'),
     choose: L('Не істейсің?', 'Что будешь делать?', 'What will you do?'),
     free: L('Тегін', 'Бесплатно', 'Free'),
-    next: L('Жалғастыру →', 'Дальше →', 'Continue →'),
-    finish: L('Ай қорытындысын көру →', 'Посмотреть итог месяца →', 'See the month result →'),
+    next: L('Жалғастыру', 'Дальше', 'Continue'),
+    finish: L('Ай қорытындысын көру', 'Посмотреть итог месяца', 'See the month result'),
     paidFrom: L('Қайдан төленді', 'Откуда оплачено', 'Paid from'),
     gainTo: L('Түсті', 'Поступило', 'Received'),
     debtAdded: L('Қарызға қосылды', 'Добавлено к долгу', 'Added to debt'),
@@ -441,7 +441,7 @@
           h('label', { class: 'bg-code', for: 'bg-class-code' },
             h('span', {}, tr(UI.classCode)), codeInput, h('small', {}, tr(UI.classCodeHint))),
           best ? h('div', { class: 'bg-best' }, h('span', {}, tr(UI.best)), h('strong', {}, `${best.score} / 100`)) : null,
-          h('button', { type: 'button', class: 'bg-primary', onclick: startPlanning }, `${tr(UI.start)} →`))));
+          h('button', { type: 'button', class: 'bg-primary', onclick: startPlanning }, `${tr(UI.start)}`))));
   }
 
   function startPlanning() {

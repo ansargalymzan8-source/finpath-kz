@@ -385,7 +385,7 @@ body {
   background: rgba(255,255,255,.78);
   box-shadow: 0 28px 80px rgba(20, 74, 49, .15), inset 0 1px 0 #fff;
   backdrop-filter: blur(14px);
-  animation: welcome-card-float 6s ease-in-out infinite;
+  animation: none;
   transform: rotateY(-5deg) rotateX(2deg);
 }
 
@@ -519,7 +519,7 @@ body {
   color: #315a44;
   font-size: .73rem;
   font-weight: 800;
-  animation: welcome-float 4s ease-in-out infinite;
+  animation: none;
 }
 
 .welcome-float span {
@@ -840,7 +840,7 @@ body {
     padding: 16px 15px 13px;
     border-radius: 19px;
     transform: none;
-    animation-name: welcome-card-float-mobile;
+    animation: none;
   }
 
   .welcome-chart {
@@ -3162,7 +3162,7 @@ button {
 .historical-analysis {
   margin: 12px 0 0;
   padding: 14px 16px;
-  border-left: 4px solid #19a96f;
+  border-left: 1px solid #d5e5db;
   border-radius: 10px;
   background: #f1f8f4;
   color: #35584b;
@@ -7997,7 +7997,7 @@ button {
   margin: 20px 0;
   padding: 19px 21px;
   border: 1px solid #d7e9df;
-  border-left: 5px solid #2da875;
+  border-left: 1px solid #d5e5db;
   border-radius: 15px;
   background: linear-gradient(110deg, #eff9f3, #fff);
 }
@@ -13640,7 +13640,7 @@ body.role-teacher .dash-hero {
 
 .tp-insights li {
   padding: 8px 12px;
-  border-left: 4px solid var(--fp-muted);
+  border-left: 1px solid var(--fp-line);
   border-radius: 8px;
   background: var(--fp-surface);
   color: var(--fp-text);
@@ -13875,13 +13875,8 @@ body.role-adult :is(.not-adult, .pf-section:has(#pf-class), #student-messages, #
   gap: 8px;
   padding: 18px;
   border: 1px solid var(--fp-line);
-  border-top: 4px solid var(--fp-green);
   border-radius: var(--fp-radius);
   background: var(--fp-surface);
-}
-
-.live-news-card.is-fraud {
-  border-top-color: var(--fp-red);
 }
 
 .live-news-meta {
@@ -13933,7 +13928,7 @@ html[data-theme="dark"] .is-fraud .live-news-tag {
 .fraud-tips {
   padding: 18px 20px;
   border: 1px solid var(--fp-line);
-  border-left: 6px solid var(--fp-red);
+  border-left: 1px solid var(--fp-line);
   border-radius: var(--fp-radius);
   background: var(--fp-surface);
 }
@@ -13962,9 +13957,6 @@ html[data-theme="dark"] .main-panel :is(.live-news-card, .fraud-tips) {
   background: var(--fp-surface);
 }
 
-html[data-theme="dark"] .main-panel .live-news-card { border-top-color: var(--fp-green); }
-html[data-theme="dark"] .main-panel .live-news-card.is-fraud { border-top-color: var(--fp-red); }
-html[data-theme="dark"] .main-panel .fraud-tips { border-left-color: var(--fp-red); }
 
 /* ===================== Телефон: кесілген кіріспе мен кішкентай батырмалар ===================== */
 @media (max-width: 560px) {

@@ -243,13 +243,13 @@ document.addEventListener('DOMContentLoaded', () => {
     'Тіркелмей-ақ бастаңыз. Бұл (оқу симуляторы): нақты ақша салынбайды және брокерге тапсырыс жіберілмейді.': ['Начните без регистрации. Это учебный симулятор: реальные деньги не вкладываются, поручения брокеру не отправляются.', 'Start without signing up. This is a learning simulator: no real money is invested and no orders are sent to a broker.'],
     'Негізін үйреніңіз': ['Изучите основы', 'Learn the basics'],
     'Қарапайым сабақтан бастап, инвестиция ұғымдарын түсініңіз.': ['Начните с простого урока и разберитесь в понятиях инвестирования.', 'Start with a simple lesson and understand investing concepts.'],
-    'Академияны ашу →': ['Открыть академию →', 'Open Academy →'],
+    'Академияны ашу': ['Открыть академию', 'Open Academy'],
     'Оқу портфелін құрыңыз': ['Создайте учебный портфель', 'Build a learning portfolio'],
     'Актив пен соманы енгізіп, өзгерісті бақылаңыз.': ['Укажите актив и сумму, затем следите за изменениями.', 'Enter an asset and amount, then track the changes.'],
-    'Портфельге өту →': ['Перейти к портфелю →', 'Go to portfolio →'],
+    'Портфельге өту': ['Перейти к портфелю', 'Go to portfolio'],
     'Мақсат қойыңыз': ['Поставьте цель', 'Set a goal'],
     'Жинақ мақсатын таңдап, прогресті портфельмен салыстырыңыз.': ['Выберите цель накоплений и сравнивайте прогресс с портфелем.', 'Choose a savings goal and compare your progress with your portfolio.'],
-    'Мақсаттарды көру →': ['Посмотреть цели →', 'View goals →'],
+    'Мақсаттарды көру': ['Посмотреть цели', 'View goals'],
     'СЕНІҢ АКТИВТЕРІҢ': ['ВАШИ АКТИВЫ', 'YOUR ASSETS'],
     'Портфель': ['Портфель', 'Portfolio'],
     'Портфельді ашу': ['Открыть портфель', 'Open portfolio'],
@@ -486,8 +486,8 @@ document.addEventListener('DOMContentLoaded', () => {
     'Өзіңіз енгізетін жылдық құбылмалылық, %': ['Введённая вами оценка годовой волатильности, %', 'Your estimated annual volatility, %'],
     'Салыстыру үшін өзіңіз енгізетін инфляция мөлшері, % / жыл': ['Введённая вами инфляция для сравнения, % в год', 'Your inflation estimate for comparison, % per year'],
     'Бұл мәндер болжам емес, сіз енгізген шарттар. Нәтиже тек осы шарттар бойынша есептеледі және кіріске кепілдік бермейді.': ['Это не прогноз, а заданные вами условия. Результат рассчитывается только по ним и не гарантирует доходность.', 'These are your assumptions, not a forecast. Results use only these assumptions and do not guarantee returns.'],
-    'Жалғастыру →': ['Продолжить →', 'Continue →'],
-    'Жеке сценарийді есептеу →': ['Рассчитать личный сценарий →', 'Calculate personal scenario →'],
+    'Жалғастыру': ['Продолжить', 'Continue'],
+    'Жеке сценарийді есептеу': ['Рассчитать личный сценарий', 'Calculate personal scenario'],
     'График пен иллюстрациялар оқу мақсатында берілген. Нақты актив бағасы немесе инвестициялық ұсыныс емес.': ['Графики и иллюстрации приведены для обучения. Это не реальные цены активов и не инвестиционная рекомендация.', 'Charts and illustrations are for learning only. They are not actual asset prices or investment recommendations.'],
     'FINPATH · RESEARCH': ['FINPATH · АНАЛИТИКА', 'FINPATH · RESEARCH'],
     'Monte Carlo сценарийі · кіріс пен тәуекел · инфляция және нақты табыс': ['Сценарии Монте-Карло · доходность и риск · инфляция и реальная доходность', 'Monte Carlo scenarios · return and risk · inflation and real return'],
@@ -596,7 +596,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'Көрсеткіштер нені білдіреді?': ['Что означают показатели?', 'What do the metrics mean?'],
     'Күтілетін кіріс: модель немесе болжам пайдаланатын орташа пайыз. Құбылмалылық кірістің осы орташа мәннен қаншалықты ауытқуы мүмкін екенін сипаттайды. Кірістілігі жоғары сценарийдің тәуекелі де жоғары болуы мүмкін.': ['Ожидаемая доходность: средний процент, используемый моделью или прогнозом. Волатильность показывает, насколько доходность может отклоняться от среднего значения. У сценария с более высокой доходностью может быть и более высокий риск.', 'Expected return is the average rate used by a model or forecast. Volatility describes how much returns may vary from that average. A higher-return scenario may also carry higher risk.'],
     'Төмен тәуекел': ['Низкий риск', 'Lower risk'],
-    'Жоғары тәуекел →': ['Высокий риск →', 'Higher risk →'],
+    'Жоғары тәуекел': ['Высокий риск', 'Higher risk'],
     '↑ кіріс': ['↑ доходность', '↑ return'],
     'Енгізілген мәндер': ['Введённые значения', 'Entered values'],
     'Өз кіріс пен құбылмалылық мәндерін енгізгенде ғана нүкте көрсетіледі.': ['Точка появится только после ввода доходности и волатильности.', 'A point appears only after you enter return and volatility.'],
@@ -643,7 +643,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'FINPATH · PROFILE': ['FINPATH · ПРОФИЛЬ', 'FINPATH · PROFILE'],
     'FINPATH · MARKET BRIEFING · 11.11.2026': ['FINPATH · ОБЗОР РЫНКА · 11.11.2026', 'FINPATH · MARKET BRIEFING · 11.11.2026'],
     '10 компания · 11.11.2026': ['10 компаний · 11.11.2026', '10 companies · 11.11.2026'],
-    'Активті зерттеуге өту →': ['Перейти к анализу активов →', 'Go to asset research →'],
+    'Активті зерттеуге өту': ['Перейти к анализу активов', 'Go to asset research'],
     'Күрделі пайыз калькуляторы': ['Калькулятор сложного процента', 'Compound growth calculator'],
     'Бұл калькуляторды қалай пайдалану керек?': ['Как пользоваться калькулятором?', 'How do I use this calculator?'],
     'Бастапқы капиталға қазір салатын соманы, ай сайынғы салымға тұрақты түрде қоса алатын ақшаңызды, жылдық пайызға болжамды орташа кірісті және мерзімді жазыңыз. «Есептеу» батырмасын басқанда, ай сайынғы салым мен сол уақытқа дейін жиналған өсім қайтадан капиталға қосылып есептеледі.': ['Укажите начальную сумму, регулярный ежемесячный взнос, предполагаемую среднюю годовую доходность и срок. После нажатия «Рассчитать» ежемесячные взносы и накопленный рост снова включаются в капитал.', 'Enter your starting amount, regular monthly contribution, estimated average annual return, and term. When you select Calculate, monthly contributions and accumulated growth are added back into the capital.'],
@@ -992,11 +992,11 @@ document.addEventListener('DOMContentLoaded', () => {
     'Ұзақ мерзімді еркіндікке арналған капитал.': ['Капитал для долгосрочной финансовой свободы.', 'Capital for long-term financial freedom.'],
     'Оқу, курс немесе баланың білім қорына жинақ.': ['Накопления на учёбу, курсы или образование ребёнка.', 'Saving for studies, courses or a child’s education.'],
     'Құрылғы немесе байланысқа қажет қаражат.': ['Средства на устройство или связь.', 'Money for a device or phone plan.'],
-    'Көлікке актив қосу →': ['Добавить актив для автомобиля →', 'Add an asset for the car →'],
-    'Үйге актив қосу →': ['Добавить актив для жилья →', 'Add an asset for the home →'],
-    'Зейнетке актив қосу →': ['Добавить актив для пенсии →', 'Add an asset for retirement →'],
-    'Білімге актив қосу →': ['Добавить актив для образования →', 'Add an asset for education →'],
-    'Телефонға актив қосу →': ['Добавить актив для телефона →', 'Add an asset for the phone →'],
+    'Көлікке актив қосу': ['Добавить актив для автомобиля', 'Add an asset for the car'],
+    'Үйге актив қосу': ['Добавить актив для жилья', 'Add an asset for the home'],
+    'Зейнетке актив қосу': ['Добавить актив для пенсии', 'Add an asset for retirement'],
+    'Білімге актив қосу': ['Добавить актив для образования', 'Add an asset for education'],
+    'Телефонға актив қосу': ['Добавить актив для телефона', 'Add an asset for the phone'],
     'Мақсат сомаларын әр картаға өзіңіз енгізіп, өзгерісті сақтаңыз.': ['Введите сумму цели в каждой карточке и сохраните изменения.', 'Enter a target amount on each card and save your changes.'],
     'Мақсатты таңдаңыз': ['Выберите цель', 'Choose a goal'],
     'Портфельден мақсатқа сәйкес бағытты белгілеңіз.': ['Отметьте в портфеле, к какой цели относится актив.', 'Mark in your portfolio which goal each asset is for.'],
@@ -1097,7 +1097,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'Мақсат сомасы, ₸': ['Сумма цели, ₸', 'Goal amount, ₸'],
     'Өз соманы енгізіңіз': ['Введите свою сумму', 'Enter your amount'],
     'Мақсат сомасы енгізілмеген': ['Сумма цели не указана', 'Goal amount not set'],
-    'Барлық жаңалықтарды ашу →': ['Открыть все новости →', 'Open all news →'],
+    'Барлық жаңалықтарды ашу': ['Открыть все новости', 'Open all news'],
     'Инвестор үшін маңызы': ['Значение для инвестора', 'Why it matters to investors'],
     'Дереккөз:': ['Источник:', 'Source:'],
     'Портфеліңізде бар': ['Есть в вашем портфеле', 'In your portfolio'],
@@ -1239,7 +1239,7 @@ document.addEventListener('DOMContentLoaded', () => {
         [/^МОДУЛЬ (\d+) \/ (\d+)$/, (_, current, total) => `МОДУЛЬ ${current} / ${total}`],
         [/^МОДУЛЬ (\d+) · НЕГІЗГІ САБАҚ$/, (_, number) => `МОДУЛЬ ${number} · ОСНОВНОЙ УРОК`],
         [/^Бұл сабақта: (.+)$/, (_, topics) => `В этом уроке: ${topics.split(' · ').map((topic) => localizePhrase(topic, language)).join(' · ')}`],
-        [/^Келесі сабақ: (.+) →$/, (_, title) => `Следующий урок: ${localizePhrase(title, language)} →`],
+        [/^Келесі сабақ: (.+)$/, (_, title) => `Следующий урок: ${localizePhrase(title, language)}`],
         [/^(\d+)-жыл: номинал (.+), сатып алу қабілеті (.+)$/, (_, year, nominal, real) => `${year}-й год: номинальная сумма ${nominal}, покупательная способность ${real}`],
         [/^(.+) мақсаты$/, (_, goal) => `Цель: ${localizePhrase(goal, language)}`],
         [/^Салынғаны (.+) · (.+)$/, (_, usd, kzt) => `Вложено ${usd} · ${localizePhrase(kzt, language)}`],
@@ -1283,7 +1283,7 @@ document.addEventListener('DOMContentLoaded', () => {
         [/^МОДУЛЬ (\d+) \/ (\d+)$/, (_, current, total) => `MODULE ${current} / ${total}`],
         [/^МОДУЛЬ (\d+) · НЕГІЗГІ САБАҚ$/, (_, number) => `MODULE ${number} · CORE LESSON`],
         [/^Бұл сабақта: (.+)$/, (_, topics) => `In this lesson: ${topics.split(' · ').map((topic) => localizePhrase(topic, language)).join(' · ')}`],
-        [/^Келесі сабақ: (.+) →$/, (_, title) => `Next lesson: ${localizePhrase(title, language)} →`],
+        [/^Келесі сабақ: (.+)$/, (_, title) => `Next lesson: ${localizePhrase(title, language)}`],
         [/^(\d+)-жыл: номинал (.+), сатып алу қабілеті (.+)$/, (_, year, nominal, real) => `Year ${year}: nominal value ${nominal}, purchasing power ${real}`],
         [/^(.+) мақсаты$/, (_, goal) => `Goal: ${localizePhrase(goal, language)}`],
         [/^Салынғаны (.+) · (.+)$/, (_, usd, kzt) => `Invested ${usd} · ${localizePhrase(kzt, language)}`],
@@ -2639,7 +2639,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const percentage = hasTarget ? Math.min((amount / goalDefinition.target) * 100, 100) : 0;
       const card = document.createElement('article');
       card.className = 'goal-navigator-card';
-      card.innerHTML = `<div class="goal-art">${goalDefinition.visual}<span class="goal-art-caption">FINPATH · ${goalDefinition.title.toUpperCase()}</span></div><div class="goal-card-heading"><div><span class="goal-card-kicker">МАҚСАТ ҚОРЫ</span><h2>${goalDefinition.title}</h2></div><span class="goal-percent">${hasTarget ? `${percentage.toFixed(1)}%` : '—'}</span></div><p class="goal-description">${goalDefinition.description}</p><div class="goal-target-line"><span>Қазіргі құны</span><strong>${hasFxRate || !amount ? formatMoney(amount) : '—'}</strong></div><label class="goal-target-input"><span>Мақсат сомасы, ₸</span><input type="number" min="1" step="1" data-goal-target="${goalDefinition.key}" value="${Number.isFinite(goalDefinition.target) ? goalDefinition.target : ''}" placeholder="Өз соманы енгізіңіз" aria-label="${goalDefinition.title} мақсатының сомасы"></label><div class="goal-progress-bar" role="progressbar" aria-label="${goalDefinition.title} мақсатының орындалуы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(percentage)}"><div class="goal-progress-fill" style="width:${percentage}%"></div></div><div class="goal-target-row"><span>${hasTarget ? `Мақсат: ${formatMoney(goalDefinition.target)}` : goalDefinition.target ? 'Теңгедегі бағам керек' : 'Мақсат сомасы енгізілмеген'}</span><strong>${hasTarget ? `Қалды: ${formatMoney(Math.max(0, goalDefinition.target - amount))}` : '—'}</strong></div><button class="recalculate-button goal-action" type="button" data-add-goal="${goalDefinition.key}">${goalDefinition.action} →</button>`;
+      card.innerHTML = `<div class="goal-art">${goalDefinition.visual}<span class="goal-art-caption">FINPATH · ${goalDefinition.title.toUpperCase()}</span></div><div class="goal-card-heading"><div><span class="goal-card-kicker">МАҚСАТ ҚОРЫ</span><h2>${goalDefinition.title}</h2></div><span class="goal-percent">${hasTarget ? `${percentage.toFixed(1)}%` : '—'}</span></div><p class="goal-description">${goalDefinition.description}</p><div class="goal-target-line"><span>Қазіргі құны</span><strong>${hasFxRate || !amount ? formatMoney(amount) : '—'}</strong></div><label class="goal-target-input"><span>Мақсат сомасы, ₸</span><input type="number" min="1" step="1" data-goal-target="${goalDefinition.key}" value="${Number.isFinite(goalDefinition.target) ? goalDefinition.target : ''}" placeholder="Өз соманы енгізіңіз" aria-label="${goalDefinition.title} мақсатының сомасы"></label><div class="goal-progress-bar" role="progressbar" aria-label="${goalDefinition.title} мақсатының орындалуы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(percentage)}"><div class="goal-progress-fill" style="width:${percentage}%"></div></div><div class="goal-target-row"><span>${hasTarget ? `Мақсат: ${formatMoney(goalDefinition.target)}` : goalDefinition.target ? 'Теңгедегі бағам керек' : 'Мақсат сомасы енгізілмеген'}</span><strong>${hasTarget ? `Қалды: ${formatMoney(Math.max(0, goalDefinition.target - amount))}` : '—'}</strong></div><button class="recalculate-button goal-action" type="button" data-add-goal="${goalDefinition.key}">${goalDefinition.action}</button>`;
       navigator.append(card);
     });
 
@@ -4116,7 +4116,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const ready = shown >= ACADEMY_VIDEO_REQUIRED;
       nextButton.disabled = !ready;
       nextButton.textContent = ready
-        ? tl('Теорияға өту →', 'Перейти к теории →', 'Go to theory →')
+        ? tl('Теорияға өту', 'Перейти к теории', 'Go to theory')
         : tl('Видеоның 85%-ын көріңіз', 'Посмотрите 85% видео', 'Watch 85% of the video');
       hint.textContent = ready
         ? tl('Видео қадамы орындалды! Енді теорияны оқыңыз.', 'Шаг с видео выполнен! Теперь прочитайте теорию.', 'Video step complete! Now read the theory.')
@@ -4230,8 +4230,8 @@ document.addEventListener('DOMContentLoaded', () => {
         investmentLessonPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }, progress.theory
-      ? tl('Квизге өту →', 'Перейти к квизу →', 'Go to the quiz →')
-      : `${tl('Теорияны меңгердім, квизге өту', 'Теорию освоил, к квизу', 'I have read the theory, go to quiz')} · +${ACADEMY_XP.theory} XP →`);
+      ? tl('Квизге өту', 'Перейти к квизу', 'Go to the quiz')
+      : `${tl('Теорияны меңгердім, квизге өту', 'Теорию освоил, к квизу', 'I have read the theory, go to quiz')} · +${ACADEMY_XP.theory} XP`);
     return acEl('div', { class: 'ac-step-body ac-theory-step' },
       acEl('div', { class: 'ac-theory-grid' }, acEl('div', { class: 'ac-theory-main' }, lessonBody, sections), sideColumn),
       extras,
@@ -4309,7 +4309,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             renderAcademyPlayer();
           }
-        }, last ? tl('Нәтижені көру →', 'Посмотреть результат →', 'See the result →') : tl('Келесі сұрақ →', 'Следующий вопрос →', 'Next question →')))
+        }, last ? tl('Нәтижені көру', 'Посмотреть результат', 'See the result') : tl('Келесі сұрақ', 'Следующий вопрос', 'Next question')))
       : null;
     return acEl('div', { class: 'ac-step-body ac-quiz-step' },
       acEl('div', { class: 'ac-quiz-head' },
@@ -4360,7 +4360,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const actions = [];
     if (passed && nextLesson) {
       actions.push(acEl('button', { type: 'button', class: 'ac-primary', onclick: () => openInvestmentLesson(nextLesson.id) },
-        `${tl('Келесі модуль', 'Следующий модуль', 'Next module')}: `, nextLesson.title, ' →'));
+        `${tl('Келесі модуль', 'Следующий модуль', 'Next module')}: `, nextLesson.title, ''));
     }
     actions.push(acEl('button', { type: 'button', class: passed ? 'ac-secondary' : 'ac-primary', onclick: () => { academyCurrent.quiz = null; renderAcademyPlayer(); } },
       acIcon('refresh'), tl('Квизді қайта тапсыру', 'Пройти квиз заново', 'Retake the quiz')));
