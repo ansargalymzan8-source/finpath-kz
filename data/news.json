@@ -1,6 +1,206 @@
 {
- "updatedAt": "2026-12-15T19:56:32.509Z",
+ "updatedAt": "2026-12-16T12:00:08.449Z",
  "items": [
+  {
+   "id": "https://finance.yahoo.com/markets/article/trump-on-nvidia-and-jensen-huang-i-dont-want-to-preside-over-a-depression-115024938.html?.tsrc=rss",
+   "title": "Trump on Nvidia and Jensen Huang: 'I don't want to preside over a depression'",
+   "summary": "President Trump explains his stance on Nvidia CEO Jensen Huang.",
+   "link": "https://finance.yahoo.com/markets/article/trump-on-nvidia-and-jensen-huang-i-dont-want-to-preside-over-a-depression-115024938.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-16T11:50:24.000Z"
+  },
+  {
+   "id": "https://unchainedcrypto.com/us-traders-can-now-bet-on-apple-nvidia-and-55-more-stocks-and-etfs-through-coinbase-perps/?.tsrc=rss",
+   "title": "US Traders Can Now Bet on Apple, Nvidia and 55 More Stocks and ETFs Through Coinbase Perps",
+   "summary": "The contracts never expire and are sold through futures commission merchants, bringing a product Coinbase launched for non-US users in March to its CFTC-regulated exchange.",
+   "link": "https://unchainedcrypto.com/us-traders-can-now-bet-on-apple-nvidia-and-55-more-stocks-and-etfs-through-coinbase-perps/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-16T11:45:58.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/m/b6d32695-5725-3fdd-affc-b5d61500670b/dow-jones-futures%3A-techs.html?.tsrc=rss",
+   "title": "Dow Jones Futures: Techs Signal Another Strong Open, What Could Go Wrong? Anthropic, Nvidia Rising",
+   "summary": "Futures with Anthropic and Nvidia among the winners. The last two sessions ended poorly.",
+   "link": "https://finance.yahoo.com/m/b6d32695-5725-3fdd-affc-b5d61500670b/dow-jones-futures%3A-techs.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-16T11:45:02.000Z"
+  },
+  {
+   "id": "https://www.trefis.com/stock/ceg/articles/635237/is-constellation-energy-stock-paying-you-enough-for-the-swings/2026-12-16?.tsrc=rss",
+   "title": "Is Constellation Energy Stock Paying You Enough For The Swings?",
+   "summary": "If you own Constellation Energy next to an index fund, you hold a power company with long-term deals to supply Google and Amazon. Its stock had its lowest close of the past year on Friday, December 11. A stock that moves this much can…",
+   "link": "https://www.trefis.com/stock/ceg/articles/635237/is-constellation-energy-stock-paying-you-enough-for-the-swings/2026-12-16?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-16T11:44:50.000Z"
+  },
+  {
+   "id": "https://www.trefis.com/stock/abbv/articles/635236/can-you-justify-buying-abbvie-stock-today/2026-12-16?.tsrc=rss",
+   "title": "Can You Justify Buying AbbVie Stock Today?",
+   "summary": "If you buy AbbVie stock today, you pay about 48 times what the company earned over the past year, against about 21 times for the S&P 500. At a price like that, you're paying now for profit AbbVie hasn't earned yet. What would the company…",
+   "link": "https://www.trefis.com/stock/abbv/articles/635236/can-you-justify-buying-abbvie-stock-today/2026-12-16?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-16T11:42:45.000Z"
+  },
+  {
+   "id": "https://www.fool.com/investing/2026/12/16/is-netflix-still-a-subscription-stock-worth-buying-in-december-and-holding-until-2030/?.tsrc=rss",
+   "title": "Is Netflix Still a Subscription Stock Worth Buying in December and Holding Until 2030?",
+   "summary": "The streaming leader is priced for a decline, but its margins and buybacks tell a different story.",
+   "link": "https://www.fool.com/investing/2026/12/16/is-netflix-still-a-subscription-stock-worth-buying-in-december-and-holding-until-2030/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-16T11:40:01.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/technology/ai/articles/ai-chips-ai-infrastructure-boom-113723029.html?.tsrc=rss",
+   "title": "AI Chips Update - AI Infrastructure Boom Fuels Tech Supply Chain Growth",
+   "summary": "The demand for AI infrastructure is experiencing significant growth as the need for advanced chips, high-performance servers, and expansive data centers escalates to support artificial intelligence advancements. IDC anticipates global AI…",
+   "link": "https://finance.yahoo.com/technology/ai/articles/ai-chips-ai-infrastructure-boom-113723029.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-16T11:37:23.000Z"
+  },
+  {
+   "id": "https://www.fool.com/investing/2026/12/16/verizon-stock-is-up-about-19-this-year-here-s-what-i-think-of-it-heading-into-2027/?.tsrc=rss",
+   "title": "Verizon Stock Is Up About 19% This Year. Here's What I Think of It Heading Into 2027.",
+   "summary": "The telecom giant has beaten the market by a wide margin in 2026, and its shares still trade at less than 10 times this year's expected earnings.",
+   "link": "https://www.fool.com/investing/2026/12/16/verizon-stock-is-up-about-19-this-year-here-s-what-i-think-of-it-heading-into-2027/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-16T11:33:01.000Z"
+  },
+  {
+   "id": "https://www.trefis.com/stock/rgti/articles/635230/does-rigetti-stock-still-have-a-future/2026-12-16?.tsrc=rss",
+   "title": "Does Rigetti Stock Still Have A Future?",
+   "summary": "Rigetti Computing stock lost about 59% of its value over the past year, while the S&P 500 gained about 2%. But the most important thing Rigetti is working on hasn't arrived yet, and it could change who buys its quantum computers. So what…",
+   "link": "https://www.trefis.com/stock/rgti/articles/635230/does-rigetti-stock-still-have-a-future/2026-12-16?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-16T11:31:59.000Z"
+  },
+  {
+   "id": "https://www.trefis.com/stock/vst/articles/635233/is-vistra-stock-increasing-your-market-risk-2/2026-12-16?.tsrc=rss",
+   "title": "Is Vistra Stock Increasing Your Market Risk?",
+   "summary": "If you own Vistra stock or are thinking about buying it, it probably sits next to funds that already rise and fall with the market. The power producer lost money for shareholders over the past year while the S&P 500 edged ahead, so it's…",
+   "link": "https://www.trefis.com/stock/vst/articles/635233/is-vistra-stock-increasing-your-market-risk-2/2026-12-16?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-16T11:29:52.000Z"
+  },
+  {
+   "id": "https://www.trefis.com/stock/net/articles/635222/what-sent-cloudflare-stock-higher-over-the-past-year/2026-12-16?.tsrc=rss",
+   "title": "What Sent Cloudflare Stock Higher Over The Past Year?",
+   "summary": "If you own Cloudflare (NYSE: NET), or nearly bought it a year ago, you probably want to know whether the company got better or the stock just got more expensive. The shares rose about 75% in the year to Tuesday, December 15, while the S&P…",
+   "link": "https://www.trefis.com/stock/net/articles/635222/what-sent-cloudflare-stock-higher-over-the-past-year/2026-12-16?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-16T11:25:42.000Z"
+  },
+  {
+   "id": "https://www.fool.com/investing/2026/12/16/if-history-is-any-guide-this-cryptocurrency-is-about-to-go-parabolic/?.tsrc=rss",
+   "title": "If History Is Any Guide, This Cryptocurrency Is About to Go Parabolic",
+   "summary": "This under-the-radar crypto is up more than 50% in 2026. Even bigger gains could be coming in 2027.",
+   "link": "https://www.fool.com/investing/2026/12/16/if-history-is-any-guide-this-cryptocurrency-is-about-to-go-parabolic/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-16T11:25:02.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/markets/stocks/articles/market-chatter-alibaba-executive-apos-112305221.html?.tsrc=rss",
+   "title": "Update: Market Chatter: Alibaba Executive's Firm Accessed Restricted Nvidia Hopper Chips",
+   "summary": "(Updates with Super Micro Computer's response in the fifth paragraph.) Alibaba (BABA) had an exe",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/market-chatter-alibaba-executive-apos-112305221.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-16T11:23:05.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/technology/articles/nvda-president-trump-calls-jensen-111837213.html?.tsrc=rss",
+   "title": "NVDA: President Trump Calls Jensen Huang 10 Years Ahead of Rivals",
+   "summary": "Trump Defends Nvidia CEO Jensen Huang as China Chip Tensions Intensify",
+   "link": "https://finance.yahoo.com/technology/articles/nvda-president-trump-calls-jensen-111837213.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-16T11:18:37.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/technology/ai/articles/michael-burry-warns-ais-biggest-111626485.html?.tsrc=rss",
+   "title": "Michael Burry Warns AI's Biggest Bill May Come After the Boom",
+   "summary": "Big Short Investor Michael Burry Spots Hidden AI Risk That Could Hit Oracle and Nvidia Profits",
+   "link": "https://finance.yahoo.com/technology/ai/articles/michael-burry-warns-ais-biggest-111626485.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-16T11:16:26.000Z"
+  },
+  {
+   "id": "https://unchainedcrypto.com/strategy-says-it-overissued-strc-would-have-grown-it-more-steadily/?.tsrc=rss",
+   "title": "Strategy Says It Overissued STRC, Would Have Grown It More Steadily",
+   "summary": "Strategy’s Chaitanya Jain told the Bitcoin Treasuries podcast the company overissued its STRC preferred stock this year, and explained why it now buys the shares back below their $100 stated amount.",
+   "link": "https://unchainedcrypto.com/strategy-says-it-overissued-strc-would-have-grown-it-more-steadily/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-16T11:15:47.000Z"
+  },
+  {
+   "id": "https://www.just-auto.com/news/eu-approves-teslas-self-driving-system/?.tsrc=rss",
+   "title": "EU approves Tesla’s self-driving system",
+   "summary": "The decision clears the way for rollout of the Tesla ADAS tech across the entire EU territory.",
+   "link": "https://www.just-auto.com/news/eu-approves-teslas-self-driving-system/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-16T11:06:57.000Z"
+  },
+  {
+   "id": "https://www.tikr.com/blog/musk-said-eu-and-china-fsd-approval-could-come-this-month-europe-voted-yes-is-china-next?ref=yahoofinance&tlnk=yf-261216-577gj237&.tsrc=rss",
+   "title": "Musk Said EU and China FSD Approval Could Come “This Month.” Europe Voted Yes. Is China Next?",
+   "summary": "Key TakeawaysTesla stock rose 1% today after EU member states voted to approve its driver-assistance software, with the European Commission’s formal decision due in January. That vote is half of the EU and China approval Elon Musk said…",
+   "link": "https://www.tikr.com/blog/musk-said-eu-and-china-fsd-approval-could-come-this-month-europe-voted-yes-is-china-next?ref=yahoofinance&tlnk=yf-261216-577gj237&.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-16T11:06:27.000Z"
+  },
+  {
+   "id": "https://www.trefis.com/stock/xom/articles/635218/why-is-exxonmobil-stock-so-cheap-for-its-cash/2026-12-16?.tsrc=rss",
+   "title": "Why Is ExxonMobil Stock So Cheap For Its Cash?",
+   "summary": "Exxon Mobil stock closed Tuesday more than a fifth below its October high. At that price, the free cash flow from the past year comes to about 7% of the company's market value, against 4.5% for the middle company in the S&P 500. A yield…",
+   "link": "https://www.trefis.com/stock/xom/articles/635218/why-is-exxonmobil-stock-so-cheap-for-its-cash/2026-12-16?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-16T11:06:25.000Z"
+  },
+  {
+   "id": "https://inbusiness.kz/kz/last/kazakstannyn-tamak-onerkasibine-75-mln-dollarga-dejin-investiciya-tartylmak",
+   "title": "Қазақстанның тамақ өнеркәсібіне 75 млн долларға дейін инвестиция тартылмақ",
+   "summary": "Жоба отандық тамақ өнеркәсібін дамыту және импортқа тәуелділікті азайту тұрғысынан маңызды.",
+   "link": "https://inbusiness.kz/kz/last/kazakstannyn-tamak-onerkasibine-75-mln-dollarga-dejin-investiciya-tartylmak",
+   "source": "inbusiness.kz",
+   "lang": "kk",
+   "topic": "invest",
+   "date": "2026-12-16T10:56:00.000Z"
+  },
   {
    "id": "https://247wallst.com/investing/2026/12/15/archer-aviation-slides-7-despite-expanding-its-exclusive-korean-air-partnership-to-unmanned-and-defense-aircraft/?.tsrc=rss",
    "title": "Archer Aviation Slides 7% Despite Expanding Its Exclusive Korean Air Partnership to Unmanned and Defense Aircraft",
