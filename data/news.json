@@ -1,6 +1,256 @@
 {
- "updatedAt": "2026-12-20T05:49:09.478Z",
+ "updatedAt": "2026-12-21T06:41:33.924Z",
  "items": [
+  {
+   "id": "https://stocktwits.com/news-articles/markets/equity/beth-kindig-nvda-avgo-2027-ai-race-ai-networking-trickier-bet-than-memory/cNdfzBrRa3T?.tsrc=rss",
+   "title": "Beth Kindig Flags NVDA, AVGO In 2027 AI Race — Here’s Why She Sees AI Networking As A Trickier Bet Than Memory",
+   "summary": "Beth Kindig sees 2027 as a pivotal year for AI networking, with major deployments expected within four to 12 months.",
+   "link": "https://stocktwits.com/news-articles/markets/equity/beth-kindig-nvda-avgo-2027-ai-race-ai-networking-trickier-bet-than-memory/cNdfzBrRa3T?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T06:22:03.000Z"
+  },
+  {
+   "id": "https://inbusiness.kz/ru/last/dobycha-nefti-v-azerbajdzhane-prodolzhaet-snizhatsya-na-fone-spada-pererabotki",
+   "title": "Добыча нефти в Азербайджане продолжает снижаться на фоне спада переработки",
+   "summary": "Азербайджан сократил добычу нефти и конденсата на 3,2 процента",
+   "link": "https://inbusiness.kz/ru/last/dobycha-nefti-v-azerbajdzhane-prodolzhaet-snizhatsya-na-fone-spada-pererabotki",
+   "source": "inbusiness.kz",
+   "lang": "ru",
+   "topic": "invest",
+   "date": "2026-12-21T06:07:00.000Z"
+  },
+  {
+   "id": "https://ru.sputnik.kz/20261221/kazakhstan-zaderzhali-nezadeklarirovannuyu-valyutu-i-zoloto-na-granitse-69504796.html",
+   "title": "Почти на $1,8 млн незадекларированной валюты пытались вывезти из Казахстана в декабре",
+   "summary": "Пограничники также зафиксировали несколько случаев незаконного перемещения ювелирных изделий и золота",
+   "link": "https://ru.sputnik.kz/20261221/kazakhstan-zaderzhali-nezadeklarirovannuyu-valyutu-i-zoloto-na-granitse-69504796.html",
+   "source": "Sputnik Казахстан",
+   "lang": "ru",
+   "topic": "invest",
+   "date": "2026-12-21T05:50:39.000Z"
+  },
+  {
+   "id": "https://stocktwits.com/news-articles/markets/equity/big-short-steve-eisman-coreweave-bankrupt-how-wall-street-bet-100m-debt/cNdfUg9Ra3G?.tsrc=rss",
+   "title": "‘Big Short’ Steve Eisman Says CoreWeave Could Go Bankrupt — Here’s How Wall Street Could Bet $100M Against Its Debt",
+   "summary": "Eisman warned that an AI-driven credit crunch could trigger a recession and a deeper consumer crisis.",
+   "link": "https://stocktwits.com/news-articles/markets/equity/big-short-steve-eisman-coreweave-bankrupt-how-wall-street-bet-100m-debt/cNdfUg9Ra3G?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T05:49:19.000Z"
+  },
+  {
+   "id": "https://stocktwits.com/news-articles/markets/equity/jay-woods-sp500-8600-2027-nke-mrk-mcd/cNdfU3gRad6?.tsrc=rss",
+   "title": "S&P 500 Could Rally 18% In 2027, Says Jay Woods — Why NKE, MRK, MCD And Other Dogs Of The Dow Could Lead The Comeback",
+   "summary": "Freedom Capital Markets chief market strategist Jay Woods sees the S&P 500 rallying 18% to 8,600 in 2027.",
+   "link": "https://stocktwits.com/news-articles/markets/equity/jay-woods-sp500-8600-2027-nke-mrk-mcd/cNdfU3gRad6?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T05:40:57.000Z"
+  },
+  {
+   "id": "https://www.thestreet.com/investing/stocks/nvidia-stock-faces-an-80-billion-question?.tsrc=rss",
+   "title": "Nvidia stock faces an $80 billion question",
+   "summary": "Behind booming chip sales lies one big catch.",
+   "link": "https://www.thestreet.com/investing/stocks/nvidia-stock-faces-an-80-billion-question?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T05:03:00.000Z"
+  },
+  {
+   "id": "https://www.fool.com/investing/2026/12/20/home-depot-stock-in-2030-the-bull-base-and-bear-cases/?.tsrc=rss",
+   "title": "Home Depot Stock in 2030: The Bull, Base, and Bear Cases",
+   "summary": "What investors are willing to pay for this retailer’s earnings could matter more than a housing recovery.",
+   "link": "https://www.fool.com/investing/2026/12/20/home-depot-stock-in-2030-the-bull-base-and-bear-cases/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T04:50:02.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-falls-below-46-000-044044620.html?.tsrc=rss",
+   "title": "Bitcoin falls below $46,000 as ETF outflows, security fears weigh",
+   "summary": "Investing.com-- Bitcoin fell below $46,000 in Asian trading on Monday as persistent outflows from exchange-traded funds and concerns over the future security of digital assets weighed on sentiment, keeping the world’s largest…",
+   "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-falls-below-46-000-044044620.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T04:40:44.000Z"
+  },
+  {
+   "id": "https://beincrypto.com/tac-bridge-exploit-token-record-low/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+   "title": "A Suspected $4.97 Million Bridge Drain Just Sent TAC to Its Lowest Price Ever",
+   "summary": "A suspected TAC bridge exploit drained an estimated $4.97 million, and the TAC token fell to a record low.",
+   "link": "https://beincrypto.com/tac-bridge-exploit-token-record-low/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T04:24:19.000Z"
+  },
+  {
+   "id": "https://www.fool.com/investing/2026/12/20/a-once-in-a-decade-opportunity-1-dividend-king-trading-at-its-lowest-price-since-2013/?.tsrc=rss",
+   "title": "A Once-in-a-Decade Opportunity: 1 Dividend King Trading at Its Lowest Price Since 2013",
+   "summary": "Hormel's stock is back to 2013 prices while its dividend is about 3.5 times bigger, and I think that gap deserves a close look from patient income investors.",
+   "link": "https://www.fool.com/investing/2026/12/20/a-once-in-a-decade-opportunity-1-dividend-king-trading-at-its-lowest-price-since-2013/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T04:20:02.000Z"
+  },
+  {
+   "id": "https://www.thestreet.com/economy/elon-musk-strong-warning-to-us-on-china-solar-surge-national-debt?.tsrc=rss",
+   "title": "Elon Musk sends strong warning to U.S. on China’s solar surge",
+   "summary": "The SpaceX CEO sees a growing problem for America that could have consequences far beyond the energy industry.",
+   "link": "https://www.thestreet.com/economy/elon-musk-strong-warning-to-us-on-china-solar-surge-national-debt?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T04:07:00.000Z"
+  },
+  {
+   "id": "https://stocktwits.com/news-articles/markets/equity/dow-futures-slip-s-and-p-500-nasdaq-futures-climb-overnight-after-winning-week-on-wall-street-ant-meta-googl-amzn-stocks-in-focus/cNdfvjtRadu?.tsrc=rss",
+   "title": "Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus",
+   "summary": "Last week, U.S. markets turned green, with the Nasdaq Composite surging 5.51%, while the S&P 500 gained 3.33% and the Dow added more than 1%.",
+   "link": "https://stocktwits.com/news-articles/markets/equity/dow-futures-slip-s-and-p-500-nasdaq-futures-climb-overnight-after-winning-week-on-wall-street-ant-meta-googl-amzn-stocks-in-focus/cNdfvjtRadu?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T04:01:33.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/markets/stocks/articles/asian-stocks-rise-ai-optimism-034204998.html?.tsrc=rss",
+   "title": "Asian stocks rise as AI optimism offsets fresh U.S. chip-export curbs",
+   "summary": "Investing.com -- Asian stocks edged higher on Monday, tracking Wall Street’s recovery as renewed optimism around artificial intelligence supported technology shares, while investors largely looked past fresh US efforts to restrict China’s…",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/asian-stocks-rise-ai-optimism-034204998.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T03:42:04.000Z"
+  },
+  {
+   "id": "https://stocktwits.com/news-articles/markets/equity/nvidia-s-chips-rental-model-could-offer-substantially-more-attractive-economics-bernstein-says-as-ai-export-rules-face-house-test-on-monday/cNdfuYSRadM?.tsrc=rss",
+   "title": "Nvidia’s Chips Rental Model Could Offer ‘Substantially More Attractive Economics,’ Bernstein Says – As AI Export Rules Face House Test On Monday",
+   "summary": "Bernstein said Nvidia would see several advantages over cloud players if it rented its own chips.",
+   "link": "https://stocktwits.com/news-articles/markets/equity/nvidia-s-chips-rental-model-could-offer-substantially-more-attractive-economics-bernstein-says-as-ai-export-rules-face-house-test-on-monday/cNdfuYSRadM?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T03:31:09.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/technology/ai/articles/bernie-sanders-says-extraordinary-danger-033004064.html?.tsrc=rss",
+   "title": "Bernie Sanders Says 'Extraordinary Danger' to Humanity Demands AI Nationalization: Calls Out 'Irresponsible and Greedy Big Tech Oligarchs'",
+   "summary": "Quick Read Sen. Bernie Sanders (I-Vt.) is calling for nationalizing the artificial intelligence industry, arguing that its rapid growth poses an extraordinary danger to society and that its benefits should extend beyond wealthy technology…",
+   "link": "https://finance.yahoo.com/technology/ai/articles/bernie-sanders-says-extraordinary-danger-033004064.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T03:30:04.000Z"
+  },
+  {
+   "id": "https://inbusiness.kz/ru/last/tseny-na-neft-vnov-rvanuli-vverkh-429932",
+   "title": "Цены на нефть вновь рванули вверх",
+   "summary": "Рынок реагирует на участившиеся атаки Ирана и йеменских хуситов на танкеры и объекты нефтегазовой инфраструктуры",
+   "link": "https://inbusiness.kz/ru/last/tseny-na-neft-vnov-rvanuli-vverkh-429932",
+   "source": "inbusiness.kz",
+   "lang": "ru",
+   "topic": "invest",
+   "date": "2026-12-21T03:19:00.000Z"
+  },
+  {
+   "id": "https://stocktwits.com/news-articles/markets/equity/michael-saylor-bitcoin-quantum-threat-satoshi-50-billion/cNdftA6Radq?.tsrc=rss",
+   "title": "Michael Saylor Says Bitcoin’s Biggest Quantum Test May Be Satoshi’s Untouched $50B Fortune — Cracking His Keys Could Take 270 Years",
+   "summary": "The essay follows his previous claim that he expected vulnerable signatures to be phased out.",
+   "link": "https://stocktwits.com/news-articles/markets/equity/michael-saylor-bitcoin-quantum-threat-satoshi-50-billion/cNdftA6Radq?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T02:56:37.000Z"
+  },
+  {
+   "id": "https://www.fool.com/investing/2026/12/20/what-7-spikes-in-wall-street-s-fear-gauge-teach-s-and-p-500-investors-in-2027-and-beyond/?.tsrc=rss",
+   "title": "What 7 Spikes in Wall Street's Fear Gauge Teach S&P 500 Investors in 2027 and Beyond",
+   "summary": "The scariest moments have often led to strong returns, but spotting them in real time might be impossible.",
+   "link": "https://www.fool.com/investing/2026/12/20/what-7-spikes-in-wall-street-s-fear-gauge-teach-s-and-p-500-investors-in-2027-and-beyond/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T02:50:02.000Z"
+  },
+  {
+   "id": "https://www.thestreet.com/investing/stocks/jim-cramer-3-crushed-stocks-buy-market-sell-off?.tsrc=rss",
+   "title": "Jim Cramer names 3 crushed stocks to buy amid market sell-off",
+   "summary": "Three bruised leaders now offer a sturdier setup.",
+   "link": "https://www.thestreet.com/investing/stocks/jim-cramer-3-crushed-stocks-buy-market-sell-off?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T02:47:00.000Z"
+  },
+  {
+   "id": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-start-week-front-023847975.html?.tsrc=rss",
+   "title": "Asian stocks start week on front foot to extend rebound",
+   "summary": "Asian stocks rose Monday to build on last week's late rally as investors rediscovered their risk appetite, tracking another strong performance on Wall Street and brushing off US moves to restrict chip exports.After a strong Friday on Wall…",
+   "link": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-start-week-front-023847975.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T02:38:47.000Z"
+  },
+  {
+   "id": "https://www.fool.com/investing/2026/12/20/nvidia-stock-is-down-48-is-it-a-no-brainer-buy-at-usd125-or-a-value-trap/?.tsrc=rss",
+   "title": "Nvidia Stock Is Down 48%. Is It a No-Brainer Buy at $125 or a Value Trap?",
+   "summary": "Nvidia is a beaten-down stock, but is it worth buying?",
+   "link": "https://www.fool.com/investing/2026/12/20/nvidia-stock-is-down-48-is-it-a-no-brainer-buy-at-usd125-or-a-value-trap/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T02:31:01.000Z"
+  },
+  {
+   "id": "https://stocktwits.com/news-articles/markets/equity/gilead-cancer-bet-3-fda-deadlines-new-sp500-entrant-biotech-stocks-watch-this-week/cNdftTcRado?.tsrc=rss",
+   "title": "Gilead’s $7.8B Cancer Bet, 3 FDA Deadlines And A New S&P 500 Entrant — Biotech Stocks To Watch This Week",
+   "summary": "Gilead, Mineralys and Viatris face three FDA decisions during the holiday-shortened trading week after biotech stocks lagged Wall Street’s rally.",
+   "link": "https://stocktwits.com/news-articles/markets/equity/gilead-cancer-bet-3-fda-deadlines-new-sp500-entrant-biotech-stocks-watch-this-week/cNdftTcRado?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T02:29:14.000Z"
+  },
+  {
+   "id": "https://stocktwits.com/news-articles/markets/equity/tom-lee-tesla-granny-shot-musk-used-model-s-and-x-outpricing-new-ones/cNdfsD4Rad8?.tsrc=rss",
+   "title": "Tom Lee Calls Tesla A ‘Granny Shot’ As Musk Sees Used Model S And X Outpricing New Ones",
+   "summary": "Tesla shares have risen more than 17-fold since Fundstrat first picked the stock at a split-adjusted $23 in January 2019.",
+   "link": "https://stocktwits.com/news-articles/markets/equity/tom-lee-tesla-granny-shot-musk-used-model-s-and-x-outpricing-new-ones/cNdfsD4Rad8?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "lang": "en",
+   "topic": "invest",
+   "date": "2026-12-21T02:23:01.000Z"
+  },
+  {
+   "id": "https://tengrinews.kz/world_news/stavshiy-milliarderom-ryibak-poteryal-42-milliarda-dollarov-615632/",
+   "title": "Ставший миллиардером рыбак потерял 4,2 миллиарда долларов после одной инвестиции",
+   "summary": "Состояние норвежского миллиардера Хьелля Инге Рёкке сократилось с 11,8 миллиарда долларов до 7,6 миллиарда из-за проблем стартапа Nscale, в",
+   "link": "https://tengrinews.kz/world_news/stavshiy-milliarderom-ryibak-poteryal-42-milliarda-dollarov-615632/",
+   "source": "Tengrinews",
+   "lang": "ru",
+   "topic": "invest",
+   "date": "2026-12-20T20:44:58.000Z"
+  },
+  {
+   "id": "https://inbusiness.kz/ru/news/nacbank-kazahstana-potratit-milliardy-na-novyj-centr-obrabotki-dannyh",
+   "title": "Нацбанк Казахстана потратит миллиарды на новый центр обработки данных",
+   "summary": "Регулятор заменит построенный в 90-х годах объект и перенесет основные информационные системы на собственную площадку",
+   "link": "https://inbusiness.kz/ru/news/nacbank-kazahstana-potratit-milliardy-na-novyj-centr-obrabotki-dannyh",
+   "source": "inbusiness.kz",
+   "lang": "ru",
+   "topic": "invest",
+   "date": "2026-12-20T06:39:00.000Z"
+  },
   {
    "id": "https://stocktwits.com/news-articles/markets/cryptocurrency/gold-and-stocks-steal-bitcoin-s-thunder-in-a-five-year-performance-showdown-btc-back-where-it-started/cNdBpjoRad9?.tsrc=rss",
    "title": "Gold And Stocks Steal Bitcoin’s Thunder In A Five-Year Performance Showdown: BTC Back Where It Started",
@@ -2150,256 +2400,6 @@
    "lang": "en",
    "topic": "invest",
    "date": "2026-12-12T14:20:20.000Z"
-  },
-  {
-   "id": "https://finance.yahoo.com/technology/ai/articles/3-ai-chip-stocks-retail-141041730.html?.tsrc=rss",
-   "title": "3 AI Chip Stocks Retail Investors May Watch as Funding Risks Hit Infrastructure",
-   "summary": "AI infrastructure enthusiasm just hit a reality check as Nscale’s funding pause and Nvidia’s tighter support for neocloud players spotlight how fragile the buildout can look when credit confidence cracks. For investors, that kind of stress…",
-   "link": "https://finance.yahoo.com/technology/ai/articles/3-ai-chip-stocks-retail-141041730.html?.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-12T14:10:41.000Z"
-  },
-  {
-   "id": "https://www.fool.com/investing/2026/12/12/warren-buffett-quote-1993-explains-why-berkshire-hathaway-made-alphabet-biggest-investment-2026/?.tsrc=rss",
-   "title": "This Warren Buffett Quote From 1993 Explains Exactly Why Berkshire Hathaway Made Alphabet Its Biggest Investment of 2026",
-   "summary": "Buffett once described the best business to own, and Alphabet fits the bill perfectly.",
-   "link": "https://www.fool.com/investing/2026/12/12/warren-buffett-quote-1993-explains-why-berkshire-hathaway-made-alphabet-biggest-investment-2026/?.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-12T14:10:02.000Z"
-  },
-  {
-   "id": "https://finance.yahoo.com/markets/article/bofa-says-4-of-10-bear-market-warning-signs-are-flashing-red-chart-of-the-day-140000241.html?.tsrc=rss",
-   "title": "BofA says 4 of 10 bear market warning signs are flashing red: Chart of the Day",
-   "summary": "Wall Street's optimism, Main Street's mood, and the bond market are the three signs to watch.",
-   "link": "https://finance.yahoo.com/markets/article/bofa-says-4-of-10-bear-market-warning-signs-are-flashing-red-chart-of-the-day-140000241.html?.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-12T14:00:00.000Z"
-  },
-  {
-   "id": "https://www.tikr.com/blog/bnp-paribas-exane-sees-23-downside-in-tesla-now-that-the-spacex-deal-is-dead?ref=yahoofinance&tlnk=yf-261212-c7cmm7hr&.tsrc=rss",
-   "title": "BNP Paribas Exane Sees 23% Downside in Tesla Now That the SpaceX Deal Is Dead",
-   "summary": "Key TakeawaysBNP Paribas Exane cut Tesla to Underperform on Dec. 8, a day after Tesla and SpaceX ended merger talks, with a $268 target that’s 23% below the Dec.",
-   "link": "https://www.tikr.com/blog/bnp-paribas-exane-sees-23-downside-in-tesla-now-that-the-spacex-deal-is-dead?ref=yahoofinance&tlnk=yf-261212-c7cmm7hr&.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-12T13:57:46.000Z"
-  },
-  {
-   "id": "https://www.fool.com/investing/2026/12/12/should-you-buy-ishares-semiconductor-etf-after-38-crash-answer-surprise-you/?.tsrc=rss",
-   "title": "Should You Buy the iShares Semiconductor ETF After Its 38% Crash? The Answer Might Surprise You.",
-   "summary": "Many of the semiconductor stocks driving the artificial intelligence boom are crashing.",
-   "link": "https://www.fool.com/investing/2026/12/12/should-you-buy-ishares-semiconductor-etf-after-38-crash-answer-surprise-you/?.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-12T13:55:02.000Z"
-  },
-  {
-   "id": "https://247wallst.com/investing/2026/12/12/commerce-is-probing-battery-imports-fluence-enphase-and-tesla-stock-are-in-the-line-of-fire/?.tsrc=rss",
-   "title": "Commerce Is Probing Battery Imports. Fluence, Enphase and Tesla Stock Are in the Line of Fire",
-   "summary": "A secret federal probe started weeks before anyone knew, and Chinese battery dominance sits at its center. Which storage player has the thinnest cushion if tariffs land, and who could actually come out ahead?",
-   "link": "https://247wallst.com/investing/2026/12/12/commerce-is-probing-battery-imports-fluence-enphase-and-tesla-stock-are-in-the-line-of-fire/?.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-12T13:52:35.000Z"
-  },
-  {
-   "id": "https://finance.yahoo.com/m/c098a5d0-5f18-3ad3-9746-2afd63666f0d/dow-jones-futures%3A-market.html?.tsrc=rss",
-   "title": "Dow Jones Futures: Market Damaged But Anthropic, Meta Strong; Oracle, Micron Earnings Due",
-   "summary": "Tech stocks bounced Friday but it was an ugly market week. Anthropic and Meta lead seven strong stocks. Oracle and Micron earnings loom.",
-   "link": "https://finance.yahoo.com/m/c098a5d0-5f18-3ad3-9746-2afd63666f0d/dow-jones-futures%3A-market.html?.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-12T13:44:20.000Z"
-  },
-  {
-   "id": "https://247wallst.com/investing/2026/12/12/meta-stock-rose-10-in-a-week-the-market-fell-time-to-take-profits/?.tsrc=rss",
-   "title": "Meta Stock Rose 10% in a Week the Market Fell. Time to Take Profits?",
-   "summary": "Meta jumped while the broader market slid, and a new AI app is drawing millions of signups. Yet one cash number from last quarter turned negative, and it may matter more than the rally.",
-   "link": "https://247wallst.com/investing/2026/12/12/meta-stock-rose-10-in-a-week-the-market-fell-time-to-take-profits/?.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-12T13:33:33.000Z"
-  },
-  {
-   "id": "https://www.fool.com/investing/2026/12/12/openai-could-be-the-biggest-ipo-of-2027-here-s-what-the-anthropic-and-spacex-ipos-taught-me/?.tsrc=rss",
-   "title": "OpenAI Could Be the Biggest IPO of 2027. Here's What the Anthropic and SpaceX IPOs Taught Me.",
-   "summary": "This year's two record IPOs offer a useful playbook for anyone waiting on the ChatGPT maker.",
-   "link": "https://www.fool.com/investing/2026/12/12/openai-could-be-the-biggest-ipo-of-2027-here-s-what-the-anthropic-and-spacex-ipos-taught-me/?.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-12T13:31:02.000Z"
-  },
-  {
-   "id": "https://www.fool.com/investing/2026/12/12/the-space-launch-deficit-is-getting-bad-and-satellite-customers-are-getting-desperate/?.tsrc=rss",
-   "title": "The Space Launch Deficit Is Getting Bad, and Satellite Customers Are Getting Desperate",
-   "summary": "When SpaceX takes Falcon 9 offline, it will tear a wide gap in the supply of space launch vehicles.",
-   "link": "https://www.fool.com/investing/2026/12/12/the-space-launch-deficit-is-getting-bad-and-satellite-customers-are-getting-desperate/?.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-12T13:28:02.000Z"
-  },
-  {
-   "id": "https://www.fool.com/investing/2026/12/12/best-5-tech-etfs-to-buy-for-2027/?.tsrc=rss",
-   "title": "Best 5 Tech ETFs to Buy for 2027",
-   "summary": "The AI boom could enter a new phase in 2027, creating opportunities beyond the stocks that have dominated the market.",
-   "link": "https://www.fool.com/investing/2026/12/12/best-5-tech-etfs-to-buy-for-2027/?.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-12T13:28:02.000Z"
-  },
-  {
-   "id": "https://finance.yahoo.com/m/bc7e8720-3c38-3bdf-92d2-7b017b209f5b/trump-media-bet-the-house-on.html?.tsrc=rss",
-   "title": "Trump Media Bet The House On Bitcoin Just Before 'Holy Grail' Nuke Merger Closes",
-   "summary": "Everything you want to know about DJT's nuclear fusion deal.",
-   "link": "https://finance.yahoo.com/m/bc7e8720-3c38-3bdf-92d2-7b017b209f5b/trump-media-bet-the-house-on.html?.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-12T13:18:39.000Z"
-  },
-  {
-   "id": "https://www.marketwatch.com/story/19-stocks-that-were-up-at-least-5-as-the-s-p-500-sank-this-week-db4f894e?.tsrc=rss",
-   "title": "19 stocks that were up at least 5% as the S&P 500 sank this week",
-   "summary": "Stocks bucking the week’s downward trend included Meta Platforms, Broadcom and Coinbase.",
-   "link": "https://www.marketwatch.com/story/19-stocks-that-were-up-at-least-5-as-the-s-p-500-sank-this-week-db4f894e?.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-12T13:17:00.000Z"
-  },
-  {
-   "id": "https://finance.yahoo.com/small-business/articles/don-t-capital-elon-musk-131500332.html?.tsrc=rss",
-   "title": "‘You don’t need capital’: Elon Musk says anyone could run a 20-car robotaxi fleet. Here’s the catch landlords know",
-   "summary": "A robotaxi might not take you to Mars, but it could take your finances to another planet.",
-   "link": "https://finance.yahoo.com/small-business/articles/don-t-capital-elon-musk-131500332.html?.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-12T13:15:00.000Z"
-  },
-  {
-   "id": "https://www.fool.com/investing/2026/12/12/1-brilliant-growth-etf-to-buy-before-soars-according-to-wall-street-analysts/?.tsrc=rss",
-   "title": "1 Brilliant Growth ETF to Buy Before It Soars 31%, According to Wall Street Analysts",
-   "summary": "Analysts see big upside after growth stocks pulled back. Here is why that number deserves a second look, and what could derail it.",
-   "link": "https://www.fool.com/investing/2026/12/12/1-brilliant-growth-etf-to-buy-before-soars-according-to-wall-street-analysts/?.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-12T13:12:02.000Z"
-  },
-  {
-   "id": "https://lsm.kz/arrfr-otsenil-kreditnye-riski-11-bankov-kazakhstana-na-38-trln-tenge",
-   "title": "В Казахстане впервые переоценили облигации банков: что показал AQR",
-   "summary": "<p>АРРФР впервые проверило рыночный риск и стоимость ценных бумаг, охватив 94,3% таких активов в банковской системе, передает LS.&nbsp;Переоценку прошли портфели облигаций 10 банков на общую сумму 8,33 трлн теңге. Об этом говорится в…",
-   "link": "https://lsm.kz/arrfr-otsenil-kreditnye-riski-11-bankov-kazakhstana-na-38-trln-tenge",
-   "source": "LS",
-   "lang": "ru",
-   "topic": "invest",
-   "date": "2026-12-12T05:47:11.000Z"
-  },
-  {
-   "id": "https://inbusiness.kz/ru/news/fort-shevchenko-na-perepute-porty-neft-ili-turizm",
-   "title": "Форт-Шевченко на перепутье: порты, нефть или туризм",
-   "summary": "У города есть несколько перспективных направлений развития, но их экономический эффект еще предстоит оценить",
-   "link": "https://inbusiness.kz/ru/news/fort-shevchenko-na-perepute-porty-neft-ili-turizm",
-   "source": "inbusiness.kz",
-   "lang": "ru",
-   "topic": "invest",
-   "date": "2026-12-12T05:22:00.000Z"
-  },
-  {
-   "id": "https://tengrinews.kz/private_finance/kredityi-pensionka-2027-godu-kakoe-reshenie-prinyal-natsbank-614994/",
-   "title": "Кредиты и пенсионка в 2027 году: какое решение принял Нацбанк",
-   "summary": "Некоторые казахстанцы переживают, что с 2027 года получить кредит станет сложнее, особенно если пенсионные отчисления поступают нерегулярно.",
-   "link": "https://tengrinews.kz/private_finance/kredityi-pensionka-2027-godu-kakoe-reshenie-prinyal-natsbank-614994/",
-   "source": "Tengrinews",
-   "lang": "ru",
-   "topic": "invest",
-   "date": "2026-12-12T04:43:28.000Z"
-  },
-  {
-   "id": "https://ru.sputnik.kz/20261212/penoplastovye-rossiyskie-drony-obmanyvayut-radary-vsu-69282277.html",
-   "title": "Пенопластовые российские дроны обманывают радары ВСУ",
-   "summary": "Пенопластовый корпус делает аппарат практически невидимым для радаров ВСУ.",
-   "link": "https://ru.sputnik.kz/20261212/penoplastovye-rossiyskie-drony-obmanyvayut-radary-vsu-69282277.html",
-   "source": "Sputnik Казахстан",
-   "lang": "ru",
-   "topic": "fraud",
-   "date": "2026-12-12T04:37:00.000Z"
-  },
-  {
-   "id": "https://www.fool.com/investing/2026/12/11/2-beaten-down-magnificent-seven-stocks-to-buy-ahead-of-2027-and-hold-for-10-years/?.tsrc=rss",
-   "title": "2 Beaten-Down Magnificent Seven Stocks to Buy Ahead of 2027 and Hold for 10 Years",
-   "summary": "Meta Platforms and Alphabet are down double digits from their highs, but both still look like long-term winners.",
-   "link": "https://www.fool.com/investing/2026/12/11/2-beaten-down-magnificent-seven-stocks-to-buy-ahead-of-2027-and-hold-for-10-years/?.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-11T15:45:02.000Z"
-  },
-  {
-   "id": "https://www.tikr.com/blog/tesla-said-miami-cybercab-rides-start-dec-10-an-18-weekly-drop-says-investors-want-more-than-cybercab-rides?ref=yahoofinance&tlnk=yf-261211-4cp7j3pr&.tsrc=rss",
-   "title": "Tesla Said Miami “Cybercab Rides Start” Dec. 10. An 18% Weekly Drop Says Investors Want More Than Cybercab Rides",
-   "summary": "Key TakeawaysTesla started Cybercab rides in Miami on Dec. 10, as promised, at a flat $5 a ride in a city where Uber and Alphabet’s Waymo also give rides, and the stock still fell 16% in a week.",
-   "link": "https://www.tikr.com/blog/tesla-said-miami-cybercab-rides-start-dec-10-an-18-weekly-drop-says-investors-want-more-than-cybercab-rides?ref=yahoofinance&tlnk=yf-261211-4cp7j3pr&.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-11T15:44:49.000Z"
-  },
-  {
-   "id": "https://finance.yahoo.com/technology/ai/articles/cloudflare-akamai-likely-gradually-benefit-154312862.html?.tsrc=rss",
-   "title": "Cloudflare, Akamai Likely to Gradually Benefit From Shift to Post-Quantum Cryptography, Oppenheimer Says",
-   "summary": "Cloudflare (NET) and Akamai Technologies (AKAM) could gradually benefit from broader adoption of the",
-   "link": "https://finance.yahoo.com/technology/ai/articles/cloudflare-akamai-likely-gradually-benefit-154312862.html?.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-11T15:43:12.000Z"
-  },
-  {
-   "id": "https://finance.yahoo.com/markets/stocks/articles/william-blair-warns-prolonged-fed-154045188.html?.tsrc=rss",
-   "title": "William Blair warns prolonged Fed hold could keep pressure on stocks and borrowing",
-   "summary": "Investing.com -- William Blair said in a note Friday that the Federal Reserve’s gradual pace of rate hikes has historically been easier on stocks, but warned that the pause after this cycle’s last increase may offer less relief than usual.",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/william-blair-warns-prolonged-fed-154045188.html?.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-11T15:40:45.000Z"
-  },
-  {
-   "id": "https://finance.yahoo.com/m/915a284a-6ae1-31b2-ac39-a59f0e578abf/stock-market-tumbles-amid.html?.tsrc=rss",
-   "title": "Stock Market Tumbles Amid Hawkish Fed, Nvidia Woes; Tesla Dives As SpaceX Talks End: Weekly Review",
-   "summary": "The stock market suffered sharp, damaging losses on a hawkish Fed rate outlook along with Nvidia and other AI woes. Tesla-SpaceX merger talks ended.",
-   "link": "https://finance.yahoo.com/m/915a284a-6ae1-31b2-ac39-a59f0e578abf/stock-market-tumbles-amid.html?.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-11T15:35:29.000Z"
-  },
-  {
-   "id": "https://247wallst.com/investing/cryptocurrency/2026/12/11/could-hedera-and-sui-become-quantum-resistant-before-bitcoin-and-ethereum/?.tsrc=rss",
-   "title": "Could Hedera and Sui Become Quantum-Resistant Before Bitcoin and Ethereum?",
-   "summary": "Sui (CRYPTO:SUI) is trading at $0.57, down 3.8% in the past 24 hours. This decline came two days after the Sui Foundation activated post-quantum signatures on its main network. Meanwhile, Hedera (CRYPTO:HBAR) dropped 3.0% to $0.0468, one…",
-   "link": "https://247wallst.com/investing/cryptocurrency/2026/12/11/could-hedera-and-sui-become-quantum-resistant-before-bitcoin-and-ethereum/?.tsrc=rss",
-   "source": "Yahoo Finance",
-   "lang": "en",
-   "topic": "invest",
-   "date": "2026-12-11T15:34:53.000Z"
   }
  ]
 }
